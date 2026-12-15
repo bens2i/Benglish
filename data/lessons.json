@@ -1,0 +1,404 @@
+[
+  {
+    "id": "a1-ordering-coffee",
+    "title": "Pedindo um café sem travar",
+    "level": "A1",
+    "category": "Dia a Dia",
+    "accent": "en-US",
+    "estimated_minutes": 5,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Você entra em uma cafeteria movimentada em Chicago para pedir um café e um pão de queijo para viagem.",
+    "phrases": [
+      {
+        "id": "p1",
+        "en": "Hi there! Can I get a medium iced latte, please?",
+        "pt": "Oi! Pode me ver um latte gelado médio, por favor?",
+        "chunk": "Can I get + item",
+        "connected_speech": "Can I get a → /kənaɪˈɡɛɾə/ ('Can I' junta e o 't' vira um 'r' leve)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p2",
+        "en": "Could I have that with oat milk instead?",
+        "pt": "Eu poderia pedir esse com leite de aveia em vez disso?",
+        "chunk": "Could I have ... instead?",
+        "connected_speech": "Could I → /kʊdaɪ/ (o 'd' se liga direto ao 'I')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p3",
+        "en": "That'll be for here or to go? To go, please.",
+        "pt": "Vai ser para comer aqui ou para viagem? Para viagem, por favor.",
+        "chunk": "for here or to go",
+        "connected_speech": "That'll be → /ˈðæɾəl bi/ ('That will' contrai suavemente)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p4",
+        "en": "Do you take contactless payment?",
+        "pt": "Vocês aceitam pagamento por aproximação?",
+        "chunk": "Do you take + payment method",
+        "connected_speech": "Do you → /dʒə/ (em fala rápida, 'do you' soa quase como 'dja')",
+        "pause_seconds": 3
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual é a forma mais natural de pedir um café no balcão nos EUA?",
+        "options": [
+          "Can I get a medium iced latte, please?",
+          "Give me one medium iced latte now.",
+          "I want that you make an iced latte."
+        ],
+        "correct_index": 0,
+        "explanation": "'Can I get...' é o chunk padrão, educado e natural em cafeterias e restaurantes."
+      },
+      {
+        "prompt_pt": "Como responder que o pedido é para viagem?",
+        "options": [
+          "For walk, please.",
+          "To go, please.",
+          "For travel, please."
+        ],
+        "correct_index": 1,
+        "explanation": "O par clássico em inglês americano é 'for here or to go'."
+      }
+    ]
+  },
+  {
+    "id": "a2-airport-checkin",
+    "title": "Check-in tranquilo no aeroporto",
+    "level": "A2",
+    "category": "Viagem",
+    "accent": "en-GB",
+    "estimated_minutes": 6,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Você está no balcão de despacho de bagagem em Londres Heathrow antes de um voo internacional.",
+    "phrases": [
+      {
+        "id": "p1",
+        "en": "I'd like to check in for the flight to Dublin, please.",
+        "pt": "Eu gostaria de fazer o check-in para o voo para Dublin, por favor.",
+        "chunk": "I'd like to check in for",
+        "connected_speech": "check in → /tʃɛkɪn/ (o 'k' liga direto no 'in')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p2",
+        "en": "I'm just checking this one bag and keeping my backpack.",
+        "pt": "Estou despachando só esta mala e ficando com minha mochila.",
+        "chunk": "just checking + bag",
+        "connected_speech": "this one → /ðɪswʌn/ (sem pausa entre as palavras)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p3",
+        "en": "Would it be possible to get a window seat?",
+        "pt": "Seria possível conseguir um assento na janela?",
+        "chunk": "Would it be possible to",
+        "connected_speech": "Would it → /wʊdɪt/ (ligação suave com redução do 't' final)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p4",
+        "en": "Which gate does the flight board from, and what time?",
+        "pt": "De qual portão o voo embarca e a que horas?",
+        "chunk": "board from + gate",
+        "connected_speech": "what time → /wɒt taɪm/ (os dois 't' se fundem em uma só parada)",
+        "pause_seconds": 4
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Como pedir educadamente um assento na janela?",
+        "options": [
+          "Would it be possible to get a window seat?",
+          "Is possible I sit in window?",
+          "Can you put me in the glass chair?"
+        ],
+        "correct_index": 0,
+        "explanation": "'Would it be possible to...' é um pedido polido muito usado no inglês britânico."
+      },
+      {
+        "prompt_pt": "Qual verbo indica 'despachar a mala' no aeroporto?",
+        "options": [
+          "send a bag",
+          "check a bag",
+          "drop off a ticket"
+        ],
+        "correct_index": 1,
+        "explanation": "'Check a bag' (ou 'check in a bag') é a expressão padrão para despachar bagagem."
+      }
+    ]
+  },
+  {
+    "id": "b1-coffee-smalltalk",
+    "title": "Quebrando o gelo no café",
+    "level": "B1",
+    "category": "Social",
+    "accent": "en-US",
+    "estimated_minutes": 6,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Conversa rápida na fila de uma cafeteria em Nova York com um colega de trabalho.",
+    "phrases": [
+      {
+        "id": "p1",
+        "en": "I'm about to grab a quick coffee, want anything?",
+        "pt": "Estou prestes a pegar um café rápido, quer alguma coisa?",
+        "chunk": "be about to + verb",
+        "connected_speech": "I'm about to → /aɪməˈbaʊtə/ (o 't' de about quase some antes de 'to')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p2",
+        "en": "How's your week holding up so far?",
+        "pt": "Como está indo a sua semana até agora?",
+        "chunk": "holding up so far",
+        "connected_speech": "holding up → /ˈhoʊldɪŋʌp/ (o 'ng' se conecta diretamente ao 'up')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p3",
+        "en": "It's been a bit hectic, to be honest, but I'm getting through it.",
+        "pt": "Tem sido um pouco corrido, para ser sincero, mas estou dando conta.",
+        "chunk": "get through + something",
+        "connected_speech": "It's been a → /ɪtsbɪnə/ ('been' reduz para /bɪn/ e cola em 'a')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "en": "Let's catch up properly once things settle down.",
+        "pt": "Vamos colocar o papo em dia direito quando as coisas acalmarem.",
+        "chunk": "catch up + once things settle down",
+        "connected_speech": "catch up → /kætʃʌp/ (fluxo contínuo sem separação)",
+        "pause_seconds": 4
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Como dizer que você está prestes a sair de casa?",
+        "options": [
+          "I'm about to leave home.",
+          "I'm going near leave home.",
+          "I'm almost to leave home."
+        ],
+        "correct_index": 0,
+        "explanation": "'Be about to' expressa uma ação iminente."
+      },
+      {
+        "prompt_pt": "O que significa 'Let's catch up once things settle down'?",
+        "options": [
+          "Vamos correr antes que tudo acabe.",
+          "Vamos colocar o papo em dia quando a correria diminuir.",
+          "Vamos sentar no chão agora."
+        ],
+        "correct_index": 1,
+        "explanation": "'Catch up' significa atualizar as novidades e 'settle down' indica quando o ritmo acalma."
+      }
+    ]
+  },
+  {
+    "id": "b2-project-update",
+    "title": "Atualizando o time na daily",
+    "level": "B2",
+    "category": "Trabalho",
+    "accent": "en-US",
+    "estimated_minutes": 7,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Você apresenta um status rápido de projeto em uma reunião diária remota com colegas dos Estados Unidos.",
+    "phrases": [
+      {
+        "id": "p1",
+        "en": "Quick update on my end: the checkout flow is ready for review.",
+        "pt": "Atualização rápida da minha parte: o fluxo de checkout está pronto para revisão.",
+        "chunk": "on my end",
+        "connected_speech": "update on → /ˈʌpdeɪɾɑn/ (flap 't' ligando ao 'on')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "en": "I ran into a minor snag with the caching layer yesterday.",
+        "pt": "Eu esbarrei em um pequeno imprevisto com a camada de cache ontem.",
+        "chunk": "run into a minor snag",
+        "connected_speech": "ran into a → /rænɪntəwə/ (junção fluida com 'w' intrusivo)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "en": "We're still on track to wrap this up by Friday afternoon.",
+        "pt": "Ainda estamos no prazo para encerrar isso até sexta à tarde.",
+        "chunk": "on track to wrap this up",
+        "connected_speech": "wrap this up → /ræpðɪsʌp/ (o 's' liga direto ao 'up')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "en": "I'll loop you in as soon as QA signs off on it.",
+        "pt": "Vou te incluir na conversa assim que o QA aprovar.",
+        "chunk": "loop someone in / sign off on",
+        "connected_speech": "signs off on it → /saɪnzɒfɑnɪt/ (quatro palavras ligadas num só fôlego)",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual expressão descreve um pequeno imprevisto técnico sem soar alarmista?",
+        "options": [
+          "I fell inside a giant disaster.",
+          "I ran into a minor snag.",
+          "I broke all the schedule."
+        ],
+        "correct_index": 1,
+        "explanation": "'Run into a minor snag' é idiomático e profissional para relatar um obstáculo pequeno."
+      },
+      {
+        "prompt_pt": "O que significa 'loop someone in' no ambiente corporativo?",
+        "options": [
+          "Retirar a pessoa do projeto.",
+          "Repetir a mesma pergunta em círculo.",
+          "Incluir a pessoa na conversa ou atualização."
+        ],
+        "correct_index": 2,
+        "explanation": "'Loop someone in' significa trazer alguém para dentro de uma thread, decisão ou atualização."
+      }
+    ]
+  },
+  {
+    "id": "c1-diplomatic-pushback",
+    "title": "Discordando com elegância em reuniões",
+    "level": "C1",
+    "category": "Trabalho",
+    "accent": "en-GB",
+    "estimated_minutes": 8,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Em uma reunião de produto em Londres, um diretor propõe antecipar o lançamento e você precisa sinalizar riscos com diplomacia.",
+    "phrases": [
+      {
+        "id": "p1",
+        "en": "I see where you're coming from, though I have a slight reservation about the timeline.",
+        "pt": "Eu entendo o seu ponto de vista, embora eu tenha uma leve ressalva quanto ao prazo.",
+        "chunk": "see where you're coming from / slight reservation",
+        "connected_speech": "where you're → /wɛəjɔː/ (som suave sem 'r' forte no inglês britânico)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "en": "If we rush this out the door, we risk undermining user trust.",
+        "pt": "Se lançarmos isso às pressas, corremos o risco de minar a confiança do usuário.",
+        "chunk": "rush something out the door",
+        "connected_speech": "out the door → /aʊtðəˈdɔː/ (o 't' vira parada glotal antes de 'the')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "en": "Could we strike a balance by shipping a phased rollout instead?",
+        "pt": "Poderíamos encontrar um equilíbrio fazendo um lançamento gradual em vez disso?",
+        "chunk": "strike a balance by + -ing",
+        "connected_speech": "strike a → /straɪkə/ (ligação direta do 'k' com a vogal neutra)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "en": "That way we hit the milestone without cutting corners on reliability.",
+        "pt": "Desse jeito batemos a meta sem pegar atalhos na confiabilidade.",
+        "chunk": "without cutting corners on",
+        "connected_speech": "cutting corners → /ˈkʌtɪŋ ˈkɔːnəz/ (ritmo marcado nos dois 'c')",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual frase valida o argumento do colega antes de apresentar uma objeção?",
+        "options": [
+          "You are totally wrong about the deadline.",
+          "I see where you're coming from, though I have a slight reservation.",
+          "I do not accept your timeline at all."
+        ],
+        "correct_index": 1,
+        "explanation": "'I see where you're coming from' cria alinhamento antes de introduzir o contraponto com 'though'."
+      },
+      {
+        "prompt_pt": "O que significa 'cutting corners'?",
+        "options": [
+          "Fazer algo de forma apressada sacrificando a qualidade.",
+          "Reduzir o número de reuniões semanais.",
+          "Dividir o escopo entre dois times."
+        ],
+        "correct_index": 0,
+        "explanation": "'Cut corners' significa economizar tempo ou esforço comprometendo o padrão de qualidade."
+      }
+    ]
+  },
+  {
+    "id": "c2-nuanced-debate",
+    "title": "Argumentando com nuances em debates",
+    "level": "C2",
+    "category": "Social",
+    "accent": "en-GB",
+    "estimated_minutes": 8,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Um jantar informal em Edimburgo onde o grupo debate o impacto da automação no trabalho criativo.",
+    "phrases": [
+      {
+        "id": "p1",
+        "en": "That's a compelling point, yet it hinges on a fairly optimistic assumption.",
+        "pt": "Esse é um ponto convincente, mas depende de uma premissa bastante otimista.",
+        "chunk": "hinges on + assumption",
+        "connected_speech": "hinges on a → /ˈhɪndʒɪzɒnə/ (ligação encadeada de consoante e vogal)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p2",
+        "en": "It's tempting to frame this as a binary choice, when the reality is far more nuanced.",
+        "pt": "É tentador enquadrar isso como uma escolha binária, quando a realidade é muito mais nuançada.",
+        "chunk": "frame this as a binary choice",
+        "connected_speech": "as a → /æzə/ (redução rápida de 'as a' mantendo o ritmo na sílaba tônica)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p3",
+        "en": "By and large, tools amplify taste rather than replace genuine judgment.",
+        "pt": "De modo geral, ferramentas amplificam o repertório em vez de substituir o julgamento genuíno.",
+        "chunk": "By and large",
+        "connected_speech": "By and large → /ˌbaɪənˈlɑːdʒ/ ('and' reduz para /ən/)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "en": "We'd be remiss if we overlooked the unintended ripple effects down the line.",
+        "pt": "Seríamos negligentes se ignorássemos os efeitos cascata imprevistos lá na frente.",
+        "chunk": "be remiss if / ripple effects down the line",
+        "connected_speech": "if we overlooked → /ɪfwiˌəʊvəˈlʊkt/ (fluxo contínuo sem pausas artificiais)",
+        "pause_seconds": 6
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual expressão indica que um argumento depende fundamentalmente de certa premissa?",
+        "options": [
+          "It hinges on a fairly optimistic assumption.",
+          "It sleeps over an optimistic idea.",
+          "It runs beside a good guess."
+        ],
+        "correct_index": 0,
+        "explanation": "'Hinge on' expressa dependência crítica de uma condição ou premissa."
+      },
+      {
+        "prompt_pt": "O que significa 'By and large' no início de uma frase?",
+        "options": [
+          "Em escala gigante.",
+          "De modo geral / considerando o todo.",
+          "Por muito tempo."
+        ],
+        "correct_index": 1,
+        "explanation": "'By and large' é um conector sofisticado equivalente a 'em linhas gerais' ou 'no geral'."
+      }
+    ]
+  }
+]
