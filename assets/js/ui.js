@@ -10,6 +10,35 @@ import {
 import { PLAYBACK_RATES } from "./audio.js";
 import { calculateNextReview, getDueLessons, getTodayIso, isDueForReview } from "./srs.js";
 
+const ICONS = {
+  flame:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-3.5-2.5-6.5-6-8.5z"/><path d="M12 13.5a2 2 0 0 0-2 2 2 2 0 0 0 4 0c0-1-.5-1.5-2-2z"/></svg>',
+  trophy:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>',
+  arrowLeft:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+  arrowRight:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
+  play:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>',
+  stop:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>',
+  prev:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>',
+  next:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>',
+  volume:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  copy:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  sparkle:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>',
+  download:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+  upload:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
+};
+
 export function escapeHtml(value) {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -17,6 +46,10 @@ export function escapeHtml(value) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+}
+
+function formatRateLabel(rate) {
+  return rate === 1 ? "1.0x" : `${rate}x`;
 }
 
 function formatReviewBadge(progressEntry, todayIso) {
@@ -39,7 +72,7 @@ function renderLessonCard(lesson, progressMap, todayIso) {
       <div class="stack" style="gap: 8px;">
         <div class="badge-row">
           <span class="badge badge-level">${escapeHtml(lesson.level)}</span>
-          ${isGemini ? '<span class="badge badge-gemini">Reforço Gemini</span>' : `<span class="badge">${escapeHtml(lesson.category)}</span>`}
+          ${isGemini ? `<span class="badge badge-gemini">${ICONS.sparkle} Reforço Gemini</span>` : `<span class="badge">${escapeHtml(lesson.category)}</span>`}
           <span class="badge">${escapeHtml(lesson.accent)}</span>
           ${formatReviewBadge(prog, todayIso)}
         </div>
@@ -47,7 +80,7 @@ function renderLessonCard(lesson, progressMap, todayIso) {
         <p class="muted small">${escapeHtml(lesson.scenario)}</p>
       </div>
       <div class="btn-row" style="justify-content: space-between;">
-        <span class="muted small">${lesson.phrases.length} frases · ~${lesson.estimated_minutes} min</span>
+        <span class="muted small tabular">${lesson.phrases.length} frases · ~${lesson.estimated_minutes} min</span>
         <button type="button" class="btn btn-primary" data-action="open-lesson" data-lesson-id="${escapeHtml(lesson.id)}">
           ${prog ? "Revisar" : "Estudar"}
         </button>
@@ -69,7 +102,7 @@ export function renderTodayView({ lessons, state }) {
     <section class="stack-lg" aria-label="Resumo de hoje">
       <div class="card card-elevated stack">
         <div class="badge-row">
-          <span class="badge badge-due">🔥 ${state.streak.current} dia(s) seguido(s)</span>
+          <span class="badge badge-due">${ICONS.flame} ${state.streak.current} dia(s) seguido(s)</span>
           <span class="badge">Recorde: ${state.streak.best}d</span>
           <span class="badge">${completedTotal} sessões concluídas</span>
         </div>
@@ -90,13 +123,14 @@ export function renderTodayView({ lessons, state }) {
               : ""
           }
           <button type="button" class="btn btn-secondary" data-tab="import">
-            Colar reforço do Gemini
+            ${ICONS.sparkle}
+            <span>Colar reforço do Gemini</span>
           </button>
         </div>
       </div>
 
       <div class="stack">
-        <h2 class="section-title">Fila de Revisão (${dueLessons.length})</h2>
+        <h2 class="section-title tabular">Fila de Revisão (${dueLessons.length})</h2>
         ${
           dueLessons.length > 0
             ? `<div class="cards-grid">
@@ -129,7 +163,7 @@ export function renderTrackView({ lessons, state, filters }) {
         <p class="muted">Do A1 ao C2 com foco em chunks naturais e connected speech.</p>
       </div>
 
-      <div class="card stack" style="gap: 14px;">
+      <div class="card stack" style="gap: 16px;">
         <div class="stack" style="gap: 8px;">
           <span class="small muted">Filtrar por nível CEFR</span>
           <div class="filter-scroll" role="group" aria-label="Filtro de nível">
@@ -188,7 +222,8 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
       <div class="stack" style="gap: 10px;">
         <div>
           <button type="button" class="btn btn-secondary" data-action="back-from-lesson">
-            ← Voltar
+            ${ICONS.arrowLeft}
+            <span>Voltar</span>
           </button>
         </div>
         <div class="badge-row">
@@ -204,7 +239,7 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
       <!-- Pimsleur Shadowing Player -->
       <div class="card player-card stack" id="pimsleur-player">
         <div class="player-header">
-          <div>
+          <div class="stack" style="gap: 4px;">
             <h2 class="section-title">Player Pimsleur (Shadowing)</h2>
             <p class="muted small">Ouve → Pausa para repetir em voz alta → Ouve em 1.0x</p>
           </div>
@@ -224,31 +259,35 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
 
         <div class="player-controls">
           <button type="button" class="btn btn-secondary" data-action="player-prev" aria-label="Frase anterior">
-            ⏮ Anterior
+            ${ICONS.prev}
+            <span>Anterior</span>
           </button>
           <button type="button" class="btn ${isPlaying ? "btn-danger" : "btn-emerald"}" data-action="player-toggle" id="player-toggle-btn">
-            ${isPlaying ? "⏹ Parar" : "▶ Shadowing"}
+            ${isPlaying ? `${ICONS.stop}<span>Parar</span>` : `${ICONS.play}<span>Shadowing</span>`}
           </button>
           <button type="button" class="btn btn-secondary" data-action="player-next" aria-label="Próxima frase">
-            Próxima ⏭
+            <span>Próxima</span>
+            ${ICONS.next}
           </button>
         </div>
 
         <div class="player-settings">
-          <div class="rate-group" role="group" aria-label="Velocidade do áudio">
-            <span class="small muted">Velocidade:</span>
-            ${PLAYBACK_RATES.map(
-              (rate) =>
-                `<button type="button" class="rate-btn" data-action="set-rate" data-value="${rate}" aria-pressed="${playbackRate === rate}">${rate}x</button>`
-            ).join("")}
+          <div class="pref-field">
+            <span class="small muted">Velocidade</span>
+            <div class="rate-group" role="group" aria-label="Velocidade do áudio">
+              ${PLAYBACK_RATES.map(
+                (rate) =>
+                  `<button type="button" class="rate-btn" data-action="set-rate" data-value="${rate}" aria-pressed="${playbackRate === rate}">${formatRateLabel(rate)}</button>`
+              ).join("")}
+            </div>
           </div>
-          <label class="rate-group">
-            <span class="small muted">Pausa:</span>
+          <label class="pref-field">
+            <span class="small muted">Pausa</span>
             <select class="select-field" data-action="set-pause-mult" aria-label="Multiplicador de pausa">
               ${[0.8, 1.0, 1.25, 1.5]
                 .map(
                   (m) =>
-                    `<option value="${m}" ${pauseMult === m ? "selected" : ""}>${m}x</option>`
+                    `<option value="${m}" ${pauseMult === m ? "selected" : ""}>${m === 1 ? "1.0x" : `${m}x`}</option>`
                 )
                 .join("")}
             </select>
@@ -258,25 +297,26 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
 
       <!-- Phrases & Connected Speech -->
       <div class="stack">
-        <h2 class="section-title">Chunks &amp; Connected Speech (${lesson.phrases.length})</h2>
+        <h2 class="section-title tabular">Chunks &amp; Connected Speech (${lesson.phrases.length})</h2>
         ${lesson.phrases
           .map((phrase, idx) => {
             const isActive = isPlaying && activeIdx === idx;
             return `
               <article class="card phrase-card ${isActive ? "is-active" : ""}" data-phrase-card="${idx}">
                 <div class="phrase-top">
-                  <div class="stack" style="gap: 4px; flex: 1;">
+                  <div class="stack" style="gap: 5px; flex: 1;">
                     <p class="phrase-en">${idx + 1}. ${escapeHtml(phrase.en)}</p>
                     <p class="phrase-pt">${escapeHtml(phrase.pt)}</p>
                   </div>
                   <button type="button" class="btn btn-secondary" data-action="play-phrase" data-phrase-index="${idx}" aria-label="Ouvir frase ${idx + 1}">
-                    🔊 Ouvir
+                    ${ICONS.volume}
+                    <span>Ouvir</span>
                   </button>
                 </div>
                 <div class="phrase-meta">
                   <span class="chunk-pill">Chunk: ${escapeHtml(phrase.chunk)}</span>
                   <span class="muted"><strong>Connected speech:</strong> ${escapeHtml(phrase.connected_speech)}</span>
-                  <span class="muted small">Pausa base de shadowing: ${phrase.pause_seconds}s</span>
+                  <span class="muted small tabular">Pausa base de shadowing: ${phrase.pause_seconds}s</span>
                 </div>
               </article>
             `;
@@ -286,7 +326,7 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
 
       <!-- Interactive Quiz -->
       <div class="stack">
-        <h2 class="section-title">Quiz Rápido (${lesson.quiz.length})</h2>
+        <h2 class="section-title tabular">Quiz Rápido (${lesson.quiz.length})</h2>
         ${lesson.quiz
           .map((item, qIdx) => {
             const selected = quizAnswers[qIdx];
@@ -313,7 +353,7 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
                 ${
                   answered
                     ? `<div class="quiz-feedback">
-                        <strong>${selected === item.correct_index ? "✓ Correto!" : "✕ Quase lá."}</strong>
+                        <strong>${selected === item.correct_index ? "Correto." : "Quase lá."}</strong>
                         ${escapeHtml(item.explanation)}
                       </div>`
                     : ""
@@ -327,7 +367,7 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
       <!-- Gemini Mission Bridge -->
       <div class="card card-elevated stack">
         <div class="badge-row">
-          <span class="badge badge-gemini">✦ Ciclo Híbrido</span>
+          <span class="badge badge-gemini">${ICONS.sparkle} Ciclo Híbrido</span>
           <span class="badge">Até 6 trocas</span>
         </div>
         <h2 class="section-title">Missão no Gemini</h2>
@@ -336,13 +376,15 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
         </p>
         <div class="btn-row">
           <button type="button" class="btn btn-emerald" data-action="copy-gemini-prompt">
-            📋 Copiar Missão no Gemini
+            ${ICONS.copy}
+            <span>Copiar Missão no Gemini</span>
           </button>
           <button type="button" class="btn btn-secondary" data-action="toggle-prompt-preview">
             ${showPromptPreview ? "Ocultar prompt" : "Ver prompt"}
           </button>
           <button type="button" class="btn btn-secondary" data-tab="import">
-            Importar JSON de retorno →
+            <span>Importar JSON de retorno</span>
+            ${ICONS.arrowRight}
           </button>
         </div>
         ${showPromptPreview ? `<pre class="prompt-preview">${escapeHtml(promptText)}</pre>` : ""}
@@ -431,7 +473,7 @@ export function renderImportView({ state, importDraft, importFeedback }) {
       </div>
 
       <div class="stack">
-        <h2 class="section-title">Seus Reforços Importados (${customLessons.length})</h2>
+        <h2 class="section-title tabular">Seus Reforços Importados (${customLessons.length})</h2>
         ${
           customLessons.length > 0
             ? `<div class="cards-grid">
@@ -442,7 +484,7 @@ export function renderImportView({ state, importDraft, importFeedback }) {
                     <div class="stack" style="gap: 8px;">
                       <div class="badge-row">
                         <span class="badge badge-level">${escapeHtml(lesson.level)}</span>
-                        <span class="badge badge-gemini">Reforço Gemini</span>
+                        <span class="badge badge-gemini">${ICONS.sparkle} Reforço Gemini</span>
                         <span class="badge">${escapeHtml(lesson.created_at)}</span>
                       </div>
                       <h3 class="lesson-card-title">${escapeHtml(lesson.title)}</h3>
@@ -493,11 +535,11 @@ export function renderProgressView({ lessons, state, backupFeedback }) {
 
       <div class="stats-grid">
         <div class="stat-card">
-          <span class="stat-value">🔥 ${state.streak.current}d</span>
+          <span class="stat-value">${ICONS.flame}<span>${state.streak.current}d</span></span>
           <span class="stat-label">Sequência atual</span>
         </div>
         <div class="stat-card">
-          <span class="stat-value">🏆 ${state.streak.best}d</span>
+          <span class="stat-value">${ICONS.trophy}<span>${state.streak.best}d</span></span>
           <span class="stat-label">Melhor sequência</span>
         </div>
         <div class="stat-card">
@@ -534,17 +576,21 @@ export function renderProgressView({ lessons, state, backupFeedback }) {
       <div class="card stack">
         <h2 class="section-title">Preferências</h2>
         <div class="player-settings">
-          <div class="rate-group">
-            <span class="small muted">Tema:</span>
-            <button type="button" class="rate-btn" data-action="set-theme" data-value="dark" aria-pressed="${state.preferences.theme === "dark"}">Escuro</button>
-            <button type="button" class="rate-btn" data-action="set-theme" data-value="light" aria-pressed="${state.preferences.theme === "light"}">Claro</button>
+          <div class="pref-field">
+            <span class="small muted">Tema</span>
+            <div class="rate-group" role="group" aria-label="Tema da interface">
+              <button type="button" class="rate-btn" data-action="set-theme" data-value="dark" aria-pressed="${state.preferences.theme === "dark"}">Escuro</button>
+              <button type="button" class="rate-btn" data-action="set-theme" data-value="light" aria-pressed="${state.preferences.theme === "light"}">Claro</button>
+            </div>
           </div>
-          <div class="rate-group">
-            <span class="small muted">Velocidade padrão:</span>
-            ${PLAYBACK_RATES.map(
-              (rate) =>
-                `<button type="button" class="rate-btn" data-action="set-rate" data-value="${rate}" aria-pressed="${state.preferences.playback_rate === rate}">${rate}x</button>`
-            ).join("")}
+          <div class="pref-field">
+            <span class="small muted">Velocidade padrão</span>
+            <div class="rate-group" role="group" aria-label="Velocidade padrão">
+              ${PLAYBACK_RATES.map(
+                (rate) =>
+                  `<button type="button" class="rate-btn" data-action="set-rate" data-value="${rate}" aria-pressed="${state.preferences.playback_rate === rate}">${formatRateLabel(rate)}</button>`
+              ).join("")}
+            </div>
           </div>
         </div>
       </div>
@@ -556,10 +602,12 @@ export function renderProgressView({ lessons, state, backupFeedback }) {
         </p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" data-action="export-backup">
-            ⬇ Exportar Backup (.json)
+            ${ICONS.download}
+            <span>Exportar Backup (.json)</span>
           </button>
           <label class="btn btn-secondary" for="backup-file-input">
-            ⬆ Importar Backup (.json)
+            ${ICONS.upload}
+            <span>Importar Backup (.json)</span>
           </label>
           <input id="backup-file-input" type="file" accept=".json,application/json" class="sr-only">
         </div>
@@ -631,7 +679,9 @@ export function updatePlayerDom(playerState, totalPhrases) {
   if (toggleBtn) {
     const isPlaying = playerState.status === "playing";
     toggleBtn.className = `btn ${isPlaying ? "btn-danger" : "btn-emerald"}`;
-    toggleBtn.textContent = isPlaying ? "⏹ Parar" : "▶ Shadowing";
+    toggleBtn.innerHTML = isPlaying
+      ? `${ICONS.stop}<span>Parar</span>`
+      : `${ICONS.play}<span>Shadowing</span>`;
   }
   if (noticeEl) {
     if (playerState.notice) {

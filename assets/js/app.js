@@ -110,20 +110,27 @@ function applyTheme(theme) {
   }
 }
 
+let toastTimer = null;
+
 function showToast(message) {
   const region = document.getElementById("toast-region");
   if (!region) return;
+  region.innerHTML = "";
   const el = document.createElement("div");
   el.className = "toast";
   el.textContent = message;
   region.appendChild(el);
-  setTimeout(() => el.remove(), 3000);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.remove();
+    toastTimer = null;
+  }, 2600);
 }
 
 function syncNavigation() {
-  const streakEl = document.getElementById("header-streak");
-  if (streakEl) {
-    streakEl.textContent = `🔥 ${runtime.state.streak.current}d`;
+  const streakVal = document.getElementById("header-streak-value");
+  if (streakVal) {
+    streakVal.textContent = `${runtime.state.streak.current}d`;
   }
 
   document.querySelectorAll("[data-tab]").forEach((btn) => {
