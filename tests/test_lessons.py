@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import validate_lessons as vl  # noqa: E402
+import generate_audio as ga  # noqa: E402
 
 
 LESSONS_PATH = ROOT / "data" / "lessons.json"
@@ -137,3 +138,19 @@ def test_rejects_invalid_quiz_correct_index_and_bool() -> None:
 
 def test_cli_main_returns_zero_for_valid_catalog() -> None:
     assert vl.main([str(LESSONS_PATH)]) == 0
+
+
+def test_select_voice_alternates_by_accent_and_index() -> None:
+    assert ga.select_voice("en-US", 0) == "en-US-AndrewNeural"
+    assert ga.select_voice("en-US", 1) == "en-US-AvaNeural"
+    assert ga.select_voice("en-US", 2) == "en-US-AndrewNeural"
+    assert ga.select_voice("en-GB", 0) == "en-GB-RyanNeural"
+    assert ga.select_voice("en-GB", 1) == "en-GB-SoniaNeural"
+    assert ga.select_voice("en-GB", 3) == "en-GB-SoniaNeural"
+
+
+def test_audio_output_path_structure() -> None:
+    root = Path("data/audio")
+    result = ga.audio_output_path(root, "b1-coffee-smalltalk", "p1")
+    assert result == Path("data/audio/b1-coffee-smalltalk/p1.mp3")
+
