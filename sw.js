@@ -1,4 +1,4 @@
-const CACHE_NAME = "fluentloop-cache-v1";
+const CACHE_NAME = "fluentloop-cache-v2";
 
 const APP_SHELL_ASSETS = [
   "./",
@@ -11,6 +11,7 @@ const APP_SHELL_ASSETS = [
   "./assets/js/storage.js",
   "./assets/js/srs.js",
   "./assets/js/audio.js",
+  "./assets/js/speechDiff.js",
   "./assets/js/geminiBridge.js",
   "./assets/js/ui.js",
   "./data/lessons.json",
@@ -34,7 +35,7 @@ self.addEventListener("install", (event) => {
           await Promise.allSettled(audioUrls.map((url) => cache.add(url)));
         }
       } catch {
-        // Offline or audio not generated yet; app shell remains cached.
+        // Offline or audio unavailable; app shell remains cached.
       }
     })
   );

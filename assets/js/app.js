@@ -1,5 +1,5 @@
 /**
- * FluentLoop App Bootstrap, Global State, Routing, and Event Wiring.
+ * FluentLoop V2 App Bootstrap, Global State, Routing, and Event Wiring.
  */
 
 import { PimsleurPlayer, PLAYBACK_RATES } from "./audio.js";
@@ -20,63 +20,72 @@ import {
   updatePlayerDom,
 } from "./ui.js";
 
-const SAMPLE_GEMINI_RESPONSE = `Excelente roleplay! Notei dois pontos rápidos para reforçar. Aqui está o seu bloco personalizado:
-
-\`\`\`json
+const SAMPLE_GEMINI_RESPONSE = `\`\`\`json
 {
-  "id": "gemini-b1-reforco-demo",
-  "title": "Reforço: Conversa natural no café",
+  "id": "gemini-b1-live-reforco-demo",
+  "title": "Reforço Live: Alinhamento de prazo",
   "level": "B1",
   "category": "Reforço Gemini",
+  "topics": ["Present Perfect", "Phrasal Verbs"],
+  "grammar_note": "Corrige o uso de Present Perfect ('have run into') e phrasal verbs de trabalho observados no Gemini Live.",
   "accent": "en-US",
-  "estimated_minutes": 4,
+  "estimated_minutes": 5,
   "source": "gemini",
   "created_at": "${getTodayIso()}",
-  "scenario": "Reforço personalizado com base nos chunks praticados no roleplay.",
+  "scenario": "Reforço personalizado gerado após sessão por voz no Gemini Live.",
   "phrases": [
     {
       "id": "p1",
-      "en": "I'm about to head into a meeting, can we talk later?",
-      "pt": "Estou prestes a entrar em uma reunião, podemos falar depois?",
-      "chunk": "be about to head into",
-      "connected_speech": "about to → /əˈbaʊtə/ (redução suave do 't')",
+      "speaker": "Tutor",
+      "en": "Have you had a chance to review the updated timeline yet?",
+      "pt": "Você já teve a chance de revisar o cronograma atualizado?",
+      "chunk": "have a chance to + verb",
+      "connected_speech": "had a → /hæɾə/ (flap 'd' ligando ao 'a')",
       "pause_seconds": 4
     },
     {
       "id": "p2",
-      "en": "Thanks for checking in, I really appreciate it.",
-      "pt": "Obrigado por perguntar como estou, eu realmente valorizo isso.",
-      "chunk": "thanks for checking in",
-      "connected_speech": "checking in → /ˈtʃɛkɪŋɪn/ (ligação direta sem pausa)",
-      "pause_seconds": 4
+      "speaker": "You",
+      "en": "We've run into a minor bug, so we'll push the release by one day.",
+      "pt": "Esbarramos em um pequeno bug, então vamos adiar o lançamento em um dia.",
+      "chunk": "run into / push by one day",
+      "connected_speech": "run into a → /rʌnɪntəwə/",
+      "pause_seconds": 5
     },
     {
       "id": "p3",
-      "en": "Let's touch base early next week once things calm down.",
-      "pt": "Vamos nos falar no começo da próxima semana quando tudo acalmar.",
-      "chunk": "touch base / calm down",
-      "connected_speech": "once things → /wʌnsθɪŋz/ (fluxo contínuo)",
+      "speaker": "Tutor",
+      "en": "Let's reach out to the client right after this call.",
+      "pt": "Vamos entrar em contato com o cliente logo depois desta chamada.",
+      "chunk": "reach out to / right after",
+      "connected_speech": "right after → /raɪɾˈæftər/",
       "pause_seconds": 4
     }
   ],
   "quiz": [
     {
-      "prompt_pt": "Qual chunk significa 'entrar rapidamente em contato para alinhar'?",
-      "options": ["touch base", "fall apart", "run out"],
+      "prompt_pt": "Qual frase usa corretamente o Present Perfect para perguntar até o momento atual?",
+      "options": [
+        "Have you had a chance to review it yet?",
+        "Did you had a chance to review it yet?",
+        "Have you chance to review it?"
+      ],
       "correct_index": 0,
-      "explanation": "'Touch base' é muito usado em contexto profissional e social nos EUA."
+      "explanation": "O Present Perfect usa 'have + particípio (had)'."
     },
     {
-      "prompt_pt": "Como agradecer alguém que perguntou como você está?",
-      "options": ["Thanks for checking in.", "Thanks for looking up.", "Thanks for going out."],
-      "correct_index": 0,
-      "explanation": "'Check in' significa checar como a pessoa está."
+      "prompt_pt": "O que significa 'reach out to the client'?",
+      "options": [
+        "Ignorar o cliente.",
+        "Entrar em contato com o cliente.",
+        "Cancelar o contrato."
+      ],
+      "correct_index": 1,
+      "explanation": "'Reach out to' é o phrasal verb padrão para iniciar contato."
     }
   ]
 }
-\`\`\`
-
-Bons estudos!`;
+\`\`\``;
 
 const runtime = {
   baseLessons: [],
@@ -84,7 +93,7 @@ const runtime = {
   activeTab: "today", // today | track | import | progress
   previousTab: "today",
   activeLessonId: null,
-  filters: { level: "ALL", category: "ALL" },
+  filters: { level: "ALL", topic: "ALL", search: "" },
   quizAnswers: {},
   showPromptPreview: false,
   importDraft: "",
@@ -222,7 +231,7 @@ async function copyTextToClipboard(text) {
 }
 
 function openLesson(lessonId) {
-  runtime.player.stop();
+  runtime.player.stop({ clearSession: true });
   runtime.previousTab = runtime.activeTab;
   runtime.activeLessonId = lessonId;
   runtime.quizAnswers = {};
@@ -232,12 +241,21 @@ function openLesson(lessonId) {
 }
 
 function switchTab(tab) {
-  runtime.player.stop();
+  runtime.player.stop({ clearSession: true });
   runtime.activeLessonId = null;
   runtime.activeTab = tab;
   runtime.backupFeedback = null;
   render();
   window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function startShadowForIndex(lesson, index) {
+  runtime.player.startInteractiveShadowing(lesson, index, {
+    playbackRate: runtime.state.preferences.playback_rate,
+    autoPauseMultiplier: runtime.state.preferences.auto_pause_multiplier,
+    recordingEnabled: runtime.state.preferences.recording_enabled,
+    speechRecognitionEnabled: runtime.state.preferences.speech_recognition_enabled,
+  });
 }
 
 function handleActionClick(target) {
@@ -266,6 +284,21 @@ function handleActionClick(target) {
       break;
     }
 
+    case "set-recording": {
+      runtime.state.preferences.recording_enabled = target.getAttribute("data-value") === "true";
+      saveState(runtime.state);
+      render();
+      break;
+    }
+
+    case "set-speech-rec": {
+      runtime.state.preferences.speech_recognition_enabled =
+        target.getAttribute("data-value") === "true";
+      saveState(runtime.state);
+      render();
+      break;
+    }
+
     case "open-lesson": {
       const id = target.getAttribute("data-lesson-id");
       if (id) openLesson(id);
@@ -283,8 +316,14 @@ function handleActionClick(target) {
       break;
     }
 
-    case "filter-category": {
-      runtime.filters.category = target.getAttribute("data-value") || "ALL";
+    case "filter-topic": {
+      runtime.filters.topic = target.getAttribute("data-value") || "ALL";
+      render();
+      break;
+    }
+
+    case "reset-track-filters": {
+      runtime.filters = { level: "ALL", topic: "ALL", search: "" };
       render();
       break;
     }
@@ -295,12 +334,26 @@ function handleActionClick(target) {
         runtime.state.preferences.playback_rate = rate;
         saveState(runtime.state);
         render();
-        showToast(`Velocidade ajustada para ${rate}x`);
+        showToast(`Velocidade ajustada para ${rate === 1 ? "1.0" : rate}x`);
       }
       break;
     }
 
-    case "play-phrase": {
+    case "play-dialogue": {
+      if (!lesson) break;
+      const pState = runtime.player.getState();
+      if (pState.status === "playing" && pState.phase === "dialogue") {
+        runtime.player.stop();
+      } else {
+        runtime.player.playFullDialogue(lesson, {
+          playbackRate: runtime.state.preferences.playback_rate,
+        });
+      }
+      break;
+    }
+
+    case "play-phrase":
+    case "play-native-current": {
       if (!lesson) break;
       const idx = Number(target.getAttribute("data-phrase-index"));
       runtime.player.playSinglePhrase(lesson, idx, {
@@ -309,19 +362,32 @@ function handleActionClick(target) {
       break;
     }
 
+    case "play-user-recording": {
+      runtime.player.playUserRecording();
+      break;
+    }
+
+    case "shadow-phrase": {
+      if (!lesson) break;
+      const idx = Number(target.getAttribute("data-phrase-index"));
+      startShadowForIndex(lesson, idx);
+      break;
+    }
+
+    case "finish-recording": {
+      runtime.player.finishRecordingEarly();
+      break;
+    }
+
     case "player-toggle": {
       if (!lesson) break;
-      if (runtime.player.getState().status === "playing") {
+      const pState = runtime.player.getState();
+      if (pState.phase === "recording") {
+        runtime.player.finishRecordingEarly();
+      } else if (pState.status === "playing" && pState.phase !== "dialogue") {
         runtime.player.stop();
       } else {
-        const startIdx =
-          runtime.player.getState().phase === "completed"
-            ? 0
-            : runtime.player.getState().phraseIndex;
-        runtime.player.startShadowing(lesson, startIdx, {
-          playbackRate: runtime.state.preferences.playback_rate,
-          autoPauseMultiplier: runtime.state.preferences.auto_pause_multiplier,
-        });
+        startShadowForIndex(lesson, pState.phraseIndex || 0);
       }
       break;
     }
@@ -329,20 +395,14 @@ function handleActionClick(target) {
     case "player-prev": {
       if (!lesson) break;
       const prevIdx = Math.max(0, runtime.player.getState().phraseIndex - 1);
-      runtime.player.startShadowing(lesson, prevIdx, {
-        playbackRate: runtime.state.preferences.playback_rate,
-        autoPauseMultiplier: runtime.state.preferences.auto_pause_multiplier,
-      });
+      startShadowForIndex(lesson, prevIdx);
       break;
     }
 
     case "player-next": {
       if (!lesson) break;
       const nextIdx = Math.min(lesson.phrases.length - 1, runtime.player.getState().phraseIndex + 1);
-      runtime.player.startShadowing(lesson, nextIdx, {
-        playbackRate: runtime.state.preferences.playback_rate,
-        autoPauseMultiplier: runtime.state.preferences.auto_pause_multiplier,
-      });
+      startShadowForIndex(lesson, nextIdx);
       break;
     }
 
@@ -360,7 +420,7 @@ function handleActionClick(target) {
       copyTextToClipboard(prompt).then((copied) => {
         showToast(
           copied
-            ? "Prompt 'Missão no Gemini' copiado!"
+            ? "Missão Gemini Live copiada! Cole no Gemini e ative o Live."
             : "Não foi possível copiar automaticamente — abra 'Ver prompt'."
         );
       });
@@ -407,7 +467,7 @@ function handleActionClick(target) {
           messages: [`Aula '${res.lesson.title}' importada e adicionada à fila de hoje!`],
           lessonId: res.lesson.id,
         };
-        showToast("Reforço do Gemini importado!");
+        showToast("Reforço do Gemini Live importado!");
       }
       render();
       break;
@@ -448,7 +508,7 @@ function handleActionClick(target) {
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
-      showToast("Backup exportado com sucesso!");
+      showToast("Backup V2 exportado com sucesso!");
       break;
     }
   }
@@ -475,7 +535,7 @@ function bindEvents() {
       if (Number.isFinite(mult) && mult >= 0.5 && mult <= 2.5) {
         runtime.state.preferences.auto_pause_multiplier = mult;
         saveState(runtime.state);
-        showToast(`Multiplicador de pausa: ${mult}x`);
+        showToast(`Janela de fala: ${mult === 1 ? "1.0" : mult}x`);
       }
     } else if (target.id === "backup-file-input") {
       const file = target.files?.[0];
@@ -501,14 +561,29 @@ function bindEvents() {
   document.addEventListener("input", (event) => {
     if (event.target.id === "gemini-json-input") {
       runtime.importDraft = event.target.value;
+    } else if (event.target.id === "track-search-input") {
+      runtime.filters.search = event.target.value;
+      const cursorPos = event.target.selectionStart;
+      render();
+      const restored = document.getElementById("track-search-input");
+      if (restored) {
+        restored.focus();
+        if (typeof cursorPos === "number") {
+          restored.setSelectionRange(cursorPos, cursorPos);
+        }
+      }
     }
+  });
+
+  window.addEventListener("beforeunload", () => {
+    runtime.player?.stop({ clearSession: true });
   });
 }
 
 function registerServiceWorker() {
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {
-      // Service Worker unavailable (e.g. file:// origin); app continues normally.
+      // Service Worker unavailable; app continues normally.
     });
   }
 }
@@ -519,7 +594,7 @@ async function init() {
   runtime.player = new PimsleurPlayer((playerState) => {
     const activeLesson = getActiveLesson();
     if (activeLesson) {
-      updatePlayerDom(playerState, activeLesson.phrases.length);
+      updatePlayerDom(playerState, activeLesson);
     }
   });
 

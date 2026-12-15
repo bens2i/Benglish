@@ -1,9 +1,8 @@
 /**
- * UI rendering functions for FluentLoop (Hoje, Trilha, Aula, Importar, Progresso).
+ * UI rendering functions for FluentLoop V2 (Hoje, Trilha dinâmica, Aula com Diálogo/Shadowing, Importar, Progresso).
  */
 
 import {
-  ALLOWED_CATEGORIES,
   ALLOWED_LEVELS,
   buildGeminiMissionPrompt,
 } from "./geminiBridge.js";
@@ -29,6 +28,10 @@ const ICONS = {
     '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>',
   volume:
     '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  mic:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/></svg>',
+  headphones:
+    '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
   copy:
     '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
   sparkle:
@@ -52,6 +55,27 @@ function formatRateLabel(rate) {
   return rate === 1 ? "1.0x" : `${rate}x`;
 }
 
+/**
+ * Dynamically build topic filter list from the union of all lessons' topics,
+ * sorted by frequency descending then alphabetically.
+ * @param {Array<object>} lessons
+ * @returns {Array<{ topic: string, count: number }>}
+ */
+export function getDynamicTopics(lessons) {
+  const counts = new Map();
+  for (const lesson of lessons) {
+    if (!Array.isArray(lesson.topics)) continue;
+    for (const raw of lesson.topics) {
+      const topic = String(raw || "").trim();
+      if (!topic) continue;
+      counts.set(topic, (counts.get(topic) || 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .map(([topic, count]) => ({ topic, count }))
+    .sort((a, b) => b.count - a.count || a.topic.localeCompare(b.topic));
+}
+
 function formatReviewBadge(progressEntry, todayIso) {
   if (!progressEntry) {
     return '<span class="badge">Nova</span>';
@@ -66,6 +90,7 @@ function formatReviewBadge(progressEntry, todayIso) {
 function renderLessonCard(lesson, progressMap, todayIso) {
   const prog = progressMap[lesson.id];
   const isGemini = lesson.source === "gemini";
+  const topics = Array.isArray(lesson.topics) ? lesson.topics : [];
 
   return `
     <article class="card lesson-card">
@@ -78,9 +103,16 @@ function renderLessonCard(lesson, progressMap, todayIso) {
         </div>
         <h3 class="lesson-card-title">${escapeHtml(lesson.title)}</h3>
         <p class="muted small">${escapeHtml(lesson.scenario)}</p>
+        ${
+          topics.length > 0
+            ? `<div class="badge-row">${topics
+                .map((t) => `<span class="badge">${escapeHtml(t)}</span>`)
+                .join("")}</div>`
+            : ""
+        }
       </div>
       <div class="btn-row" style="justify-content: space-between;">
-        <span class="muted small tabular">${lesson.phrases.length} frases · ~${lesson.estimated_minutes} min</span>
+        <span class="muted small tabular">${lesson.phrases.length} falas · ~${lesson.estimated_minutes} min</span>
         <button type="button" class="btn btn-primary" data-action="open-lesson" data-lesson-id="${escapeHtml(lesson.id)}">
           ${prog ? "Revisar" : "Estudar"}
         </button>
@@ -110,8 +142,8 @@ export function renderTodayView({ lessons, state }) {
         <p class="muted">
           ${
             dueLessons.length > 0
-              ? `Você tem <strong>${dueLessons.length}</strong> aula(s) prontas para shadowing e revisão espaçada.`
-              : "Excelente consistência. Você pode explorar outra aula na trilha ou importar um reforço do Gemini."
+              ? `Você tem <strong>${dueLessons.length}</strong> aula(s) prontas para diálogo completo, shadowing com voz e revisão espaçada.`
+              : "Excelente consistência. Você pode explorar outra aula na trilha ou importar um reforço do Gemini Live."
           }
         </p>
         <div class="btn-row">
@@ -134,10 +166,15 @@ export function renderTodayView({ lessons, state }) {
         ${
           dueLessons.length > 0
             ? `<div class="cards-grid">
-                ${dueLessons.map((lesson) => renderLessonCard(lesson, state.progress, todayIso)).join("")}
-              </div>`
+                ${dueLessons.slice(0, 6).map((lesson) => renderLessonCard(lesson, state.progress, todayIso)).join("")}
+              </div>
+              ${
+                dueLessons.length > 6
+                  ? `<div><button type="button" class="btn btn-secondary" data-tab="track">Ver todas as ${dueLessons.length} aulas na Trilha</button></div>`
+                  : ""
+              }`
             : `<div class="card stack">
-                <p class="muted">Nenhuma aula pendente no SRS para hoje. Que tal fazer uma nova missão de roleplay no Gemini?</p>
+                <p class="muted">Nenhuma aula pendente no SRS para hoje. Que tal fazer uma nova missão no Gemini Live?</p>
                 <div>
                   <button type="button" class="btn btn-secondary" data-tab="track">Ver toda a trilha</button>
                 </div>
@@ -150,22 +187,45 @@ export function renderTodayView({ lessons, state }) {
 
 export function renderTrackView({ lessons, state, filters }) {
   const todayIso = getTodayIso();
+  const dynamicTopics = getDynamicTopics(lessons);
+  const query = (filters.search || "").trim().toLowerCase();
+
   const filtered = lessons.filter((lesson) => {
     const levelMatch = filters.level === "ALL" || lesson.level === filters.level;
-    const categoryMatch = filters.category === "ALL" || lesson.category === filters.category;
-    return levelMatch && categoryMatch;
+    const topicMatch =
+      filters.topic === "ALL" ||
+      (Array.isArray(lesson.topics) && lesson.topics.includes(filters.topic));
+    const searchMatch =
+      !query ||
+      lesson.title.toLowerCase().includes(query) ||
+      lesson.scenario.toLowerCase().includes(query) ||
+      (lesson.grammar_note || "").toLowerCase().includes(query) ||
+      (Array.isArray(lesson.topics) &&
+        lesson.topics.some((t) => t.toLowerCase().includes(query)));
+    return levelMatch && topicMatch && searchMatch;
   });
 
   return `
     <section class="stack-lg" aria-label="Trilha de aulas">
       <div class="stack" style="gap: 6px;">
-        <h1 class="page-title">Trilha de Aulas</h1>
-        <p class="muted">Do A1 ao C2 com foco em chunks naturais e connected speech.</p>
+        <h1 class="page-title">Trilha de Aulas (${lessons.length})</h1>
+        <p class="muted">24 diálogos completos do A1 ao C2 com matriz gramatical, chunks e connected speech.</p>
       </div>
 
-      <div class="card stack" style="gap: 16px;">
-        <div class="stack" style="gap: 8px;">
-          <span class="small muted">Filtrar por nível CEFR</span>
+      <div class="card stack" style="gap: 14px;">
+        <div class="stack" style="gap: 6px;">
+          <label for="track-search-input" class="small muted">Buscar por tema, título ou cenário</label>
+          <input
+            id="track-search-input"
+            type="search"
+            class="search-field"
+            placeholder="Ex.: Present Perfect, Phrasal Verbs, aeroporto, reunião..."
+            value="${escapeHtml(filters.search || "")}"
+          >
+        </div>
+
+        <div class="stack" style="gap: 6px;">
+          <span class="small muted">Nível CEFR</span>
           <div class="filter-scroll" role="group" aria-label="Filtro de nível">
             <button type="button" class="chip" data-action="filter-level" data-value="ALL" aria-pressed="${filters.level === "ALL"}">Todos</button>
             ${ALLOWED_LEVELS.map(
@@ -175,28 +235,110 @@ export function renderTrackView({ lessons, state, filters }) {
           </div>
         </div>
 
-        <div class="stack" style="gap: 8px;">
-          <span class="small muted">Filtrar por categoria</span>
-          <div class="filter-scroll" role="group" aria-label="Filtro de categoria">
-            <button type="button" class="chip" data-action="filter-category" data-value="ALL" aria-pressed="${filters.category === "ALL"}">Todas</button>
-            ${ALLOWED_CATEGORIES.map(
-              (cat) =>
-                `<button type="button" class="chip" data-action="filter-category" data-value="${escapeHtml(cat)}" aria-pressed="${filters.category === cat}">${escapeHtml(cat)}</button>`
-            ).join("")}
+        <div class="stack" style="gap: 6px;">
+          <span class="small muted">Tema gramatical / funcional (${dynamicTopics.length})</span>
+          <div class="filter-scroll" role="group" aria-label="Filtro dinâmico de tema">
+            <button type="button" class="chip" data-action="filter-topic" data-value="ALL" aria-pressed="${filters.topic === "ALL"}">Todos os temas</button>
+            ${dynamicTopics
+              .map(
+                ({ topic, count }) =>
+                  `<button type="button" class="chip" data-action="filter-topic" data-value="${escapeHtml(topic)}" aria-pressed="${filters.topic === topic}">${escapeHtml(topic)} (${count})</button>`
+              )
+              .join("")}
           </div>
         </div>
       </div>
+
+      <p class="muted small tabular">Exibindo ${filtered.length} de ${lessons.length} aula(s)</p>
 
       ${
         filtered.length > 0
           ? `<div class="cards-grid">
               ${filtered.map((lesson) => renderLessonCard(lesson, state.progress, todayIso)).join("")}
             </div>`
-          : `<div class="card">
-              <p class="muted">Nenhuma aula encontrada com os filtros atuais.</p>
+          : `<div class="card stack">
+              <p class="muted">Nenhuma aula encontrada com os filtros combinados atuais.</p>
+              <div>
+                <button type="button" class="btn btn-secondary" data-action="reset-track-filters">Limpar filtros</button>
+              </div>
             </div>`
       }
     </section>
+  `;
+}
+
+export function renderShadowingFeedbackHtml(playerState, lesson) {
+  const result = playerState.shadowResult;
+  const isRecording = playerState.phase === "recording";
+
+  if (isRecording) {
+    const phrase = lesson.phrases[playerState.phraseIndex];
+    return `
+      <div class="shadowing-feedback">
+        <div class="badge-row" style="justify-content: space-between;">
+          <span class="badge badge-due">${ICONS.mic} Gravando sua voz…</span>
+          <button type="button" class="btn btn-secondary" data-action="finish-recording">
+            Concluir fala
+          </button>
+        </div>
+        <p class="small muted">Repita em voz alta:</p>
+        <p class="phrase-en">${escapeHtml(phrase?.en || "")}</p>
+        ${
+          playerState.liveTranscript
+            ? `<p class="small muted">Capturado: “${escapeHtml(playerState.liveTranscript)}”</p>`
+            : ""
+        }
+      </div>
+    `;
+  }
+
+  if (!result) return "";
+
+  const phrase = lesson.phrases[result.phraseIndex];
+  const diff = result.diff;
+
+  return `
+    <div class="shadowing-feedback">
+      <div class="badge-row" style="justify-content: space-between;">
+        <span class="badge badge-level">Resultado · Fala ${result.phraseIndex + 1}</span>
+        ${
+          diff
+            ? `<span class="badge ${diff.percent >= 80 ? "badge-gemini" : "badge-due"}">Acerto: ${diff.percent}% (${diff.hits}/${diff.total})</span>`
+            : `<span class="badge">Autoavaliação auditiva</span>`
+        }
+      </div>
+
+      ${
+        diff
+          ? `<div class="diff-sentence" aria-label="Comparação palavra por palavra">
+              ${diff.words
+                .map(
+                  (w) =>
+                    `<span class="${w.matched ? "word-hit" : "word-miss"}">${escapeHtml(w.text)}</span>`
+                )
+                .join("")}
+            </div>
+            <p class="small muted">
+              ${
+                diff.transcript
+                  ? `Você disse: “${escapeHtml(diff.transcript)}”`
+                  : "Nenhuma fala reconhecida — tente novamente falando mais próximo ao microfone."
+              }
+            </p>`
+          : `<p class="phrase-en">${escapeHtml(phrase?.en || "")}</p>`
+      }
+
+      <div class="compare-actions">
+        <button type="button" class="btn btn-secondary" data-action="play-native-current" data-phrase-index="${result.phraseIndex}">
+          ${ICONS.volume}
+          <span>Ouvir Nativo</span>
+        </button>
+        <button type="button" class="btn btn-emerald" data-action="play-user-recording" ${result.hasRecording ? "" : "disabled"}>
+          ${ICONS.mic}
+          <span>Ouvir Minha Voz</span>
+        </button>
+      </div>
+    </div>
   `;
 }
 
@@ -206,7 +348,9 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
   const playbackRate = state.preferences.playback_rate;
   const pauseMult = state.preferences.auto_pause_multiplier;
   const isPlaying = playerState.status === "playing";
+  const isDialogue = isPlaying && playerState.phase === "dialogue";
   const activeIdx = playerState.phraseIndex;
+  const topics = Array.isArray(lesson.topics) ? lesson.topics : [];
 
   const previewIntervals = {
     again: calculateNextReview(currentProgress, "again", todayIso).interval_days,
@@ -234,19 +378,32 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
         </div>
         <h1 class="page-title">${escapeHtml(lesson.title)}</h1>
         <p class="muted">${escapeHtml(lesson.scenario)}</p>
+
+        <div class="grammar-callout">
+          <div class="badge-row">
+            ${topics.map((t) => `<span class="badge badge-level">${escapeHtml(t)}</span>`).join("")}
+          </div>
+          <p class="small muted"><strong>Nota gramatical:</strong> ${escapeHtml(lesson.grammar_note || "")}</p>
+        </div>
       </div>
 
-      <!-- Pimsleur Shadowing Player -->
+      <!-- Player V2: Full Dialogue + Interactive Shadowing -->
       <div class="card player-card stack" id="pimsleur-player">
         <div class="player-header">
           <div class="stack" style="gap: 4px;">
-            <h2 class="section-title">Player Pimsleur (Shadowing)</h2>
-            <p class="muted small">Ouve → Pausa para repetir em voz alta → Ouve em 1.0x</p>
+            <h2 class="section-title">Diálogo &amp; Shadowing Interativo</h2>
+            <p class="muted small">Ouça o diálogo completo primeiro e depois pratique fala por fala com gravação.</p>
           </div>
           <div class="phase-indicator" id="player-phase-indicator">
-            <span class="phase-dot ${playerState.phase === "shadow_pause" ? "pause" : isPlaying ? "active" : ""}" id="player-phase-dot"></span>
+            <span class="phase-dot ${phaseDotClass(playerState)}" id="player-phase-dot"></span>
             <span id="player-phase-text">${formatPhaseLabel(playerState, lesson.phrases.length)}</span>
           </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn ${isDialogue ? "btn-danger" : "btn-primary"}" data-action="play-dialogue" id="dialogue-toggle-btn">
+            ${isDialogue ? `${ICONS.stop}<span>Parar diálogo</span>` : `${ICONS.headphones}<span>Ouvir diálogo completo (${lesson.phrases.length} falas)</span>`}
+          </button>
         </div>
 
         <div class="countdown-track" aria-hidden="true">
@@ -258,17 +415,27 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
         </div>
 
         <div class="player-controls">
-          <button type="button" class="btn btn-secondary" data-action="player-prev" aria-label="Frase anterior">
+          <button type="button" class="btn btn-secondary" data-action="player-prev" aria-label="Fala anterior">
             ${ICONS.prev}
             <span>Anterior</span>
           </button>
-          <button type="button" class="btn ${isPlaying ? "btn-danger" : "btn-emerald"}" data-action="player-toggle" id="player-toggle-btn">
-            ${isPlaying ? `${ICONS.stop}<span>Parar</span>` : `${ICONS.play}<span>Shadowing</span>`}
+          <button type="button" class="btn ${isPlaying && !isDialogue ? "btn-danger" : "btn-emerald"}" data-action="player-toggle" id="player-toggle-btn">
+            ${
+              playerState.phase === "recording"
+                ? `${ICONS.stop}<span>Concluir</span>`
+                : isPlaying && !isDialogue
+                ? `${ICONS.stop}<span>Parar</span>`
+                : `${ICONS.mic}<span>Shadowing</span>`
+            }
           </button>
-          <button type="button" class="btn btn-secondary" data-action="player-next" aria-label="Próxima frase">
+          <button type="button" class="btn btn-secondary" data-action="player-next" aria-label="Próxima fala">
             <span>Próxima</span>
             ${ICONS.next}
           </button>
+        </div>
+
+        <div id="shadowing-feedback-container">
+          ${renderShadowingFeedbackHtml(playerState, lesson)}
         </div>
 
         <div class="player-settings">
@@ -282,7 +449,7 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
             </div>
           </div>
           <label class="pref-field">
-            <span class="small muted">Pausa</span>
+            <span class="small muted">Janela de fala</span>
             <select class="select-field" data-action="set-pause-mult" aria-label="Multiplicador de pausa">
               ${[0.8, 1.0, 1.25, 1.5]
                 .map(
@@ -295,9 +462,9 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
         </div>
       </div>
 
-      <!-- Phrases & Connected Speech -->
+      <!-- Connected Dialogue Lines -->
       <div class="stack">
-        <h2 class="section-title tabular">Chunks &amp; Connected Speech (${lesson.phrases.length})</h2>
+        <h2 class="section-title tabular">Diálogo Completo (${lesson.phrases.length} falas)</h2>
         ${lesson.phrases
           .map((phrase, idx) => {
             const isActive = isPlaying && activeIdx === idx;
@@ -305,18 +472,25 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
               <article class="card phrase-card ${isActive ? "is-active" : ""}" data-phrase-card="${idx}">
                 <div class="phrase-top">
                   <div class="stack" style="gap: 5px; flex: 1;">
-                    <p class="phrase-en">${idx + 1}. ${escapeHtml(phrase.en)}</p>
+                    <span class="speaker-tag">${escapeHtml(phrase.speaker || `Fala ${idx + 1}`)} · #${idx + 1}</span>
+                    <p class="phrase-en">${escapeHtml(phrase.en)}</p>
                     <p class="phrase-pt">${escapeHtml(phrase.pt)}</p>
                   </div>
-                  <button type="button" class="btn btn-secondary" data-action="play-phrase" data-phrase-index="${idx}" aria-label="Ouvir frase ${idx + 1}">
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-secondary" data-action="play-phrase" data-phrase-index="${idx}" aria-label="Ouvir fala ${idx + 1}">
                     ${ICONS.volume}
                     <span>Ouvir</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" data-action="shadow-phrase" data-phrase-index="${idx}" aria-label="Praticar shadowing na fala ${idx + 1}">
+                    ${ICONS.mic}
+                    <span>Shadowing</span>
                   </button>
                 </div>
                 <div class="phrase-meta">
                   <span class="chunk-pill">Chunk: ${escapeHtml(phrase.chunk)}</span>
                   <span class="muted"><strong>Connected speech:</strong> ${escapeHtml(phrase.connected_speech)}</span>
-                  <span class="muted small tabular">Pausa base de shadowing: ${phrase.pause_seconds}s</span>
+                  <span class="muted small tabular">Janela base de fala: ${phrase.pause_seconds}s</span>
                 </div>
               </article>
             `;
@@ -364,26 +538,28 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
           .join("")}
       </div>
 
-      <!-- Gemini Mission Bridge -->
+      <!-- Gemini Live Mission Bridge (Atalho J) -->
       <div class="card card-elevated stack">
         <div class="badge-row">
-          <span class="badge badge-gemini">${ICONS.sparkle} Ciclo Híbrido</span>
-          <span class="badge">Até 6 trocas</span>
+          <span class="badge badge-gemini">${ICONS.sparkle} Gemini Live</span>
+          <span class="badge">Atalho J no final</span>
         </div>
-        <h2 class="section-title">Missão no Gemini</h2>
+        <h2 class="section-title">Missão no Gemini Live</h2>
         <p class="muted">
-          Copie o prompt de roleplay fechado abaixo, cole no app do Gemini no celular e converse usando os chunks desta aula. No final, traga o JSON de reforço de volta para o FluentLoop.
+          1) Copie e cole o prompt no Gemini — ele responderá apenas <em>"Pronto! Pode ativar o Gemini Live para começarmos."</em><br>
+          2) Ative o <strong>Gemini Live</strong> e converse por voz praticando os chunks desta aula.<br>
+          3) Ao encerrar o Live, envie apenas a letra <strong>J</strong> no chat para receber o JSON de reforço.
         </p>
         <div class="btn-row">
           <button type="button" class="btn btn-emerald" data-action="copy-gemini-prompt">
             ${ICONS.copy}
-            <span>Copiar Missão no Gemini</span>
+            <span>Copiar Missão no Gemini Live</span>
           </button>
           <button type="button" class="btn btn-secondary" data-action="toggle-prompt-preview">
             ${showPromptPreview ? "Ocultar prompt" : "Ver prompt"}
           </button>
           <button type="button" class="btn btn-secondary" data-tab="import">
-            <span>Importar JSON de retorno</span>
+            <span>Importar JSON (J)</span>
             ${ICONS.arrowRight}
           </button>
         </div>
@@ -393,7 +569,7 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
       <!-- SRS Rating -->
       <div class="card stack">
         <h2 class="section-title">Concluir &amp; Agendar Revisão (SRS)</h2>
-        <p class="muted small">Como você se sentiu produzindo essas expressões em voz alta?</p>
+        <p class="muted small">Como você se sentiu produzindo esse diálogo em voz alta?</p>
         <div class="srs-grid">
           <button type="button" class="srs-btn" data-action="rate-srs" data-rating="again">
             <span>De novo</span>
@@ -423,18 +599,18 @@ export function renderImportView({ state, importDraft, importFeedback }) {
   return `
     <section class="stack-lg" aria-label="Importar reforço do Gemini">
       <div class="stack" style="gap: 6px;">
-        <h1 class="page-title">Importar Reforço do Gemini</h1>
+        <h1 class="page-title">Importar Reforço do Gemini Live</h1>
         <p class="muted">
-          Cole abaixo a resposta completa do Gemini (mesmo com saudações ou cercas <code>\`\`\`json</code>). O FluentLoop extrai, valida o schema e adiciona imediatamente à sua fila SRS.
+          Depois de encerrar o Gemini Live e enviar a letra <strong>J</strong> no chat, cole o retorno abaixo. O FluentLoop limpa cercas Markdown, aplica defaults seguros e adiciona a aula à fila SRS.
         </p>
       </div>
 
       <div class="card stack">
-        <label for="gemini-json-input" class="small muted">Resposta do Gemini</label>
+        <label for="gemini-json-input" class="small muted">Resposta do Gemini após o atalho J</label>
         <textarea
           id="gemini-json-input"
           class="textarea-field"
-          placeholder='Cole aqui a resposta do Gemini contendo o bloco { "id": "...", "phrases": [...], "quiz": [...] }...'
+          placeholder='Cole aqui o bloco JSON retornado pelo Gemini...'
         >${escapeHtml(importDraft)}</textarea>
 
         <div class="btn-row">
@@ -442,7 +618,7 @@ export function renderImportView({ state, importDraft, importFeedback }) {
             Validar e Importar Aula
           </button>
           <button type="button" class="btn btn-secondary" data-action="fill-sample-gemini">
-            Preencher Exemplo
+            Preencher Exemplo V2
           </button>
           <button type="button" class="btn btn-secondary" data-action="clear-import-draft">
             Limpar
@@ -504,7 +680,7 @@ export function renderImportView({ state, importDraft, importFeedback }) {
                   .join("")}
               </div>`
             : `<div class="card">
-                <p class="muted">Nenhum reforço importado ainda. Conclua uma Missão no Gemini em qualquer aula e cole o retorno aqui.</p>
+                <p class="muted">Nenhum reforço importado ainda. Conclua uma Missão no Gemini Live, envie J e cole o JSON aqui.</p>
               </div>`
         }
       </div>
@@ -530,7 +706,7 @@ export function renderProgressView({ lessons, state, backupFeedback }) {
     <section class="stack-lg" aria-label="Progresso e configurações">
       <div class="stack" style="gap: 6px;">
         <h1 class="page-title">Seu Progresso</h1>
-        <p class="muted">Acompanhe sua consistência, ajuste o player e proteja seus dados com backup local.</p>
+        <p class="muted">Acompanhe sua cobertura de A1 a C2, configure o shadowing por voz e gerencie seu backup local.</p>
       </div>
 
       <div class="stats-grid">
@@ -593,12 +769,29 @@ export function renderProgressView({ lessons, state, backupFeedback }) {
             </div>
           </div>
         </div>
+
+        <div class="player-settings">
+          <div class="pref-field">
+            <span class="small muted">Gravação da minha voz (MediaRecorder)</span>
+            <div class="rate-group" role="group" aria-label="Gravação de voz">
+              <button type="button" class="rate-btn" data-action="set-recording" data-value="true" aria-pressed="${state.preferences.recording_enabled === true}">Ativada</button>
+              <button type="button" class="rate-btn" data-action="set-recording" data-value="false" aria-pressed="${state.preferences.recording_enabled === false}">Desativada</button>
+            </div>
+          </div>
+          <div class="pref-field">
+            <span class="small muted">Correção palavra a palavra (SpeechRecognition)</span>
+            <div class="rate-group" role="group" aria-label="Reconhecimento de voz">
+              <button type="button" class="rate-btn" data-action="set-speech-rec" data-value="true" aria-pressed="${state.preferences.speech_recognition_enabled === true}">Ativada</button>
+              <button type="button" class="rate-btn" data-action="set-speech-rec" data-value="false" aria-pressed="${state.preferences.speech_recognition_enabled === false}">Desativada</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="card stack">
         <h2 class="section-title">Backup Local (.json)</h2>
         <p class="muted small">
-          Todos os seus dados ficam salvos apenas no navegador (<code>localStorage</code>). Exporte periodicamente para transferir ou restaurar seu progresso.
+          Seu progresso é salvo em <code>fluentloop_state_v2</code> (nunca gravações de áudio). Exporte periodicamente para transferir ou restaurar seus dados.
         </p>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" data-action="export-backup">
@@ -623,28 +816,44 @@ export function renderProgressView({ lessons, state, backupFeedback }) {
   `;
 }
 
+function phaseDotClass(playerState) {
+  if (playerState.phase === "recording") return "recording";
+  if (playerState.phase === "shadow_pause") return "pause";
+  if (playerState.status === "playing") return "active";
+  return "";
+}
+
 export function formatPhaseLabel(playerState, totalPhrases) {
   const num = Math.min(playerState.phraseIndex + 1, totalPhrases);
   switch (playerState.phase) {
+    case "dialogue":
+      return `Diálogo · Fala ${num}/${totalPhrases}`;
     case "listen_1":
-      return `Frase ${num}/${totalPhrases} · Ouve 1ª vez`;
+      return `Fala ${num}/${totalPhrases} · Ouve nativo`;
+    case "recording": {
+      const secs = (playerState.pauseRemainingMs / 1000).toFixed(1);
+      return `Fala ${num}/${totalPhrases} · Gravando (${secs}s)`;
+    }
     case "shadow_pause": {
       const secs = (playerState.pauseRemainingMs / 1000).toFixed(1);
-      return `Frase ${num}/${totalPhrases} · Repita agora (${secs}s)`;
+      return `Fala ${num}/${totalPhrases} · Repita (${secs}s)`;
     }
-    case "listen_2":
-      return `Frase ${num}/${totalPhrases} · Ouve em 1.0x`;
     case "single":
-      return `Ouvindo frase ${num}/${totalPhrases}`;
+      return `Ouvindo fala ${num}/${totalPhrases}`;
+    case "playback_user":
+      return "Ouvindo sua gravação";
     case "completed":
-      return "Shadowing concluído!";
+      return "Concluído!";
     default:
       return "Pronto para iniciar";
   }
 }
 
 export function computeCountdownPercent(playerState) {
-  if (playerState.phase !== "shadow_pause" || !playerState.pauseTotalMs) {
+  if (
+    (playerState.phase !== "shadow_pause" && playerState.phase !== "recording") ||
+    !playerState.pauseTotalMs
+  ) {
     return playerState.phase === "completed" ? 100 : 0;
   }
   const ratio = playerState.pauseRemainingMs / playerState.pauseTotalMs;
@@ -652,37 +861,49 @@ export function computeCountdownPercent(playerState) {
 }
 
 /**
- * Targeted DOM update for the Pimsleur player to avoid re-rendering the full page every 50ms.
+ * Targeted DOM update for the player and shadowing feedback area.
  */
-export function updatePlayerDom(playerState, totalPhrases) {
+export function updatePlayerDom(playerState, lesson) {
+  const totalPhrases = lesson.phrases.length;
   const phaseText = document.getElementById("player-phase-text");
   const phaseDot = document.getElementById("player-phase-dot");
   const fill = document.getElementById("player-countdown-fill");
   const toggleBtn = document.getElementById("player-toggle-btn");
+  const dialogueBtn = document.getElementById("dialogue-toggle-btn");
   const noticeEl = document.getElementById("player-notice");
+  const feedbackContainer = document.getElementById("shadowing-feedback-container");
 
   if (!phaseText) return;
 
   phaseText.textContent = formatPhaseLabel(playerState, totalPhrases);
   if (phaseDot) {
-    phaseDot.className = `phase-dot ${
-      playerState.phase === "shadow_pause"
-        ? "pause"
-        : playerState.status === "playing"
-        ? "active"
-        : ""
-    }`;
+    phaseDot.className = `phase-dot ${phaseDotClass(playerState)}`;
   }
   if (fill) {
     fill.style.width = `${computeCountdownPercent(playerState)}%`;
   }
-  if (toggleBtn) {
-    const isPlaying = playerState.status === "playing";
-    toggleBtn.className = `btn ${isPlaying ? "btn-danger" : "btn-emerald"}`;
-    toggleBtn.innerHTML = isPlaying
-      ? `${ICONS.stop}<span>Parar</span>`
-      : `${ICONS.play}<span>Shadowing</span>`;
+
+  const isPlaying = playerState.status === "playing";
+  const isDialogue = isPlaying && playerState.phase === "dialogue";
+
+  if (dialogueBtn) {
+    dialogueBtn.className = `btn ${isDialogue ? "btn-danger" : "btn-primary"}`;
+    dialogueBtn.innerHTML = isDialogue
+      ? `${ICONS.stop}<span>Parar diálogo</span>`
+      : `${ICONS.headphones}<span>Ouvir diálogo completo (${totalPhrases} falas)</span>`;
   }
+
+  if (toggleBtn) {
+    const isShadowActive = isPlaying && !isDialogue;
+    toggleBtn.className = `btn ${isShadowActive ? "btn-danger" : "btn-emerald"}`;
+    toggleBtn.innerHTML =
+      playerState.phase === "recording"
+        ? `${ICONS.stop}<span>Concluir</span>`
+        : isShadowActive
+        ? `${ICONS.stop}<span>Parar</span>`
+        : `${ICONS.mic}<span>Shadowing</span>`;
+  }
+
   if (noticeEl) {
     if (playerState.notice) {
       noticeEl.hidden = false;
@@ -692,8 +913,15 @@ export function updatePlayerDom(playerState, totalPhrases) {
     }
   }
 
+  if (feedbackContainer) {
+    const nextHtml = renderShadowingFeedbackHtml(playerState, lesson);
+    if (feedbackContainer.innerHTML !== nextHtml) {
+      feedbackContainer.innerHTML = nextHtml;
+    }
+  }
+
   document.querySelectorAll("[data-phrase-card]").forEach((card) => {
     const idx = Number(card.getAttribute("data-phrase-card"));
-    card.classList.toggle("is-active", playerState.status === "playing" && idx === playerState.phraseIndex);
+    card.classList.toggle("is-active", isPlaying && idx === playerState.phraseIndex);
   });
 }

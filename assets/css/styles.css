@@ -507,17 +507,37 @@ input:focus-visible {
   align-items: center;
 }
 
-/* Filter Chips */
+/* Filter Carousels (Internal horizontal scroll, zero page overflow) */
 .filter-scroll {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.search-field {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+.search-field::placeholder {
+  color: var(--text-muted);
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   padding: 8px 14px;
   min-height: 44px;
   min-width: 44px;
@@ -527,6 +547,7 @@ input:focus-visible {
   color: var(--text-secondary);
   font-size: 0.875rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .chip:hover {
@@ -538,6 +559,84 @@ input:focus-visible {
   background: var(--accent);
   color: #FFFFFF;
   border-color: var(--accent);
+}
+
+/* Grammar Note & Speaker Tags */
+.grammar-callout {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.speaker-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  align-self: flex-start;
+}
+
+/* Interactive Shadowing Feedback (Word-by-Word Diff) */
+.shadowing-feedback {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diff-sentence {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.65;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.word-hit {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--emerald-soft);
+  color: var(--emerald-text);
+}
+
+.word-miss {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--rose-soft);
+  color: var(--rose-text);
+  text-decoration: underline dotted var(--rose);
+  text-underline-offset: 3px;
+}
+
+.compare-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.phase-dot.recording {
+  background: var(--rose);
+  animation: pulse-rec 1.1s ease-in-out infinite;
+}
+
+@keyframes pulse-rec {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
 /* Lesson Card */
