@@ -1,5 +1,6 @@
 /**
- * Gemini Bridge: builds roleplay mission prompts and parses/validates returned JSON lessons.
+ * Gemini Bridge V2: builds "Missão no Gemini Live" prompts (with shortcut J)
+ * and parses/validates returned JSON lessons with safe defaults.
  */
 
 export const ALLOWED_LEVELS = Object.freeze(["A1", "A2", "B1", "B2", "C1", "C2"]);
@@ -33,51 +34,67 @@ function isValidIsoDate(value) {
   );
 }
 
+function todayIsoUtc() {
+  return new Date().toISOString().slice(0, 10);
+}
+
 /**
- * Build the "Missão no Gemini" prompt for a lesson.
+ * Build the "Missão no Gemini Live" prompt with single-letter shortcut J.
  * @param {object} lesson
  * @returns {string}
  */
 export function buildGeminiMissionPrompt(lesson) {
   if (!lesson || !Array.isArray(lesson.phrases) || lesson.phrases.length === 0) {
-    throw new Error("Aula inválida para gerar Missão no Gemini.");
+    throw new Error("Aula inválida para gerar Missão no Gemini Live.");
   }
 
   const targetExpressions = lesson.phrases
     .map((phrase, index) => `${index + 1}. "${phrase.en}" (chunk: ${phrase.chunk})`)
     .join("\n");
 
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const topicsList = Array.isArray(lesson.topics) && lesson.topics.length > 0
+    ? lesson.topics.join(", ")
+    : "Conversação Prática";
+
+  const todayIso = todayIsoUtc();
 
   return [
-    `Atue como meu parceiro de conversação em inglês (nível CEFR ${lesson.level}, sotaque ${lesson.accent}).`,
+    "INSTRUÇÃO INICIAL OBRIGATÓRIA (LEIA ANTES DE RESPONDER):",
+    'Responda AGORA apenas com a frase exata: "Pronto! Pode ativar o Gemini Live para começarmos."',
+    "NÃO inicie o diálogo em texto e NÃO escreva nada além dessa frase. Aguarde eu ativar o modo voz (Gemini Live).",
     "",
-    `Cenário do roleplay: ${lesson.scenario}`,
+    "--- CONTEXTO DO ROLEPLAY POR VOZ (GEMINI LIVE) ---",
+    `Nível CEFR: ${lesson.level} | Sotaque alvo: ${lesson.accent}`,
+    `Temas gramaticais e funcionais (topics): ${topicsList}`,
+    lesson.grammar_note ? `Foco gramatical: ${lesson.grammar_note}` : "",
+    `Cenário: ${lesson.scenario}`,
     "",
-    "Expressões-alvo que devo praticar durante a conversa:",
+    "Expressões-alvo da aula que quero praticar falando:",
     targetExpressions,
     "",
-    "Regras da conversa:",
-    "- Conduza um roleplay natural em inglês de no máximo 6 trocas de mensagens (comece você com a primeira fala curta dentro do cenário).",
-    "- A cada resposta minha, se houver erro gramatical, vocabulário pouco natural ou oportunidade de usar um chunk melhor, faça uma correção breve e objetiva em 1 ou 2 linhas (sem palestras longas) e continue o diálogo.",
-    "- Incentive-me a usar as expressões-alvo naturalmente.",
+    "Regras durante o Gemini Live:",
+    "- Conduza um roleplay natural em inglês por voz adequado ao nível CEFR acima, focando nos topics e incentivando o uso das expressões-alvo.",
+    "- Sempre que eu cometer um erro de gramática, escolha de palavra ou naturalidade, faça uma correção curta e natural (1 frase rápida) e continue o diálogo sem palestras longas.",
     "",
-    "Encerramento obrigatório (ao completar até 6 trocas ou quando eu disser 'FIM'):",
-    "Retorne APENAS um único bloco JSON válido (sem comentários dentro do JSON) de reforço personalizado baseado nos meus erros reais da conversa, seguindo EXATAMENTE este schema:",
+    "--- ATALHO DE ENCERRAMENTO: LETRA J ---",
+    'Quando eu encerrar o Gemini Live e enviar no chat APENAS a letra "J" (ou "j"), responda EXCLUSIVAMENTE com um único bloco JSON válido (sem texto extra antes ou depois) de reforço personalizado baseado nos meus erros reais da conversa, seguindo exatamente este Schema 4.1:',
     "```json",
     "{",
     `  "id": "gemini-${lesson.level.toLowerCase()}-reforco-${todayIso.replaceAll("-", "")}",`,
     `  "title": "Reforço: ${lesson.title}",`,
     `  "level": "${lesson.level}",`,
     '  "category": "Reforço Gemini",',
+    `  "topics": ${JSON.stringify(Array.isArray(lesson.topics) && lesson.topics.length >= 2 ? lesson.topics.slice(0, 3) : ["Speaking Practice", "Error Correction"])},`,
+    '  "grammar_note": "Resumo curto em português dos padrões gramaticais corrigidos nesta sessão Live.",',
     `  "accent": "${lesson.accent}",`,
     '  "estimated_minutes": 5,',
     '  "source": "gemini",',
     `  "created_at": "${todayIso}",`,
-    `  "scenario": "Revisão personalizada dos pontos de melhoria do roleplay: ${lesson.title}.",`,
+    `  "scenario": "Reforço personalizado com base nos erros reais da sessão Gemini Live: ${lesson.title}.",`,
     '  "phrases": [',
     "    {",
     '      "id": "p1",',
+    '      "speaker": "Tutor",',
     '      "en": "Frase corrigida e natural em inglês",',
     '      "pt": "Tradução natural em português",',
     '      "chunk": "expressão-chave trabalhada",',
@@ -95,13 +112,46 @@ export function buildGeminiMissionPrompt(lesson) {
     "  ]",
     "}",
     "```",
-    "Requisitos estritos do JSON final: inclua de 3 a 5 frases em `phrases` (com `id` p1, p2, ...) corrigindo meus erros reais, exatamente 2 perguntas em `quiz`, `source` igual a \"gemini\", `category` igual a \"Reforço Gemini\" e `id` em slug minúsculo apenas com letras, números e hífens.",
-  ].join("\n");
+    'Requisitos estritos ao receber "J": inclua de 3 a 6 frases em `phrases` corrigindo os meus erros reais, 2 a 4 tags em `topics` refletindo os erros, `grammar_note` em português, exatamente 2 perguntas em `quiz`, `source`: "gemini", `category`: "Reforço Gemini" e `id` em slug minúsculo (`^[a-z0-9-]+$`).',
+  ]
+    .filter((line) => line !== "")
+    .join("\n");
+}
+
+/**
+ * Fill safe defaults when Gemini omits optional-in-practice metadata such as created_at or speaker.
+ * @param {object} obj
+ * @returns {object}
+ */
+export function applySafeLessonDefaults(obj) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return obj;
+  const copy = { ...obj };
+
+  if (!isNonEmptyString(copy.created_at)) {
+    copy.created_at = todayIsoUtc();
+  }
+  if (typeof copy.estimated_minutes !== "number") {
+    copy.estimated_minutes = 5;
+  }
+  if (Array.isArray(copy.phrases)) {
+    copy.phrases = copy.phrases.map((phrase, idx) => {
+      if (!phrase || typeof phrase !== "object" || Array.isArray(phrase)) return phrase;
+      return {
+        ...phrase,
+        speaker: isNonEmptyString(phrase.speaker)
+          ? phrase.speaker
+          : idx % 2 === 0
+          ? "Tutor"
+          : "You",
+      };
+    });
+  }
+  return copy;
 }
 
 /**
  * Extract and parse a JSON object from raw text that may contain Markdown fences
- * and conversational prose before/after the JSON payload.
+ * and conversational prose before/after the JSON payload, applying safe defaults.
  * @param {string} rawText
  * @returns {object}
  */
@@ -129,14 +179,14 @@ export function extractLessonJson(rawText) {
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       throw new Error("O JSON colado deve representar um único objeto de aula.");
     }
-    return parsed;
+    return applySafeLessonDefaults(parsed);
   } catch (err) {
     throw new Error(`JSON malformado: ${err.message}`);
   }
 }
 
 /**
- * Validate a lesson object against the FluentLoop Schema 4.1 and closed lists.
+ * Validate a lesson object against the FluentLoop V2 Schema 4.1 and closed lists.
  * @param {unknown} lesson
  * @returns {{ valid: boolean, errors: string[] }}
  */
@@ -161,6 +211,10 @@ export function validateLessonObject(lesson) {
     errors.push("Campo 'scenario' é obrigatório.");
   }
 
+  if (!isNonEmptyString(lesson.grammar_note)) {
+    errors.push("Campo 'grammar_note' é obrigatório.");
+  }
+
   if (!ALLOWED_LEVELS.includes(lesson.level)) {
     errors.push(`Campo 'level' inválido. Permitidos: ${ALLOWED_LEVELS.join(", ")}.`);
   }
@@ -178,6 +232,15 @@ export function validateLessonObject(lesson) {
   }
 
   if (
+    !Array.isArray(lesson.topics) ||
+    lesson.topics.length < 2 ||
+    lesson.topics.length > 4 ||
+    !lesson.topics.every(isNonEmptyString)
+  ) {
+    errors.push("Campo 'topics' é obrigatório e deve ter entre 2 e 4 tags em texto não vazio.");
+  }
+
+  if (
     typeof lesson.estimated_minutes !== "number" ||
     !Number.isInteger(lesson.estimated_minutes) ||
     lesson.estimated_minutes < 1
@@ -189,11 +252,17 @@ export function validateLessonObject(lesson) {
     errors.push("Campo 'created_at' deve estar no formato ISO YYYY-MM-DD válido.");
   }
 
+  const isBase = lesson.source === "base";
+  const minPhrases = isBase ? 8 : 3;
+  const maxPhrases = isBase ? 12 : 8;
+
   if (!Array.isArray(lesson.phrases)) {
-    errors.push("Campo 'phrases' é obrigatório e deve ser uma lista.");
+    errors.push(`Campo 'phrases' é obrigatório e deve ser uma lista (${minPhrases} a ${maxPhrases} itens).`);
   } else {
-    if (lesson.phrases.length < 3 || lesson.phrases.length > 8) {
-      errors.push(`Campo 'phrases' deve ter entre 3 e 8 itens (encontrado: ${lesson.phrases.length}).`);
+    if (lesson.phrases.length < minPhrases || lesson.phrases.length > maxPhrases) {
+      errors.push(
+        `Campo 'phrases' deve ter entre ${minPhrases} e ${maxPhrases} itens para source='${lesson.source}' (encontrado: ${lesson.phrases.length}).`
+      );
     }
     const seenPhraseIds = new Set();
     lesson.phrases.forEach((phrase, idx) => {
@@ -212,7 +281,7 @@ export function validateLessonObject(lesson) {
         seenPhraseIds.add(phrase.id);
       }
 
-      for (const field of ["en", "pt", "chunk", "connected_speech"]) {
+      for (const field of ["speaker", "en", "pt", "chunk", "connected_speech"]) {
         if (!isNonEmptyString(phrase[field])) {
           errors.push(`${pPrefix}.${field} é obrigatório.`);
         }
@@ -228,8 +297,9 @@ export function validateLessonObject(lesson) {
     });
   }
 
-  if (!Array.isArray(lesson.quiz) || lesson.quiz.length < 1) {
-    errors.push("Campo 'quiz' é obrigatório e deve conter ao menos 1 pergunta.");
+  const minQuiz = isBase ? 2 : 1;
+  if (!Array.isArray(lesson.quiz) || lesson.quiz.length < minQuiz) {
+    errors.push(`Campo 'quiz' é obrigatório e deve conter ao menos ${minQuiz} pergunta(s).`);
   } else {
     lesson.quiz.forEach((item, idx) => {
       const qPrefix = `quiz[${idx}]`;
@@ -266,7 +336,8 @@ export function validateLessonObject(lesson) {
 }
 
 /**
- * Full pipeline: extract JSON from Gemini output, validate schema, and check ID uniqueness.
+ * Full pipeline: extract JSON from Gemini output, apply safe defaults, validate schema,
+ * and check ID uniqueness.
  * @param {string} rawText
  * @param {string[]} [existingIds]
  * @returns {{ ok: true, lesson: object } | { ok: false, errors: string[] }}
