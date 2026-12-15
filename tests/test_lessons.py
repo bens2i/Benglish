@@ -171,6 +171,11 @@ def test_select_voice_alternates_by_accent_and_index() -> None:
     assert ga.select_voice("en-GB", 0) == "en-GB-RyanNeural"
     assert ga.select_voice("en-GB", 1) == "en-GB-SoniaNeural"
 
+    slots: dict[str, int] = {}
+    assert ga.select_voice_for_speaker("en-US", "Alex", 0, slots) == "en-US-AndrewNeural"
+    assert ga.select_voice_for_speaker("en-US", "Sam", 1, slots) == "en-US-AvaNeural"
+    assert ga.select_voice_for_speaker("en-US", "Alex", 2, slots) == "en-US-AndrewNeural"
+
 
 def test_audio_output_path_structure() -> None:
     root = Path("data/audio")

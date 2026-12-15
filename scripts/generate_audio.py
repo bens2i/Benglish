@@ -1,4 +1,4 @@
-"""Batch MP3 generator for FluentLoop base lessons using edge-tts."""
+"""Batch MP3 generator for FluentLoop V2 base lessons using edge-tts."""
 
 from __future__ import annotations
 
@@ -18,11 +18,28 @@ VOICE_MAP: dict[str, tuple[str, str]] = {
 
 
 def select_voice(accent: str, phrase_index: int) -> str:
-    """Alternate voices by even/odd phrase index according to lesson accent."""
+    """Alternate voices by even/odd index according to lesson accent."""
     if accent not in VOICE_MAP:
         raise ValueError(f"Unsupported accent: {accent}")
     voices = VOICE_MAP[accent]
     return voices[phrase_index % 2]
+
+
+def select_voice_for_speaker(
+    accent: str,
+    speaker: str | None,
+    phrase_index: int,
+    speaker_slots: dict[str, int],
+) -> str:
+    """Assign a consistent voice per speaker within a lesson, falling back to phrase index."""
+    if accent not in VOICE_MAP:
+        raise ValueError(f"Unsupported accent: {accent}")
+    if speaker and speaker.strip():
+        key = speaker.strip().lower()
+        if key not in speaker_slots:
+            speaker_slots[key] = len(speaker_slots)
+        return VOICE_MAP[accent][speaker_slots[key] % 2]
+    return select_voice(accent, phrase_index)
 
 
 def audio_output_path(audio_root: Path, lesson_id: str, phrase_id: str) -> Path:
@@ -30,26 +47,34 @@ def audio_output_path(audio_root: Path, lesson_id: str, phrase_id: str) -> Path:
     return audio_root / lesson_id / f"{phrase_id}.mp3"
 
 
-async def _synthesize_phrase(text: str, voice: str, output_file: Path) -> None:
+async def _synthesize_phrase(
+    text: str,
+    voice: str,
+    output_file: Path,
+    semaphore: asyncio.Semaphore,
+) -> None:
     import edge_tts
 
-    output_file.parent.mkdir(parents=True, exist_ok=True)
-    communicator = edge_tts.Communicate(text=text, voice=voice)
-    await communicator.save(str(output_file))
+    async with semaphore:
+        output_file.parent.mkdir(parents=True, exist_ok=True)
+        communicator = edge_tts.Communicate(text=text, voice=voice)
+        await communicator.save(str(output_file))
 
 
 async def generate_all_audio(
     lessons_path: Path,
     audio_root: Path,
     force: bool = False,
+    concurrency: int = 6,
 ) -> dict[str, int]:
     """Generate missing MP3 files for all base lessons in lessons_path."""
-    errors = validate_file(lessons_path)
+    errors = validate_file(lessons_path, require_full_matrix=True)
     if errors:
         raise ValueError("Invalid lessons catalog:\n" + "\n".join(errors))
 
     lessons: list[dict[str, Any]] = json.loads(lessons_path.read_text(encoding="utf-8"))
-    generated = 0
+    semaphore = asyncio.Semaphore(max(1, concurrency))
+    tasks: list[asyncio.Task[None]] = []
     skipped = 0
 
     for lesson in lessons:
@@ -57,19 +82,25 @@ async def generate_all_audio(
             continue
         lesson_id = lesson["id"]
         accent = lesson["accent"]
+        speaker_slots: dict[str, int] = {}
 
         for idx, phrase in enumerate(lesson["phrases"]):
             target = audio_output_path(audio_root, lesson_id, phrase["id"])
+            voice = select_voice_for_speaker(accent, phrase.get("speaker"), idx, speaker_slots)
             if target.exists() and target.stat().st_size > 0 and not force:
                 skipped += 1
                 continue
 
-            voice = select_voice(accent, idx)
-            await _synthesize_phrase(phrase["en"], voice, target)
-            generated += 1
-            print(f"[generated] {lesson_id}/{phrase['id']}.mp3 ({voice})")
+            async def _run(t=phrase["en"], v=voice, out=target, lid=lesson_id, pid=phrase["id"]) -> None:
+                await _synthesize_phrase(t, v, out, semaphore)
+                print(f"[generated] {lid}/{pid}.mp3 ({v})")
 
-    return {"generated": generated, "skipped": skipped}
+            tasks.append(asyncio.create_task(_run()))
+
+    if tasks:
+        await asyncio.gather(*tasks)
+
+    return {"generated": len(tasks), "skipped": skipped}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -92,10 +123,23 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Regenerate MP3 files even if they already exist",
     )
+    parser.add_argument(
+        "--concurrency",
+        type=int,
+        default=6,
+        help="Number of concurrent edge-tts synthesis tasks",
+    )
     args = parser.parse_args(argv)
 
     try:
-        stats = asyncio.run(generate_all_audio(args.lessons, args.output, force=args.force))
+        stats = asyncio.run(
+            generate_all_audio(
+                args.lessons,
+                args.output,
+                force=args.force,
+                concurrency=args.concurrency,
+            )
+        )
     except ModuleNotFoundError:
         print("Error: 'edge-tts' is not installed. Run: python -m pip install edge-tts", file=sys.stderr)
         return 1
