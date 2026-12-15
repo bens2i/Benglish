@@ -14,6 +14,20 @@ import {
   parseAndValidateGeminiLesson,
   validateLessonObject,
 } from "../assets/js/geminiBridge.js";
+import {
+  STORAGE_KEY,
+  createDefaultState,
+  exportStateJson,
+  importStateJson,
+  loadState,
+  saveState,
+  validateBackupState,
+} from "../assets/js/storage.js";
+import {
+  READING_MODE_NOTICE,
+  buildAudioPath,
+  computePauseMs,
+} from "../assets/js/audio.js";
 
 function sampleLesson(overrides = {}) {
   return {
@@ -239,3 +253,63 @@ test("GeminiBridge: parseAndValidateGeminiLesson rejects duplicate IDs and accep
   assert.equal(dupRes.ok, false);
   assert.match(dupRes.errors[0], /Já existe uma aula/);
 });
+
+// --- Storage & Backup Tests ---
+
+function createMemoryStorage() {
+  const map = new Map();
+  return {
+    getItem(key) {
+      return map.has(key) ? map.get(key) : null;
+    },
+    setItem(key, value) {
+      map.set(key, String(value));
+    },
+  };
+}
+
+test("Storage: load/save roundtrip and export/import backup validation", () => {
+  const mem = createMemoryStorage();
+  const initial = loadState(mem);
+  assert.equal(initial.schema_version, 1);
+  assert.equal(initial.preferences.theme, "dark");
+
+  initial.streak = { current: 3, best: 5, last_study_date: "2026-12-15" };
+  initial.custom_lessons.push(sampleLesson());
+  saveState(initial, mem);
+
+  const reloaded = loadState(mem);
+  assert.equal(reloaded.streak.current, 3);
+  assert.equal(reloaded.custom_lessons.length, 1);
+
+  // Invalid backup must NOT overwrite existing storage
+  const badRes = importStateJson(JSON.stringify({ schema_version: 2 }), mem);
+  assert.equal(badRes.ok, false);
+  assert.equal(loadState(mem).streak.current, 3);
+
+  // Valid backup overwrites cleanly
+  const exported = exportStateJson(createDefaultState());
+  const okRes = importStateJson(exported, mem);
+  assert.equal(okRes.ok, true);
+  assert.equal(loadState(mem).streak.current, 0);
+  assert.ok(mem.getItem(STORAGE_KEY));
+});
+
+test("Storage: validateBackupState rejects missing required keys", () => {
+  const res = validateBackupState({ schema_version: 1, preferences: {} });
+  assert.equal(res.valid, false);
+  assert.ok(res.errors.some((e) => e.includes("custom_lessons")));
+});
+
+// --- Audio Helpers Tests ---
+
+test("Audio: buildAudioPath and computePauseMs follow spec", () => {
+  assert.equal(
+    buildAudioPath({ id: "b1-coffee-smalltalk" }, { id: "p1" }),
+    "./data/audio/b1-coffee-smalltalk/p1.mp3"
+  );
+  assert.equal(computePauseMs(4, 1.0), 4000);
+  assert.equal(computePauseMs(4, 1.25), 5000);
+  assert.equal(READING_MODE_NOTICE, "Áudio indisponível neste navegador — modo leitura ativo");
+});
+
