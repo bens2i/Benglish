@@ -99,6 +99,12 @@ def test_valid_base_and_gemini_lessons_pass() -> None:
     assert vl.validate_lesson(_sample_lesson(source="gemini", phrase_count=3, quiz_count=1)) == []
 
 
+def test_real_catalog_passes_v2_full_matrix_validation() -> None:
+    lessons_path = ROOT / "data" / "lessons.json"
+    assert vl.validate_file(lessons_path, require_full_matrix=True) == []
+    assert vl.main([str(lessons_path)]) == 0
+
+
 def test_rejects_phrase_and_quiz_bounds_by_source() -> None:
     base_too_short = _sample_lesson(source="base", phrase_count=6, quiz_count=1)
     errors = "\n".join(vl.validate_lesson(base_too_short))

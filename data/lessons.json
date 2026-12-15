@@ -4,43 +4,89 @@
     "title": "Pedindo um café sem travar",
     "level": "A1",
     "category": "Dia a Dia",
+    "topics": [
+      "Simple Present",
+      "Wh- Questions",
+      "Prepositions (in/on/at)"
+    ],
+    "grammar_note": "Usa Simple Present para pedidos e hábitos ('Do you take...'), Wh- Questions simples ('What size...') e preposições de lugar e tempo ('at the counter', 'on the side').",
     "accent": "en-US",
-    "estimated_minutes": 5,
+    "estimated_minutes": 6,
     "source": "base",
     "created_at": "2026-12-15",
-    "scenario": "Você entra em uma cafeteria movimentada em Chicago para pedir um café e um pão de queijo para viagem.",
+    "scenario": "Você entra em uma cafeteria movimentada em Chicago para pedir um café gelado e um lanche rápido no balcão.",
     "phrases": [
       {
         "id": "p1",
-        "en": "Hi there! Can I get a medium iced latte, please?",
-        "pt": "Oi! Pode me ver um latte gelado médio, por favor?",
-        "chunk": "Can I get + item",
-        "connected_speech": "Can I get a → /kənaɪˈɡɛɾə/ ('Can I' junta e o 't' vira um 'r' leve)",
+        "speaker": "Barista",
+        "en": "Good morning! What can I get started for you today?",
+        "pt": "Bom dia! O que posso preparar para você hoje?",
+        "chunk": "What can I get started for you?",
+        "connected_speech": "What can I → /wʌtkənaɪ/ (junção rápida de 'can I')",
         "pause_seconds": 4
       },
       {
         "id": "p2",
-        "en": "Could I have that with oat milk instead?",
-        "pt": "Eu poderia pedir esse com leite de aveia em vez disso?",
-        "chunk": "Could I have ... instead?",
-        "connected_speech": "Could I → /kʊdaɪ/ (o 'd' se liga direto ao 'I')",
+        "speaker": "You",
+        "en": "Hi there! Can I get a medium iced latte, please?",
+        "pt": "Oi! Pode me ver um latte gelado médio, por favor?",
+        "chunk": "Can I get + item",
+        "connected_speech": "get a → /ˈɡɛɾə/ (o 't' vira um 'r' suave entre vogais)",
         "pause_seconds": 4
       },
       {
         "id": "p3",
-        "en": "That'll be for here or to go? To go, please.",
-        "pt": "Vai ser para comer aqui ou para viagem? Para viagem, por favor.",
-        "chunk": "for here or to go",
-        "connected_speech": "That'll be → /ˈðæɾəl bi/ ('That will' contrai suavemente)",
+        "speaker": "Barista",
+        "en": "Sure thing. Do you want regular milk or oat milk in that?",
+        "pt": "Claro. Você quer leite normal ou leite de aveia nele?",
+        "chunk": "Do you want ... or ...?",
+        "connected_speech": "Do you → /dʒə/ (redução comum em perguntas rápidas)",
         "pause_seconds": 4
       },
       {
         "id": "p4",
-        "en": "Do you take contactless payment?",
-        "pt": "Vocês aceitam pagamento por aproximação?",
-        "chunk": "Do you take + payment method",
-        "connected_speech": "Do you → /dʒə/ (em fala rápida, 'do you' soa quase como 'dja')",
+        "speaker": "You",
+        "en": "Could I have oat milk instead? And no sugar, please.",
+        "pt": "Eu poderia pedir leite de aveia em vez disso? E sem açúcar, por favor.",
+        "chunk": "Could I have ... instead?",
+        "connected_speech": "Could I → /kʊdaɪ/ (o 'd' conecta direto no 'I')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p5",
+        "speaker": "Barista",
+        "en": "Got it. Is this for here or to go?",
+        "pt": "Entendido. Isso é para comer aqui ou para viagem?",
+        "chunk": "for here or to go",
+        "connected_speech": "Is this → /ɪzðɪs/ (sem pausa entre as duas palavras)",
         "pause_seconds": 3
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "To go, please. Do you also have anything warm on the menu?",
+        "pt": "Para viagem, por favor. Vocês também têm algo quente no cardápio?",
+        "chunk": "on the menu",
+        "connected_speech": "have anything → /hævˈɛniθɪŋ/ (ligação do 'v' com 'a')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p7",
+        "speaker": "Barista",
+        "en": "Yes, our cheese bread is fresh right now. Your total is six fifty.",
+        "pt": "Sim, nosso pão de queijo está fresquinho agora. Seu total é seis e cinquenta.",
+        "chunk": "Your total is + price",
+        "connected_speech": "total is → /ˈtoʊɾəlɪz/ (flap 't' + ligação com 'is')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Perfect! Do you take contactless payment at the counter?",
+        "pt": "Perfeito! Vocês aceitam pagamento por aproximação no balcão?",
+        "chunk": "Do you take + payment / at the counter",
+        "connected_speech": "at the → /ætðə/ (o 't' quase não explode antes de 'the')",
+        "pause_seconds": 4
       }
     ],
     "quiz": [
@@ -52,17 +98,356 @@
           "I want that you make an iced latte."
         ],
         "correct_index": 0,
-        "explanation": "'Can I get...' é o chunk padrão, educado e natural em cafeterias e restaurantes."
+        "explanation": "'Can I get...' é o chunk mais natural e educado em cafeterias."
       },
       {
-        "prompt_pt": "Como responder que o pedido é para viagem?",
+        "prompt_pt": "Qual preposição usamos para indicar 'no cardápio' e 'no balcão'?",
         "options": [
-          "For walk, please.",
-          "To go, please.",
-          "For travel, please."
+          "in the menu / on the counter",
+          "on the menu / at the counter",
+          "at the menu / in the counter"
         ],
         "correct_index": 1,
-        "explanation": "O par clássico em inglês americano é 'for here or to go'."
+        "explanation": "Em inglês dizemos 'on the menu' e 'at the counter'."
+      }
+    ]
+  },
+  {
+    "id": "a1-first-day-office",
+    "title": "Primeiro dia no escritório",
+    "level": "A1",
+    "category": "Trabalho",
+    "topics": [
+      "Verb to Be",
+      "Wh- Questions",
+      "Prepositions (in/on/at)"
+    ],
+    "grammar_note": "Pratica o Verb to Be afirmativo e interrogativo ('I'm from...', 'Where is...'), perguntas com Wh- e preposições de localização ('on the third floor', 'in the kitchen').",
+    "accent": "en-US",
+    "estimated_minutes": 6,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Seu primeiro dia em um escritório internacional: você conhece uma colega na recepção e descobre onde fica sua mesa.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Maya",
+        "en": "Hi! Are you the new designer on our team?",
+        "pt": "Oi! Você é o novo designer do nosso time?",
+        "chunk": "Are you the new ...?",
+        "connected_speech": "Are you → /ɑrjə/ ('you' reduz para /jə/)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "Yes, I am! I'm Lucas. Nice to meet you.",
+        "pt": "Sim, sou eu! Eu sou o Lucas. Prazer em te conhecer.",
+        "chunk": "Nice to meet you",
+        "connected_speech": "meet you → /ˈmiːtʃu/ (o 't' + 'y' forma som de 'tch')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p3",
+        "speaker": "Maya",
+        "en": "Welcome aboard, Lucas! Where are you from originally?",
+        "pt": "Bem-vindo a bordo, Lucas! De onde você é originalmente?",
+        "chunk": "Where are you from?",
+        "connected_speech": "Where are → /wɛrər/ (ligação suave dos dois 'r')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "I'm from Brazil, and I'm really excited to be here.",
+        "pt": "Eu sou do Brasil e estou muito animado de estar aqui.",
+        "chunk": "excited to be here",
+        "connected_speech": "excited to → /ɪkˈsaɪɾɪdtə/ (redução de 'to')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p5",
+        "speaker": "Maya",
+        "en": "Awesome! Your desk is on the third floor, right next to mine.",
+        "pt": "Demais! Sua mesa fica no terceiro andar, bem ao lado da minha.",
+        "chunk": "on the third floor / next to",
+        "connected_speech": "next to → /nɛkstə/ (o primeiro 't' se funde ao segundo)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Great. Where is the coffee machine in this building?",
+        "pt": "Ótimo. Onde fica a máquina de café neste prédio?",
+        "chunk": "Where is the ...?",
+        "connected_speech": "Where is → /wɛrɪz/ (ligação direta do 'r' com 'is')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p7",
+        "speaker": "Maya",
+        "en": "It's in the kitchen at the end of the hall.",
+        "pt": "Fica na cozinha no final do corredor.",
+        "chunk": "at the end of the hall",
+        "connected_speech": "end of the → /ɛndəðə/ (o 'f' de 'of' suaviza)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Thanks so much! What time is our team meeting today?",
+        "pt": "Muito obrigado! A que horas é a nossa reunião de time hoje?",
+        "chunk": "What time is ...?",
+        "connected_speech": "What time → /wʌt taɪm/ (um único 't' segurado)",
+        "pause_seconds": 4
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Como perguntar corretamente a origem de alguém?",
+        "options": [
+          "Where you are from?",
+          "Where are you from?",
+          "From where is you?"
+        ],
+        "correct_index": 1,
+        "explanation": "Em perguntas com Verb to Be, o verbo vem antes do sujeito: 'Where are you from?'."
+      },
+      {
+        "prompt_pt": "Qual frase usa corretamente a preposição para andares de um prédio?",
+        "options": [
+          "Your desk is on the third floor.",
+          "Your desk is in the third floor.",
+          "Your desk is at the third floor."
+        ],
+        "correct_index": 0,
+        "explanation": "Para andares de prédios, sempre usamos 'on' ('on the third floor')."
+      }
+    ]
+  },
+  {
+    "id": "a1-morning-routine-call",
+    "title": "Ligação na rotina da manhã",
+    "level": "A1",
+    "category": "Social",
+    "topics": [
+      "Present Continuous",
+      "Simple Present",
+      "Rotina e Horas"
+    ],
+    "grammar_note": "Contrasta ações acontecendo agora (Present Continuous: 'I'm making breakfast') com hábitos diários e horários fixos (Simple Present: 'I usually leave at eight').",
+    "accent": "en-GB",
+    "estimated_minutes": 6,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Um amigo liga de manhã cedo para combinar o horário de irem juntos ao centro de Londres.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Oliver",
+        "en": "Morning! Are you still sleeping or are you up already?",
+        "pt": "Bom dia! Você ainda está dormindo ou já levantou?",
+        "chunk": "Are you up already?",
+        "connected_speech": "up already → /ʌpɔːlˈrɛdi/ (ligação do 'p' com 'a')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "I'm awake! I'm just making some tea in the kitchen.",
+        "pt": "Estou acordado! Estou só fazendo um chá na cozinha.",
+        "chunk": "I'm just + verb-ing",
+        "connected_speech": "just making → /dʒʌsˈmeɪkɪŋ/ (o 't' de 'just' quase some)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p3",
+        "speaker": "Oliver",
+        "en": "Nice. What time do you usually leave for work?",
+        "pt": "Legal. A que horas você costuma sair para o trabalho?",
+        "chunk": "What time do you usually...?",
+        "connected_speech": "do you → /dʒə/ (redução natural em conversa)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "I normally leave at half past eight, right after breakfast.",
+        "pt": "Normalmente eu saio às oito e meia, logo depois do café da manhã.",
+        "chunk": "at half past eight",
+        "connected_speech": "half past → /hɑːfpɑːst/ (ritmo contínuo sem pausa)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p5",
+        "speaker": "Oliver",
+        "en": "Brilliant. I'm getting dressed now and packing my bag.",
+        "pt": "Ótimo. Estou me vestindo agora e arrumando minha mochila.",
+        "chunk": "getting dressed / packing my bag",
+        "connected_speech": "and packing → /ənˈpækɪŋ/ ('and' reduz para /ən/)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Do you take the bus every morning or the Underground?",
+        "pt": "Você pega o ônibus toda manhã ou o metrô?",
+        "chunk": "take the bus / every morning",
+        "connected_speech": "bus every → /bʌsˈɛvri/ (ligação direta do 's' com 'e')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p7",
+        "speaker": "Oliver",
+        "en": "I usually walk to the station at quarter past eight.",
+        "pt": "Eu geralmente vou a pé até a estação às oito e quinze.",
+        "chunk": "at quarter past eight",
+        "connected_speech": "past eight → /pɑːsteɪt/ (o 't' conecta ao 'eight')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Sounds good! I'm grabbing my coat and heading out soon.",
+        "pt": "Parece ótimo! Estou pegando meu casaco e saindo já já.",
+        "chunk": "heading out soon",
+        "connected_speech": "heading out → /ˈhɛdɪŋaʊt/ (ligação direta de 'ng' com 'out')",
+        "pause_seconds": 4
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual frase descreve uma ação acontecendo EXATAMENTE agora?",
+        "options": [
+          "I make tea every day.",
+          "I'm making some tea right now.",
+          "I usually leave at eight."
+        ],
+        "correct_index": 1,
+        "explanation": "O Present Continuous ('am/is/are + -ing') descreve o que está acontecendo no momento da fala."
+      },
+      {
+        "prompt_pt": "Que horas indica a expressão britânica 'half past eight'?",
+        "options": [
+          "07:30",
+          "08:15",
+          "08:30"
+        ],
+        "correct_index": 2,
+        "explanation": "'Half past eight' significa meia hora depois das oito (08:30)."
+      }
+    ]
+  },
+  {
+    "id": "a1-hotel-checkin-basics",
+    "title": "Chegando ao hotel em Londres",
+    "level": "A1",
+    "category": "Viagem",
+    "topics": [
+      "Verb to Be",
+      "Prepositions (in/on/at)",
+      "Rotina e Horas"
+    ],
+    "grammar_note": "Combina Verb to Be para confirmações de reserva com horários de serviço ('from seven to ten') e preposições de tempo/lugar ('at reception', 'in the morning').",
+    "accent": "en-GB",
+    "estimated_minutes": 6,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Você chega ao hotel no centro de Londres para fazer check-in e confirmar o horário do café da manhã.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Receptionist",
+        "en": "Good afternoon! Welcome to the Park Hotel. How can I help?",
+        "pt": "Boa tarde! Bem-vindo ao Park Hotel. Como posso ajudar?",
+        "chunk": "How can I help?",
+        "connected_speech": "can I → /kənaɪ/ (redução rápida de 'can')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "Hi! I have a reservation under the name Silva for two nights.",
+        "pt": "Oi! Tenho uma reserva no nome Silva para duas noites.",
+        "chunk": "a reservation under the name",
+        "connected_speech": "under the → /ˈʌndəðə/ (fluxo suave sem 'r' forte)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p3",
+        "speaker": "Receptionist",
+        "en": "Lovely, your room is ready. It's room four twelve on the fourth floor.",
+        "pt": "Ótimo, seu quarto está pronto. É o quarto 412 no quarto andar.",
+        "chunk": "your room is ready",
+        "connected_speech": "room is → /ruːmɪz/ (o 'm' liga ao 'is')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "Thank you! Is breakfast included in the room rate?",
+        "pt": "Obrigado! O café da manhã está incluído na diária?",
+        "chunk": "Is ... included in ...?",
+        "connected_speech": "included in → /ɪnˈkluːdɪdɪn/ (ligação direta do 'd' com 'in')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p5",
+        "speaker": "Receptionist",
+        "en": "Yes, it is. Breakfast is served from seven to ten in the morning.",
+        "pt": "Sim, está. O café da manhã é servido das sete às dez da manhã.",
+        "chunk": "from ... to ... in the morning",
+        "connected_speech": "Yes, it is → /jɛsɪtɪz/ (ligação encadeada)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "And what time is check-out on Sunday?",
+        "pt": "E a que horas é o check-out no domingo?",
+        "chunk": "on Sunday / what time is",
+        "connected_speech": "check-out on → /ˈtʃɛkaʊtɒn/ (o 't' se conecta ao 'on')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p7",
+        "speaker": "Receptionist",
+        "en": "Check-out is at eleven o'clock, and you can leave bags at reception.",
+        "pt": "O check-out é às onze horas, e você pode deixar malas na recepção.",
+        "chunk": "at eleven o'clock / at reception",
+        "connected_speech": "at eleven → /ətɪˈlɛvən/ (ligação rápida)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "That's super helpful. Is the Wi-Fi password on this card?",
+        "pt": "Isso ajuda muito. A senha do Wi-Fi está neste cartão?",
+        "chunk": "on this card",
+        "connected_speech": "That's super → /ðætsˈsuːpə/ (os dois 's' se fundem)",
+        "pause_seconds": 4
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual preposição usamos antes de dias da semana (como domingo)?",
+        "options": [
+          "in Sunday",
+          "on Sunday",
+          "at Sunday"
+        ],
+        "correct_index": 1,
+        "explanation": "Dias da semana sempre usam 'on' ('on Sunday', 'on Monday')."
+      },
+      {
+        "prompt_pt": "Como dizer 'no nome de...' ao confirmar uma reserva?",
+        "options": [
+          "under the name",
+          "below the name",
+          "into the name"
+        ],
+        "correct_index": 0,
+        "explanation": "O chunk padrão em hotéis e restaurantes é 'under the name...'."
       }
     ]
   },
@@ -71,65 +456,449 @@
     "title": "Check-in tranquilo no aeroporto",
     "level": "A2",
     "category": "Viagem",
+    "topics": [
+      "Basic Modals (can/must/should)",
+      "Future (going to / will)",
+      "Countable & Uncountable"
+    ],
+    "grammar_note": "Usa modais básicos ('must', 'should', 'can') para regras de bagagem, substantivos incontáveis ('luggage', 'information') e futuro com 'will' e 'going to'.",
     "accent": "en-GB",
-    "estimated_minutes": 6,
+    "estimated_minutes": 7,
     "source": "base",
     "created_at": "2026-12-15",
-    "scenario": "Você está no balcão de despacho de bagagem em Londres Heathrow antes de um voo internacional.",
+    "scenario": "Você está no balcão de despacho de bagagem em Londres Heathrow antes de um voo para Dublin.",
     "phrases": [
       {
         "id": "p1",
-        "en": "I'd like to check in for the flight to Dublin, please.",
-        "pt": "Eu gostaria de fazer o check-in para o voo para Dublin, por favor.",
-        "chunk": "I'd like to check in for",
-        "connected_speech": "check in → /tʃɛkɪn/ (o 'k' liga direto no 'in')",
+        "speaker": "Agent",
+        "en": "Hello! Where are you flying to today, and can I see your passport?",
+        "pt": "Olá! Para onde você está voando hoje, e posso ver seu passaporte?",
+        "chunk": "can I see your passport?",
+        "connected_speech": "can I → /kənaɪ/ (redução natural)",
         "pause_seconds": 4
       },
       {
         "id": "p2",
-        "en": "I'm just checking this one bag and keeping my backpack.",
-        "pt": "Estou despachando só esta mala e ficando com minha mochila.",
-        "chunk": "just checking + bag",
-        "connected_speech": "this one → /ðɪswʌn/ (sem pausa entre as palavras)",
-        "pause_seconds": 4
+        "speaker": "You",
+        "en": "I'm flying to Dublin. I'm going to check one suitcase and keep my backpack.",
+        "pt": "Estou voando para Dublin. Vou despachar uma mala e ficar com minha mochila.",
+        "chunk": "going to check + suitcase",
+        "connected_speech": "going to → /ˈɡəʊɪŋtə/ (redução de 'to')",
+        "pause_seconds": 5
       },
       {
         "id": "p3",
-        "en": "Would it be possible to get a window seat?",
-        "pt": "Seria possível conseguir um assento na janela?",
-        "chunk": "Would it be possible to",
-        "connected_speech": "Would it → /wʊdɪt/ (ligação suave com redução do 't' final)",
-        "pause_seconds": 4
+        "speaker": "Agent",
+        "en": "Please put your luggage on the scale. Do you have any liquids inside?",
+        "pt": "Por favor, coloque sua bagagem na balança. Você tem algum líquido dentro?",
+        "chunk": "luggage (uncountable) / any liquids",
+        "connected_speech": "put your → /pʊtʃɔː/ ('t' + 'y' forma som de 'tch')",
+        "pause_seconds": 5
       },
       {
         "id": "p4",
-        "en": "Which gate does the flight board from, and what time?",
-        "pt": "De qual portão o voo embarca e a que horas?",
-        "chunk": "board from + gate",
-        "connected_speech": "what time → /wɒt taɪm/ (os dois 't' se fundem em uma só parada)",
+        "speaker": "You",
+        "en": "Only a little water in my bottle, so I'll empty it before security.",
+        "pt": "Só um pouco de água na minha garrafa, então vou esvaziá-la antes da segurança.",
+        "chunk": "a little + uncountable / I'll + verb",
+        "connected_speech": "empty it → /ˈɛmptijɪt/ ('y' intrusivo ligando as vogais)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "Agent",
+        "en": "Good idea. You must keep your power bank in your hand luggage.",
+        "pt": "Boa ideia. Você deve manter seu carregador portátil na bagagem de mão.",
+        "chunk": "You must keep...",
+        "connected_speech": "must keep → /mʌskiːp/ (o 't' quase some antes do 'k')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Got it. Can I still get a window seat on this flight?",
+        "pt": "Entendido. Ainda posso conseguir um assento na janela neste voo?",
+        "chunk": "Can I still get...?",
+        "connected_speech": "get a → /ɡɛtə/ (ligação direta)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p7",
+        "speaker": "Agent",
+        "en": "Let me check—yes, I'll assign you seat 14A. You should head to gate twelve soon.",
+        "pt": "Deixa eu ver — sim, vou te colocar no assento 14A. Você deve ir para o portão 12 em breve.",
+        "chunk": "You should head to...",
+        "connected_speech": "Let me → /lɛmi/ (redução muito comum na fala)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Thanks for the information! Will the boarding start at ten thirty?",
+        "pt": "Obrigado pela informação! O embarque vai começar às dez e meia?",
+        "chunk": "the information (uncountable) / Will...?",
+        "connected_speech": "start at → /stɑːtət/ (ligação do 't' com 'at')",
         "pause_seconds": 4
       }
     ],
     "quiz": [
       {
-        "prompt_pt": "Como pedir educadamente um assento na janela?",
+        "prompt_pt": "Qual frase usa corretamente substantivos incontáveis ('luggage' e 'information')?",
         "options": [
-          "Would it be possible to get a window seat?",
-          "Is possible I sit in window?",
-          "Can you put me in the glass chair?"
-        ],
-        "correct_index": 0,
-        "explanation": "'Would it be possible to...' é um pedido polido muito usado no inglês britânico."
-      },
-      {
-        "prompt_pt": "Qual verbo indica 'despachar a mala' no aeroporto?",
-        "options": [
-          "send a bag",
-          "check a bag",
-          "drop off a ticket"
+          "I have two luggages and many informations.",
+          "Please put your luggage on the scale; thanks for the information.",
+          "Can you give me an information about a luggage?"
         ],
         "correct_index": 1,
-        "explanation": "'Check a bag' (ou 'check in a bag') é a expressão padrão para despachar bagagem."
+        "explanation": "'Luggage' e 'information' são incontáveis em inglês (não vão para o plural)."
+      },
+      {
+        "prompt_pt": "Qual modal expressa uma obrigação rígida de segurança no aeroporto?",
+        "options": [
+          "You must keep your power bank in your hand luggage.",
+          "You can maybe keep your power bank.",
+          "You going to keep your power bank."
+        ],
+        "correct_index": 0,
+        "explanation": "'Must' expressa regra obrigatória; 'should' indica recomendação."
+      }
+    ]
+  },
+  {
+    "id": "a2-weekend-recap",
+    "title": "Contando como foi o fim de semana",
+    "level": "A2",
+    "category": "Social",
+    "topics": [
+      "Simple Past",
+      "Comparatives & Superlatives"
+    ],
+    "grammar_note": "Usa Simple Past (verbos regulares e irregulares como 'went', 'ate', 'saw') para narrar eventos concluídos e comparativos/superlativos ('quieter than', 'the best').",
+    "accent": "en-US",
+    "estimated_minutes": 7,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Segunda-feira de manhã: dois amigos conversam sobre o que fizeram no fim de semana.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Chloe",
+        "en": "Hey! How was your weekend? Did you do anything fun?",
+        "pt": "Oi! Como foi seu fim de semana? Você fez algo divertido?",
+        "chunk": "Did you do anything fun?",
+        "connected_speech": "Did you → /ˈdɪdʒə/ (fusão clássica de 'did + you')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "It was great! I went hiking with my cousin on Saturday morning.",
+        "pt": "Foi ótimo! Eu fiz trilha com meu primo no sábado de manhã.",
+        "chunk": "went hiking",
+        "connected_speech": "It was → /ɪtwəz/ ('was' reduz para /wəz/)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p3",
+        "speaker": "Chloe",
+        "en": "Nice! Was the trail busier than last time?",
+        "pt": "Legal! A trilha estava mais movimentada do que da última vez?",
+        "chunk": "busier than last time",
+        "connected_speech": "than last → /ðənlæst/ ('than' reduz para /ðən/)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "Actually, it was much quieter because we started earlier.",
+        "pt": "Na verdade, estava bem mais tranquila porque começamos mais cedo.",
+        "chunk": "much quieter / started earlier",
+        "connected_speech": "started earlier → /ˈstɑrɾɪdˈɜrliər/ (ligação direta)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "Chloe",
+        "en": "Smart move. Where did you eat after the hike?",
+        "pt": "Boa jogada. Onde vocês comeram depois da trilha?",
+        "chunk": "Where did you eat...?",
+        "connected_speech": "did you eat → /dɪdʒuˈiːt/ (ligação contínua)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "We found a tiny taco spot—honestly, it was the best meal I had all week.",
+        "pt": "Achamos um lugarzinho de taco — sinceramente, foi a melhor refeição da minha semana.",
+        "chunk": "the best meal I had",
+        "connected_speech": "found a → /faʊndə/ (o 'd' liga ao 'a')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p7",
+        "speaker": "Chloe",
+        "en": "You have to send me the address! I stayed home and watched two movies.",
+        "pt": "Você tem que me mandar o endereço! Eu fiquei em casa e assisti a dois filmes.",
+        "chunk": "stayed home and watched",
+        "connected_speech": "stayed home → /steɪdhoʊm/ (o 'd' quase não se separa)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Sometimes a lazy Sunday is even better than a busy trip.",
+        "pt": "Às vezes um domingo preguiçoso é até melhor do que uma viagem corrida.",
+        "chunk": "even better than",
+        "connected_speech": "better than a → /ˈbɛɾərðənə/ (fluxo super natural)",
+        "pause_seconds": 4
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Como formar corretamente a pergunta no passado simples com 'eat'?",
+        "options": [
+          "Where did you ate?",
+          "Where did you eat?",
+          "Where were you eat?"
+        ],
+        "correct_index": 1,
+        "explanation": "Com o auxiliar 'did', o verbo principal volta para a forma base ('eat')."
+      },
+      {
+        "prompt_pt": "Qual opção usa corretamente o comparativo e o superlativo?",
+        "options": [
+          "more quiet / the most good",
+          "quieter / the best",
+          "quietest / more better"
+        ],
+        "correct_index": 1,
+        "explanation": "'Quiet' forma 'quieter' e 'good' é irregular: 'better / the best'."
+      }
+    ]
+  },
+  {
+    "id": "a2-grocery-dinner-plan",
+    "title": "Planejando o jantar no mercado",
+    "level": "A2",
+    "category": "Dia a Dia",
+    "topics": [
+      "Countable & Uncountable",
+      "Future (going to / will)",
+      "Basic Modals (can/must/should)"
+    ],
+    "grammar_note": "Pratica quantificadores ('how many' vs. 'how much', 'some', 'a few', 'a little') combinados com planos ('going to'), decisões na hora ('I'll grab') e conselhos ('should').",
+    "accent": "en-US",
+    "estimated_minutes": 7,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Você e seu colega de apartamento fazem compras no supermercado para preparar um jantar caseiro.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Ben",
+        "en": "We're going to make pasta tonight, right? How much cheese do we have at home?",
+        "pt": "A gente vai fazer macarrão hoje à noite, né? Quanto queijo nós temos em casa?",
+        "chunk": "How much + uncountable",
+        "connected_speech": "going to → /ˈɡʌnə/ (muito comum como 'gonna' no US)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "Not much—just a little parmesan, so we should buy another block.",
+        "pt": "Não muito — só um pouco de parmesão, então devemos comprar outro pedaço.",
+        "chunk": "a little / we should buy",
+        "connected_speech": "Not much → /nɑt mʌtʃ/ (parada curta no 't')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "speaker": "Ben",
+        "en": "Okay, I'll grab some parmesan. How many tomatoes do we need?",
+        "pt": "Certo, eu pego parmesão. De quantos tomates precisamos?",
+        "chunk": "I'll grab / How many + countable",
+        "connected_speech": "grab some → /ɡræbsʌm/ (sem pausa entre as palavras)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "Let's get five ripe tomatoes and a few fresh basil leaves.",
+        "pt": "Vamos pegar cinco tomates maduros e algumas folhas frescas de manjericão.",
+        "chunk": "a few + countable plural",
+        "connected_speech": "get five → /ɡɛtfaɪv/ (o 't' é segurado antes do 'f')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "Ben",
+        "en": "Should we also pick up some garlic bread for the side?",
+        "pt": "Devemos também pegar um pão de alho de acompanhamento?",
+        "chunk": "Should we pick up...?",
+        "connected_speech": "pick up → /pɪkʌp/ (o 'k' liga direto no 'up')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Yes! Can you check if we have enough olive oil on the list?",
+        "pt": "Sim! Você pode ver se temos azeite suficiente na lista?",
+        "chunk": "enough + uncountable",
+        "connected_speech": "check if → /tʃɛkɪf/ (ligação direta do 'k' com 'if')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p7",
+        "speaker": "Ben",
+        "en": "Good catch—we don't have any left. I'll run to aisle four right now.",
+        "pt": "Bem lembrado — não temos nenhum sobrando. Vou correr no corredor quatro agora.",
+        "chunk": "don't have any left / I'll run",
+        "connected_speech": "have any → /hævˈɛni/ (ligação do 'v' com 'e')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Awesome, I'll wait by the checkout so we can pay right away.",
+        "pt": "Show, eu espero perto do caixa para a gente pagar logo.",
+        "chunk": "pay right away",
+        "connected_speech": "right away → /raɪɾəˈweɪ/ (flap 't' ligando ao 'a')",
+        "pause_seconds": 4
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual pergunta está correta para perguntar sobre queijo ('cheese') e tomates ('tomatoes')?",
+        "options": [
+          "How many cheese / How much tomatoes",
+          "How much cheese / How many tomatoes",
+          "How few cheese / How little tomatoes"
+        ],
+        "correct_index": 1,
+        "explanation": "'Cheese' é incontável ('how much') e 'tomatoes' é contável plural ('how many')."
+      },
+      {
+        "prompt_pt": "Quando usamos 'I'll grab some' em vez de 'I'm going to grab'?",
+        "options": [
+          "Para uma decisão espontânea tomada na hora da fala.",
+          "Apenas para eventos no passado.",
+          "Para regras obrigatórias."
+        ],
+        "correct_index": 0,
+        "explanation": "'Will' ('I'll') é usado para decisões imediatas; 'going to' para planos prévios."
+      }
+    ]
+  },
+  {
+    "id": "a2-choosing-laptop",
+    "title": "Comparando opções de notebook",
+    "level": "A2",
+    "category": "Trabalho",
+    "topics": [
+      "Comparatives & Superlatives",
+      "Basic Modals (can/must/should)",
+      "Simple Past"
+    ],
+    "grammar_note": "Compara produtos técnicos com adjetivos curtos e longos ('lighter than', 'more reliable than', 'the fastest') e recomenda decisões usando 'should' e relatos no Simple Past.",
+    "accent": "en-GB",
+    "estimated_minutes": 7,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Você conversa com um colega de TI em Londres para escolher o novo notebook corporativo.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Liam",
+        "en": "Did you look at the two laptop models IT sent yesterday?",
+        "pt": "Você olhou os dois modelos de notebook que o TI mandou ontem?",
+        "chunk": "look at + models",
+        "connected_speech": "look at the → /lʊkətðə/ (ligação direta do 'k' com 'at')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "Yes, I read both specs last night. The slim one is much lighter.",
+        "pt": "Sim, eu li as duas especificações ontem à noite. O fino é bem mais leve.",
+        "chunk": "much lighter",
+        "connected_speech": "read both → /rɛdbəʊθ/ ('read' no passado soa como 'red')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p3",
+        "speaker": "Liam",
+        "en": "True, though the bigger one is more powerful for video calls and coding.",
+        "pt": "Verdade, mas o maior é mais potente para chamadas de vídeo e programação.",
+        "chunk": "more powerful for + -ing",
+        "connected_speech": "bigger one → /ˈbɪɡəwʌn/ (sem pausa entre as palavras)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "My old laptop got super hot and slowed down during meetings.",
+        "pt": "Meu notebook antigo esquentava muito e ficava lento durante reuniões.",
+        "chunk": "slowed down during",
+        "connected_speech": "slowed down → /sləʊdaʊn/ (os dois 'd' se fundem)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "Liam",
+        "en": "Then you should definitely pick the one with better cooling and more RAM.",
+        "pt": "Então você com certeza deveria escolher o que tem refrigeração melhor e mais RAM.",
+        "chunk": "should definitely pick",
+        "connected_speech": "pick the → /pɪkðə/ (transição suave)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Which one has the longest battery life when we travel?",
+        "pt": "Qual deles tem a maior duração de bateria quando viajamos?",
+        "chunk": "the longest battery life",
+        "connected_speech": "Which one → /wɪtʃwʌn/ (ligação contínua)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p7",
+        "speaker": "Liam",
+        "en": "The slim model lasts longer, and you can charge it with USB-C.",
+        "pt": "O modelo fino dura mais, e você pode carregá-lo com USB-C.",
+        "chunk": "lasts longer / can charge it",
+        "connected_speech": "charge it → /tʃɑːdʒɪt/ (ligação direta com 'it')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "I'll ask IT for the lighter one with extra memory—that's the smartest balance.",
+        "pt": "Vou pedir ao TI o mais leve com memória extra — esse é o equilíbrio mais inteligente.",
+        "chunk": "the smartest balance",
+        "connected_speech": "ask IT → /ɑːskaɪˈtiː/ (o 'k' liga ao 'I')",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Como comparar corretamente um adjetivo longo como 'powerful'?",
+        "options": [
+          "powerfuller than",
+          "more powerful than",
+          "most powerful than"
+        ],
+        "correct_index": 1,
+        "explanation": "Adjetivos longos usam 'more + adjetivo + than' no comparativo."
+      },
+      {
+        "prompt_pt": "Como se pronuncia o passado de 'read' em 'I read both specs last night'?",
+        "options": [
+          "Igual a 'red' (/rɛd/)",
+          "Igual a 'reed' (/riːd/)",
+          "Igual a 'rode' (/rəʊd/)"
+        ],
+        "correct_index": 0,
+        "explanation": "'Read' tem a mesma grafia no presente e passado, mas no passado pronuncia-se /rɛd/."
       }
     ]
   },
@@ -138,65 +907,450 @@
     "title": "Quebrando o gelo no café",
     "level": "B1",
     "category": "Social",
+    "topics": [
+      "Present Perfect",
+      "Phrasal Verbs",
+      "Used to"
+    ],
+    "grammar_note": "Combina Present Perfect ('It's been hectic'), phrasal verbs naturais de conversa ('hold up', 'get through', 'catch up') e 'used to' para hábitos do passado.",
     "accent": "en-US",
-    "estimated_minutes": 6,
+    "estimated_minutes": 8,
     "source": "base",
     "created_at": "2026-12-15",
-    "scenario": "Conversa rápida na fila de uma cafeteria em Nova York com um colega de trabalho.",
+    "scenario": "Conversa rápida na fila de uma cafeteria em Nova York com um colega de trabalho que você não via há semanas.",
     "phrases": [
       {
         "id": "p1",
-        "en": "I'm about to grab a quick coffee, want anything?",
-        "pt": "Estou prestes a pegar um café rápido, quer alguma coisa?",
+        "speaker": "You",
+        "en": "Hey Jordan! I'm about to grab a quick coffee, want anything?",
+        "pt": "Oi Jordan! Estou prestes a pegar um café rápido, quer alguma coisa?",
         "chunk": "be about to + verb",
-        "connected_speech": "I'm about to → /aɪməˈbaʊtə/ (o 't' de about quase some antes de 'to')",
+        "connected_speech": "about to → /əˈbaʊtə/ (o 't' reduz antes de 'to')",
         "pause_seconds": 4
       },
       {
         "id": "p2",
-        "en": "How's your week holding up so far?",
-        "pt": "Como está indo a sua semana até agora?",
+        "speaker": "Jordan",
+        "en": "I'm good, thanks! How's your week holding up so far?",
+        "pt": "Estou tranquilo, obrigado! Como está indo a sua semana até agora?",
         "chunk": "holding up so far",
-        "connected_speech": "holding up → /ˈhoʊldɪŋʌp/ (o 'ng' se conecta diretamente ao 'up')",
+        "connected_speech": "holding up → /ˈhoʊldɪŋʌp/ (ligação do 'ng' com 'up')",
         "pause_seconds": 4
       },
       {
         "id": "p3",
+        "speaker": "You",
         "en": "It's been a bit hectic, to be honest, but I'm getting through it.",
         "pt": "Tem sido um pouco corrido, para ser sincero, mas estou dando conta.",
-        "chunk": "get through + something",
-        "connected_speech": "It's been a → /ɪtsbɪnə/ ('been' reduz para /bɪn/ e cola em 'a')",
+        "chunk": "It's been / get through it",
+        "connected_speech": "It's been a → /ɪtsbɪnə/ ('been' reduz para /bɪn/)",
         "pause_seconds": 5
       },
       {
         "id": "p4",
-        "en": "Let's catch up properly once things settle down.",
-        "pt": "Vamos colocar o papo em dia direito quando as coisas acalmarem.",
-        "chunk": "catch up + once things settle down",
-        "connected_speech": "catch up → /kætʃʌp/ (fluxo contínuo sem separação)",
+        "speaker": "Jordan",
+        "en": "I hear you. Have you settled into the new office yet?",
+        "pt": "Te entendo. Você já se adaptou ao novo escritório?",
+        "chunk": "Have you settled into... yet?",
+        "connected_speech": "settled into → /ˈsɛɾəldɪntə/ (flap 't' + ligação)",
         "pause_seconds": 4
+      },
+      {
+        "id": "p5",
+        "speaker": "You",
+        "en": "Mostly! I used to commute over an hour, so this place feels amazing.",
+        "pt": "Na maior parte! Eu costumava levar mais de uma hora no trajeto, então aqui parece ótimo.",
+        "chunk": "used to + verb",
+        "connected_speech": "used to → /ˈjuːstə/ (o 'd' some antes de 'to')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "Jordan",
+        "en": "That's huge. Have you tried that bakery across the street?",
+        "pt": "Isso faz muita diferença. Você já provou aquela padaria do outro lado da rua?",
+        "chunk": "Have you tried...?",
+        "connected_speech": "Have you → /hævjə/ (redução de 'you')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p7",
+        "speaker": "You",
+        "en": "Not yet, I keep putting it off because of back-to-back calls.",
+        "pt": "Ainda não, eu vivo adiando por causa das reuniões seguidas.",
+        "chunk": "put something off",
+        "connected_speech": "putting it off → /ˈpʊɾɪŋɪɾɒf/ (dois flaps ligados)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "Jordan",
+        "en": "Let's catch up properly there once things settle down on Friday.",
+        "pt": "Vamos colocar o papo em dia direito lá quando as coisas acalmarem na sexta.",
+        "chunk": "catch up / settle down",
+        "connected_speech": "catch up → /kætʃʌp/ (fluxo contínuo)",
+        "pause_seconds": 5
       }
     ],
     "quiz": [
       {
-        "prompt_pt": "Como dizer que você está prestes a sair de casa?",
+        "prompt_pt": "O que significa o phrasal verb 'put something off' no contexto da conversa?",
         "options": [
-          "I'm about to leave home.",
-          "I'm going near leave home.",
-          "I'm almost to leave home."
-        ],
-        "correct_index": 0,
-        "explanation": "'Be about to' expressa uma ação iminente."
-      },
-      {
-        "prompt_pt": "O que significa 'Let's catch up once things settle down'?",
-        "options": [
-          "Vamos correr antes que tudo acabe.",
-          "Vamos colocar o papo em dia quando a correria diminuir.",
-          "Vamos sentar no chão agora."
+          "Cancelar definitivamente.",
+          "Adiar para depois.",
+          "Terminar antes do prazo."
         ],
         "correct_index": 1,
-        "explanation": "'Catch up' significa atualizar as novidades e 'settle down' indica quando o ritmo acalma."
+        "explanation": "'Put off' significa adiar uma tarefa ou plano."
+      },
+      {
+        "prompt_pt": "Como expressar um hábito antigo que não acontece mais?",
+        "options": [
+          "I am used to commute an hour.",
+          "I used to commute over an hour.",
+          "I use to commuted an hour."
+        ],
+        "correct_index": 1,
+        "explanation": "'Used to + verbo base' expressa hábitos ou rotinas do passado."
+      }
+    ]
+  },
+  {
+    "id": "b1-project-delay-sync",
+    "title": "Alinhando um atraso no projeto",
+    "level": "B1",
+    "category": "Trabalho",
+    "topics": [
+      "Present Perfect",
+      "Phrasal Verbs",
+      "Connectors"
+    ],
+    "grammar_note": "Usa Present Perfect para ações passadas com impacto no agora ('have run into', 'haven't heard back') combinado com phrasal verbs corporativos e conectores ('however', 'so that').",
+    "accent": "en-US",
+    "estimated_minutes": 8,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Reunião rápida de alinhamento entre dois colegas sobre um atraso na entrega da semana.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Alex",
+        "en": "Hey Sam, have you had a chance to look at the timeline yet?",
+        "pt": "Oi Sam, você já teve a chance de olhar o cronograma?",
+        "chunk": "have a chance to + verb",
+        "connected_speech": "look at the → /lʊkəðə/ (ligação direta do 'k' com 'at')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "Sam",
+        "en": "Yes, I just checked it. Unfortunately, we've run into an API issue.",
+        "pt": "Sim, acabei de olhar. Infelizmente, esbarramos em um problema na API.",
+        "chunk": "run into an issue",
+        "connected_speech": "run into an → /rʌnɪntəwən/ (ligação contínua)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "speaker": "Alex",
+        "en": "Oh no—how long has it been holding up the checkout feature?",
+        "pt": "Ah não — há quanto tempo isso está travando a funcionalidade de checkout?",
+        "chunk": "hold up + feature",
+        "connected_speech": "holding up → /ˈhoʊldɪŋʌp/ (sem pausa)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "speaker": "Sam",
+        "en": "Since Tuesday morning. However, the backend team has already found a workaround.",
+        "pt": "Desde terça de manhã. No entanto, o time de backend já encontrou uma solução alternativa.",
+        "chunk": "However / find a workaround",
+        "connected_speech": "found a → /faʊndə/ (ligação do 'd' com 'a')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "Alex",
+        "en": "That's a relief. So can we still wrap up testing before Thursday?",
+        "pt": "Que alívio. Então ainda conseguimos encerrar os testes antes de quinta?",
+        "chunk": "wrap up + task",
+        "connected_speech": "wrap up → /ræpʌp/ (o 'p' liga ao 'up')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "Sam",
+        "en": "We'll push the release by one day so that QA can sign off safely.",
+        "pt": "Vamos adiar o lançamento em um dia para que o QA possa aprovar com segurança.",
+        "chunk": "so that / sign off",
+        "connected_speech": "sign off → /saɪnɒf/ (o 'n' conecta ao 'off')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p7",
+        "speaker": "Alex",
+        "en": "Makes sense. Have you reached out to the client to give them a heads-up?",
+        "pt": "Faz sentido. Você já falou com o cliente para dar um aviso prévio?",
+        "chunk": "reach out to / give a heads-up",
+        "connected_speech": "reached out to → /riːtʃtaʊtə/ (fusão dos 't')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "Sam",
+        "en": "Not yet—I'll send a clear summary right after we finish this call.",
+        "pt": "Ainda não — vou mandar um resumo claro logo depois que encerrarmos esta chamada.",
+        "chunk": "right after + clause",
+        "connected_speech": "right after → /raɪɾˈæftər/ (flap 't' ligando ao 'a')",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Como perguntar se alguém já teve a chance de revisar o arquivo?",
+        "options": [
+          "Have you had a chance to review the file yet?",
+          "Did you had a chance to review the file yet?",
+          "Have you chance to review the file?"
+        ],
+        "correct_index": 0,
+        "explanation": "O Present Perfect usa 'have + particípio (had)' para ações até o momento presente."
+      },
+      {
+        "prompt_pt": "Qual conector expressa finalidade ('para que') na frase sobre o QA?",
+        "options": [
+          "however",
+          "so that",
+          "since"
+        ],
+        "correct_index": 1,
+        "explanation": "'So that' introduz propósito ou finalidade de uma ação."
+      }
+    ]
+  },
+  {
+    "id": "b1-missed-flight-story",
+    "title": "O imprevisto no voo de conexão",
+    "level": "B1",
+    "category": "Viagem",
+    "topics": [
+      "Past Continuous",
+      "Passive Voice",
+      "Connectors"
+    ],
+    "grammar_note": "Combina Past Continuous para ações em andamento interrompidas no passado ('We were boarding when...') com Voz Passiva ('was delayed', 'were rebooked') e conectores temporais ('meanwhile', 'eventually').",
+    "accent": "en-GB",
+    "estimated_minutes": 8,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Você conta a um amigo em Londres como quase perdeu um compromisso por causa de um voo remarcado.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Hannah",
+        "en": "You made it! I heard your connecting flight was delayed for hours.",
+        "pt": "Você conseguiu chegar! Ouvi dizer que seu voo de conexão atrasou por horas.",
+        "chunk": "was delayed (Passive Voice)",
+        "connected_speech": "was delayed → /wəzdɪˈleɪd/ ('was' reduzido)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "It was wild. We were sitting on the runway when the pilot announced a storm.",
+        "pt": "Foi uma loucura. Estávamos parados na pista quando o piloto anunciou uma tempestade.",
+        "chunk": "were sitting ... when ...",
+        "connected_speech": "sitting on → /ˈsɪtɪŋɒn/ (ligação direta)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "speaker": "Hannah",
+        "en": "No way! What were the passengers doing while you waited?",
+        "pt": "Não acredito! O que os passageiros estavam fazendo enquanto vocês esperavam?",
+        "chunk": "were ... doing while ...",
+        "connected_speech": "while you → /waɪljuː/ (fluxo contínuo)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "Everyone was checking their phones, and meanwhile our bags were being transferred.",
+        "pt": "Todo mundo estava olhando o celular e, enquanto isso, nossas malas estavam sendo transferidas.",
+        "chunk": "meanwhile / were being transferred",
+        "connected_speech": "checking their → /ˈtʃɛkɪŋðɛə/ (sem pausa)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "Hannah",
+        "en": "Were you given meal vouchers by the airline at least?",
+        "pt": "Vocês receberam vales-refeição da companhia aérea pelo menos?",
+        "chunk": "Were you given...?",
+        "connected_speech": "at least → /ætliːst/ (o 't' se segura antes do 'l')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Yes, vouchers were handed out at the gate, although the queue was massive.",
+        "pt": "Sim, os vales foram distribuídos no portão, embora a fila estivesse enorme.",
+        "chunk": "were handed out / although",
+        "connected_speech": "handed out at → /ˈhændɪdaʊtət/ (ligação em cadeia)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p7",
+        "speaker": "Hannah",
+        "en": "How did you finally get onto the evening flight?",
+        "pt": "Como você finalmente conseguiu entrar no voo da noite?",
+        "chunk": "get onto + flight",
+        "connected_speech": "get onto → /ɡɛtˈɒntuː/ (ligação do 't' com 'onto')",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Eventually we were rebooked automatically, so I only missed the opening dinner.",
+        "pt": "Por fim fomos remarcados automaticamente, então eu só perdi o jantar de abertura.",
+        "chunk": "Eventually / were rebooked",
+        "connected_speech": "rebooked automatically → /ˌriːbʊktˌɔːtəˈmætɪkli/",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual frase combina corretamente Past Continuous com uma interrupção no passado?",
+        "options": [
+          "We sat on the runway when the pilot was announcing.",
+          "We were sitting on the runway when the pilot announced a storm.",
+          "We sitting on the runway while the pilot announced."
+        ],
+        "correct_index": 1,
+        "explanation": "A ação longa em curso usa Past Continuous ('were sitting') e a interrupção usa Simple Past ('announced')."
+      },
+      {
+        "prompt_pt": "Qual estrutura está na Voz Passiva no passado?",
+        "options": [
+          "The airline rebooked us.",
+          "We were rebooked automatically.",
+          "We rebooking automatically."
+        ],
+        "correct_index": 1,
+        "explanation": "A Voz Passiva no passado usa 'was/were + particípio' ('were rebooked')."
+      }
+    ]
+  },
+  {
+    "id": "b1-remote-work-tradeoffs",
+    "title": "Decidindo sobre trabalho remoto",
+    "level": "B1",
+    "category": "Dia a Dia",
+    "topics": [
+      "Conditionals (1st & 2nd)",
+      "Used to",
+      "Connectors"
+    ],
+    "grammar_note": "Diferencia 1st Conditional para possibilidades reais ('If I switch..., I'll save...') de 2nd Conditional para cenários hipotéticos ('If I lived closer, I would go...'), com 'used to' e conectores de contraste.",
+    "accent": "en-GB",
+    "estimated_minutes": 8,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Dois amigos conversam em um café sobre os prós e contras de aceitar uma vaga 100% remota ou híbrida.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Emma",
+        "en": "So if you accept the remote role, will you move out of the city?",
+        "pt": "Então, se você aceitar a vaga remota, vai se mudar para fora da cidade?",
+        "chunk": "If + present, will + verb (1st Cond.)",
+        "connected_speech": "move out of → /muːvaʊtəv/ (ligação contínua)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "Probably! If I work from home full-time, I'll save almost ten hours a week.",
+        "pt": "Provavelmente! Se eu trabalhar de casa em tempo integral, vou economizar quase dez horas por semana.",
+        "chunk": "save + time + a week",
+        "connected_speech": "hours a week → /aʊəzəwiːk/ (o 's' liga no 'a')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "speaker": "Emma",
+        "en": "True, although wouldn't you miss chatting with colleagues in person?",
+        "pt": "Verdade, embora você não sentiria falta de conversar com colegas pessoalmente?",
+        "chunk": "wouldn't you miss + -ing",
+        "connected_speech": "wouldn't you → /ˈwʊdəntʃu/ ('t' + 'y' vira 'tch')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "I used to love office lunches, yet lately the commute has been draining me.",
+        "pt": "Eu costumava adorar os almoços no escritório, mas ultimamente o deslocamento tem me esgotado.",
+        "chunk": "used to love / yet lately",
+        "connected_speech": "used to → /ˈjuːstə/ (redução padrão)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "Emma",
+        "en": "If I were in your shoes, I'd ask for a flexible hybrid schedule first.",
+        "pt": "Se eu estivesse no seu lugar, pediria primeiro uma escala híbrida flexível.",
+        "chunk": "If I were in your shoes, I'd...",
+        "connected_speech": "in your → /ɪnjɔː/ (ligação suave)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Good point. If the office were closer, I'd happily go in twice a week.",
+        "pt": "Bom ponto. Se o escritório fosse mais perto, eu iria tranquilamente duas vezes por semana.",
+        "chunk": "If + past, would + verb (2nd Cond.)",
+        "connected_speech": "go in → /ɡəʊwɪn/ ('w' intrusivo entre as vogais)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p7",
+        "speaker": "Emma",
+        "en": "Besides, if you set clear boundaries at home, you won't burn out.",
+        "pt": "Além disso, se você definir limites claros em casa, não vai ter burnout.",
+        "chunk": "Besides / set clear boundaries",
+        "connected_speech": "burn out → /bɜːnaʊt/ (ligação do 'n' com 'out')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Exactly. I'll negotiate two remote days for now and see how it feels.",
+        "pt": "Exatamente. Vou negociar dois dias remotos por enquanto e ver como fica.",
+        "chunk": "for now / see how it feels",
+        "connected_speech": "how it → /haʊwɪt/ ('w' intrusivo natural)",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual frase é um exemplo correto de 2nd Conditional (hipótese imaginária)?",
+        "options": [
+          "If I were in your shoes, I'd ask for a hybrid schedule.",
+          "If I am in your shoes, I would ask for a hybrid schedule.",
+          "If I were in your shoes, I will ask for a hybrid schedule."
+        ],
+        "correct_index": 0,
+        "explanation": "A 2nd Conditional combina 'If + Past Simple (were)' com 'would + verbo base'."
+      },
+      {
+        "prompt_pt": "Qual conector adiciona um novo argumento ('além disso')?",
+        "options": [
+          "although",
+          "besides",
+          "yet"
+        ],
+        "correct_index": 1,
+        "explanation": "'Besides' adiciona uma informação ou argumento extra."
       }
     ]
   },
@@ -205,65 +1359,450 @@
     "title": "Atualizando o time na daily",
     "level": "B2",
     "category": "Trabalho",
+    "topics": [
+      "Past Perfect",
+      "Collocations",
+      "Gerund vs. Infinitive"
+    ],
+    "grammar_note": "Usa Past Perfect para eventos anteriores a outro momento no passado ('had already deployed'), colocações corporativas ('minor snag', 'on track') e distinção entre Gerund e Infinitive ('avoid breaking', 'manage to fix').",
     "accent": "en-US",
-    "estimated_minutes": 7,
+    "estimated_minutes": 8,
     "source": "base",
     "created_at": "2026-12-15",
-    "scenario": "Você apresenta um status rápido de projeto em uma reunião diária remota com colegas dos Estados Unidos.",
+    "scenario": "Você apresenta um status técnico na reunião diária remota com colegas dos Estados Unidos.",
     "phrases": [
       {
         "id": "p1",
-        "en": "Quick update on my end: the checkout flow is ready for review.",
-        "pt": "Atualização rápida da minha parte: o fluxo de checkout está pronto para revisão.",
+        "speaker": "You",
+        "en": "Quick update on my end: the checkout flow is finally ready for review.",
+        "pt": "Atualização rápida da minha parte: o fluxo de checkout finalmente está pronto para revisão.",
         "chunk": "on my end",
         "connected_speech": "update on → /ˈʌpdeɪɾɑn/ (flap 't' ligando ao 'on')",
         "pause_seconds": 5
       },
       {
         "id": "p2",
-        "en": "I ran into a minor snag with the caching layer yesterday.",
-        "pt": "Eu esbarrei em um pequeno imprevisto com a camada de cache ontem.",
-        "chunk": "run into a minor snag",
-        "connected_speech": "ran into a → /rænɪntəwə/ (junção fluida com 'w' intrusivo)",
+        "speaker": "Taylor",
+        "en": "Awesome! Did you manage to resolve that caching bug from yesterday?",
+        "pt": "Demais! Você conseguiu resolver aquele bug de cache de ontem?",
+        "chunk": "manage to + infinitive",
+        "connected_speech": "manage to → /ˈmænɪdʒtə/ (redução de 'to')",
         "pause_seconds": 5
       },
       {
         "id": "p3",
-        "en": "We're still on track to wrap this up by Friday afternoon.",
-        "pt": "Ainda estamos no prazo para encerrar isso até sexta à tarde.",
-        "chunk": "on track to wrap this up",
-        "connected_speech": "wrap this up → /ræpðɪsʌp/ (o 's' liga direto ao 'up')",
+        "speaker": "You",
+        "en": "Yes, though I ran into a minor snag because someone had changed the config earlier.",
+        "pt": "Sim, mas esbarrei em um pequeno imprevisto porque alguém tinha mudado a configuração antes.",
+        "chunk": "run into a minor snag / had changed",
+        "connected_speech": "ran into a → /rænɪntəwə/ (junção fluida)",
         "pause_seconds": 5
       },
       {
         "id": "p4",
-        "en": "I'll loop you in as soon as QA signs off on it.",
-        "pt": "Vou te incluir na conversa assim que o QA aprovar.",
+        "speaker": "Taylor",
+        "en": "Ah, good catch. I appreciate you taking the time to document that.",
+        "pt": "Ah, boa sacada. Agradeço por você tirar um tempo para documentar isso.",
+        "chunk": "appreciate + gerund (-ing)",
+        "connected_speech": "taking the → /ˈteɪkɪŋðə/ (transição suave)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "You",
+        "en": "No problem—I wanted to avoid breaking staging right before the demo.",
+        "pt": "Sem problema — eu queria evitar quebrar o ambiente de staging bem antes da demo.",
+        "chunk": "avoid + gerund (-ing)",
+        "connected_speech": "wanted to → /ˈwɑnɪɾə/ (redução natural no inglês americano)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "Taylor",
+        "en": "Smart call. By the time QA started testing, had you already merged the hotfix?",
+        "pt": "Decisão inteligente. Quando o QA começou a testar, você já tinha feito o merge do hotfix?",
+        "chunk": "By the time ... had you already...?",
+        "connected_speech": "merged the → /mɜrdʒdðə/ (transição curta)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p7",
+        "speaker": "You",
+        "en": "Yep, it was live ten minutes earlier. We're still on track to wrap this up by Friday.",
+        "pt": "Sim, estava no ar dez minutos antes. Ainda estamos no prazo para encerrar até sexta.",
+        "chunk": "on track to wrap this up",
+        "connected_speech": "wrap this up → /ræpðɪsʌp/ (ligação direta)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "Taylor",
+        "en": "Perfect—I'll loop you in as soon as leadership signs off on the launch.",
+        "pt": "Perfeito — vou te incluir na conversa assim que a liderança aprovar o lançamento.",
         "chunk": "loop someone in / sign off on",
-        "connected_speech": "signs off on it → /saɪnzɒfɑnɪt/ (quatro palavras ligadas num só fôlego)",
+        "connected_speech": "signs off on → /saɪnzɒfɑn/ (ligação encadeada)",
         "pause_seconds": 5
       }
     ],
     "quiz": [
       {
-        "prompt_pt": "Qual expressão descreve um pequeno imprevisto técnico sem soar alarmista?",
+        "prompt_pt": "Qual estrutura segue corretamente os verbos 'avoid' e 'manage'?",
         "options": [
-          "I fell inside a giant disaster.",
-          "I ran into a minor snag.",
-          "I broke all the schedule."
+          "avoid to break / manage fixing",
+          "avoid breaking / manage to fix",
+          "avoid break / manage fix"
         ],
         "correct_index": 1,
-        "explanation": "'Run into a minor snag' é idiomático e profissional para relatar um obstáculo pequeno."
+        "explanation": "'Avoid' exige gerúndio (-ing) e 'manage' exige infinitivo ('to + verbo')."
       },
       {
-        "prompt_pt": "O que significa 'loop someone in' no ambiente corporativo?",
+        "prompt_pt": "Por que usamos 'had changed' em 'because someone had changed the config earlier'?",
         "options": [
-          "Retirar a pessoa do projeto.",
-          "Repetir a mesma pergunta em círculo.",
-          "Incluir a pessoa na conversa ou atualização."
+          "Porque aconteceu antes do imprevisto passado relatado.",
+          "Porque é uma ação futura.",
+          "Porque é uma rotina diária."
         ],
-        "correct_index": 2,
-        "explanation": "'Loop someone in' significa trazer alguém para dentro de uma thread, decisão ou atualização."
+        "correct_index": 0,
+        "explanation": "O Past Perfect ('had + particípio') marca um evento anterior a outro evento no passado."
+      }
+    ]
+  },
+  {
+    "id": "b2-postmortem-review",
+    "title": "Revisando o que poderia ter sido diferente",
+    "level": "B2",
+    "category": "Trabalho",
+    "topics": [
+      "Conditionals (3rd & Mixed)",
+      "Past Perfect",
+      "Modals of Deduction"
+    ],
+    "grammar_note": "Pratica 3rd Conditional ('If we had tested..., it wouldn't have crashed'), Mixed Conditionals ('If we had automated it, we wouldn't be scrambling now') e modais de dedução no passado ('must have been').",
+    "accent": "en-US",
+    "estimated_minutes": 9,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Reunião de postmortem sem culpa após uma queda breve de servidor na noite anterior.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Morgan",
+        "en": "Thanks for jumping on. Looking back, the traffic spike must have overloaded the queue.",
+        "pt": "Obrigado por entrar. Olhando para trás, o pico de tráfego deve ter sobrecarregado a fila.",
+        "chunk": "must have + participle (deduction)",
+        "connected_speech": "must have → /ˈmʌstəv/ ('have' reduz para /əv/)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "Agreed. If we had run a load test last week, we would have caught that bottleneck.",
+        "pt": "Concordo. Se tivéssemos rodado um teste de carga semana passada, teríamos pego esse gargalo.",
+        "chunk": "If we had ..., we would have ... (3rd Cond.)",
+        "connected_speech": "would have → /ˈwʊɾəv/ (muito reduzido na fala)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "speaker": "Morgan",
+        "en": "Right, and the alert couldn't have fired on time because the threshold had been muted.",
+        "pt": "Certo, e o alerta não pode ter disparado a tempo porque o limite tinha sido silenciado.",
+        "chunk": "couldn't have + participle",
+        "connected_speech": "couldn't have → /ˈkʊdəntəv/ (redução natural)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "If someone hadn't muted it during maintenance, we wouldn't be cleaning up this backlog today.",
+        "pt": "Se ninguém tivesse silenciado durante a manutenção, não estaríamos limpando essa fila hoje.",
+        "chunk": "If + past perfect, wouldn't be + -ing (Mixed)",
+        "connected_speech": "cleaning up → /ˈkliːnɪŋʌp/ (ligação direta)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p5",
+        "speaker": "Morgan",
+        "en": "Fair point. The failover script might have kicked in if the timeout had been shorter.",
+        "pt": "Ponto justo. O script de contingência poderia ter entrado em ação se o timeout fosse menor.",
+        "chunk": "might have + participle",
+        "connected_speech": "kicked in → /kɪktɪn/ (o 't' conecta ao 'in')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Had we kept the old retry policy, the database would have gone down completely.",
+        "pt": "Se tivéssemos mantido a política antiga de retry, o banco de dados teria caído por completo.",
+        "chunk": "would have gone down",
+        "connected_speech": "gone down → /ɡɒndaʊn/ (ritmo marcado)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p7",
+        "speaker": "Morgan",
+        "en": "True—at least customer data remained intact. What's our main takeaway?",
+        "pt": "Verdade — pelo menos os dados dos clientes permaneceram intactos. Qual é nossa principal lição?",
+        "chunk": "main takeaway",
+        "connected_speech": "at least → /ætliːst/ (parada glotal no 't')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Let's automate alert checks so a muted monitor can't slip through again.",
+        "pt": "Vamos automatizar as checagens de alerta para que um monitor silenciado não passe batido de novo.",
+        "chunk": "slip through",
+        "connected_speech": "slip through → /slɪpθruː/ (transição firme)",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual frase exemplifica uma Mixed Conditional (causa passada com consequência no presente)?",
+        "options": [
+          "If we hadn't muted it, we wouldn't be cleaning up this backlog today.",
+          "If we don't mute it, we won't clean up.",
+          "If we muted it, we cleaned up."
+        ],
+        "correct_index": 0,
+        "explanation": "Mixed Conditional combina 'If + Past Perfect' (passado) com 'would/wouldn't + presente' ('today')."
+      },
+      {
+        "prompt_pt": "Qual modal expressa forte certeza dedutiva sobre o passado ('deve ter sobrecarregado')?",
+        "options": [
+          "might have overloaded",
+          "must have overloaded",
+          "should overload"
+        ],
+        "correct_index": 1,
+        "explanation": "'Must have + particípio' indica alta certeza lógica sobre um evento passado."
+      }
+    ]
+  },
+  {
+    "id": "b2-client-feedback-relay",
+    "title": "Repassando o feedback do cliente",
+    "level": "B2",
+    "category": "Social",
+    "topics": [
+      "Reported Speech",
+      "Gerund vs. Infinitive",
+      "Collocations"
+    ],
+    "grammar_note": "Pratica Reported Speech com recuo verbal ('She said they were thrilled', 'He asked whether we could...') além de verbos de relato seguidos de gerúndio ou infinitivo ('suggested adding', 'promised to deliver').",
+    "accent": "en-GB",
+    "estimated_minutes": 8,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Após uma ligação com um cliente de Londres, você resume a conversa para sua parceira de projeto.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Clara",
+        "en": "So, how did the call go? What did the client say about the prototype?",
+        "pt": "Então, como foi a ligação? O que o cliente disse sobre o protótipo?",
+        "chunk": "What did ... say about...?",
+        "connected_speech": "did the → /dɪdðə/ (transição rápida)",
+        "pause_seconds": 4
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "She told me they were genuinely impressed with the onboarding flow.",
+        "pt": "Ela me disse que eles ficaram genuinamente impressionados com o fluxo de onboarding.",
+        "chunk": "told me (that) + past (Reported Speech)",
+        "connected_speech": "told me → /təʊldmiː/ (o 'd' quase some)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "speaker": "Clara",
+        "en": "Brilliant! Did she mention whether they wanted any major changes?",
+        "pt": "Excelente! Ela mencionou se eles queriam alguma mudança grande?",
+        "chunk": "mention whether + clause",
+        "connected_speech": "mention whether → /ˈmɛnʃənˈwɛðə/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "She suggested simplifying the dashboard and cutting down on extra pop-ups.",
+        "pt": "Ela sugeriu simplificar o painel e reduzir pop-ups extras.",
+        "chunk": "suggest + gerund (-ing) / cut down on",
+        "connected_speech": "cutting down on → /ˈkʌtɪŋdaʊnɒn/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "Clara",
+        "en": "That makes total sense. Did her manager ask when we could ship version two?",
+        "pt": "Isso faz total sentido. O gerente dela perguntou quando poderíamos entregar a versão dois?",
+        "chunk": "ask when + subject + could",
+        "connected_speech": "ask when → /ɑːskwɛn/ (sem pausa)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "He did—he urged us to keep the March deadline if at all possible.",
+        "pt": "Perguntou sim — ele nos pediu com ênfase para manter o prazo de março se fosse minimamente possível.",
+        "chunk": "urge someone to + infinitive",
+        "connected_speech": "if at all → /ɪfətɔːl/ (ligação fluida)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p7",
+        "speaker": "Clara",
+        "en": "I hope you didn't promise to build all the analytics before then!",
+        "pt": "Espero que você não tenha prometido construir toda a parte de analytics antes disso!",
+        "chunk": "promise to + infinitive",
+        "connected_speech": "promise to → /ˈprɒmɪstə/ (redução de 'to')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Don't worry—I made a clear note that phase two would come after launch.",
+        "pt": "Não se preocupe — deixei bem registrado que a fase dois viria depois do lançamento.",
+        "chunk": "make a clear note / would come",
+        "connected_speech": "come after → /kʌmˈɑːftə/ (o 'm' liga ao 'a')",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual frase relata corretamente a sugestão do cliente em Reported Speech?",
+        "options": [
+          "She suggested to simplify the dashboard.",
+          "She suggested simplifying the dashboard.",
+          "She told that simplify the dashboard."
+        ],
+        "correct_index": 1,
+        "explanation": "'Suggest' é seguido de gerúndio ('suggest + -ing') ou 'suggest that + sujeito + verbo'."
+      },
+      {
+        "prompt_pt": "Qual ordem de palavras está correta em uma pergunta indireta ('Reported Question')?",
+        "options": [
+          "He asked when could we ship it.",
+          "He asked when we could ship it.",
+          "He asked when did we ship it."
+        ],
+        "correct_index": 1,
+        "explanation": "Em perguntas indiretas, a ordem volta a ser sujeito + verbo ('when we could')."
+      }
+    ]
+  },
+  {
+    "id": "b2-mystery-missing-package",
+    "title": "Investigando uma encomenda sumida",
+    "level": "B2",
+    "category": "Dia a Dia",
+    "topics": [
+      "Modals of Deduction",
+      "Reported Speech",
+      "Past Perfect"
+    ],
+    "grammar_note": "Usa modais de dedução no presente e passado ('might be', 'can't have been', 'must have left') combinados com Reported Speech ('the courier claimed') e Past Perfect.",
+    "accent": "en-GB",
+    "estimated_minutes": 8,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "O aplicativo marca sua encomenda como entregue, mas ela não está na porta; você conversa com a vizinha.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "You",
+        "en": "Sorry to bother you, Nora—my parcel says delivered, so I wondered if it might be here.",
+        "pt": "Desculpa incomodar, Nora — minha encomenda diz entregue, então fiquei pensando se poderia estar aqui.",
+        "chunk": "wondered if it might be",
+        "connected_speech": "wondered if it → /ˈwʌndədɪfɪt/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "Nora",
+        "en": "Oh! No courier rang my bell, so they can't have left it at number twelve.",
+        "pt": "Ah! Nenhum entregador tocou minha campainha, então não podem ter deixado no número 12.",
+        "chunk": "can't have + participle",
+        "connected_speech": "left it at → /lɛftɪtət/ (ligação em cadeia)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "speaker": "You",
+        "en": "Weird—the tracking app claimed the driver had handed it to a neighbour.",
+        "pt": "Estranho — o app de rastreio afirmou que o motorista tinha entregue a um vizinho.",
+        "chunk": "claimed ... had handed",
+        "connected_speech": "handed it to → /ˈhændɪdɪtə/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "speaker": "Nora",
+        "en": "Wait, he must have mixed up our building with the flats across the road.",
+        "pt": "Espera, ele deve ter confundido nosso prédio com os apartamentos do outro lado da rua.",
+        "chunk": "must have mixed up",
+        "connected_speech": "mixed up → /mɪkstʌp/ (ligação do 't' com 'up')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "You",
+        "en": "That could explain why the delivery photo looks nothing like our hallway.",
+        "pt": "Isso pode explicar por que a foto da entrega não parece em nada com nosso corredor.",
+        "chunk": "looks nothing like",
+        "connected_speech": "nothing like → /ˈnʌθɪŋlaɪk/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "Nora",
+        "en": "The concierge next door told me they'd been getting our post all month.",
+        "pt": "O porteiro ao lado me disse que eles vinham recebendo nossas correspondências o mês inteiro.",
+        "chunk": "told me they'd been + -ing",
+        "connected_speech": "next door → /nɛksdɔː/ (o 't' desaparece)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p7",
+        "speaker": "You",
+        "en": "Brilliant detective work! It might still be sitting at their front desk.",
+        "pt": "Excelente trabalho de detetive! Ainda pode estar lá na portaria deles.",
+        "chunk": "might still be sitting",
+        "connected_speech": "front desk → /frʌntdɛsk/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "Nora",
+        "en": "Go check before six—and tell them I said hello!",
+        "pt": "Vai lá conferir antes das seis — e diga a eles que mandei um oi!",
+        "chunk": "tell them I said hello",
+        "connected_speech": "tell them → /tɛlðəm/ (redução de 'them')",
+        "pause_seconds": 4
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual frase expressa impossibilidade lógica sobre algo no passado?",
+        "options": [
+          "They mustn't leave it here.",
+          "They can't have left it at number twelve.",
+          "They might not leaving it."
+        ],
+        "correct_index": 1,
+        "explanation": "Para deduzir que algo no passado é impossível, usamos 'can't have + particípio'."
+      },
+      {
+        "prompt_pt": "O que significa o phrasal verb 'mix up'?",
+        "options": [
+          "Confundir uma coisa com outra.",
+          "Abrir um pacote.",
+          "Enviar de volta ao remetente."
+        ],
+        "correct_index": 0,
+        "explanation": "'Mix up' significa trocar ou confundir duas coisas ou endereços."
       }
     ]
   },
@@ -272,65 +1811,450 @@
     "title": "Discordando com elegância em reuniões",
     "level": "C1",
     "category": "Trabalho",
+    "topics": [
+      "Negotiation & Business",
+      "Register & Tone",
+      "Connected Speech"
+    ],
+    "grammar_note": "Emprega linguagem diplomática de alto registro ('slight reservation', 'strike a balance', 'cutting corners') e suavizadores de tom ('though', 'could we') sem perder firmeza executiva.",
     "accent": "en-GB",
-    "estimated_minutes": 8,
+    "estimated_minutes": 9,
     "source": "base",
     "created_at": "2026-12-15",
     "scenario": "Em uma reunião de produto em Londres, um diretor propõe antecipar o lançamento e você precisa sinalizar riscos com diplomacia.",
     "phrases": [
       {
         "id": "p1",
-        "en": "I see where you're coming from, though I have a slight reservation about the timeline.",
-        "pt": "Eu entendo o seu ponto de vista, embora eu tenha uma leve ressalva quanto ao prazo.",
-        "chunk": "see where you're coming from / slight reservation",
-        "connected_speech": "where you're → /wɛəjɔː/ (som suave sem 'r' forte no inglês britânico)",
+        "speaker": "Director",
+        "en": "If we bring the launch forward by two weeks, we'll beat our main rival to market.",
+        "pt": "Se anteciparmos o lançamento em duas semanas, chegaremos ao mercado antes do principal concorrente.",
+        "chunk": "bring ... forward / beat to market",
+        "connected_speech": "beat our → /biːtɑː/ (ligação direta)",
         "pause_seconds": 5
       },
       {
         "id": "p2",
-        "en": "If we rush this out the door, we risk undermining user trust.",
-        "pt": "Se lançarmos isso às pressas, corremos o risco de minar a confiança do usuário.",
-        "chunk": "rush something out the door",
-        "connected_speech": "out the door → /aʊtðəˈdɔː/ (o 't' vira parada glotal antes de 'the')",
+        "speaker": "You",
+        "en": "I see where you're coming from, though I have a slight reservation about the timeline.",
+        "pt": "Eu entendo o seu ponto de vista, embora eu tenha uma leve ressalva quanto ao prazo.",
+        "chunk": "see where you're coming from / slight reservation",
+        "connected_speech": "where you're → /wɛəjɔː/ (tom suave britânico)",
         "pause_seconds": 5
       },
       {
         "id": "p3",
-        "en": "Could we strike a balance by shipping a phased rollout instead?",
-        "pt": "Poderíamos encontrar um equilíbrio fazendo um lançamento gradual em vez disso?",
-        "chunk": "strike a balance by + -ing",
-        "connected_speech": "strike a → /straɪkə/ (ligação direta do 'k' com a vogal neutra)",
+        "speaker": "Director",
+        "en": "What's your biggest concern right now? Engineering seemed fairly confident.",
+        "pt": "Qual é sua maior preocupação agora? A engenharia pareceu razoavelmente confiante.",
+        "chunk": "fairly confident",
+        "connected_speech": "biggest concern → /ˈbɪɡɪskənˈsɜːn/",
         "pause_seconds": 5
       },
       {
         "id": "p4",
-        "en": "That way we hit the milestone without cutting corners on reliability.",
-        "pt": "Desse jeito batemos a meta sem pegar atalhos na confiabilidade.",
+        "speaker": "You",
+        "en": "If we rush this out the door, we risk undermining user trust during peak onboarding.",
+        "pt": "Se lançarmos isso às pressas, corremos o risco de minar a confiança do usuário no pico de onboarding.",
+        "chunk": "rush something out the door / risk undermining",
+        "connected_speech": "out the door → /aʊtðəˈdɔː/ (parada glotal no 't')",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p5",
+        "speaker": "Director",
+        "en": "Point taken—still, the board is expecting visible momentum this quarter.",
+        "pt": "Ponto anotado — ainda assim, o conselho espera ver tração visível neste trimestre.",
+        "chunk": "Point taken / visible momentum",
+        "connected_speech": "board is → /bɔːdɪz/ (ligação do 'd' com 'is')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Could we strike a balance by shipping a phased rollout to ten percent of users first?",
+        "pt": "Poderíamos encontrar um equilíbrio fazendo um lançamento gradual para 10% dos usuários primeiro?",
+        "chunk": "strike a balance by + -ing / phased rollout",
+        "connected_speech": "strike a → /straɪkə/ (ligação direta do 'k' com 'a')",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p7",
+        "speaker": "Director",
+        "en": "That might actually work—it gives marketing a story while keeping exposure low.",
+        "pt": "Isso pode realmente funcionar — dá uma narrativa ao marketing mantendo a exposição baixa.",
+        "chunk": "keeping exposure low",
+        "connected_speech": "might actually → /maɪtˈæktʃuəli/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Exactly. That way we hit the milestone without cutting corners on reliability.",
+        "pt": "Exatamente. Desse jeito batemos a meta sem pegar atalhos na confiabilidade.",
         "chunk": "without cutting corners on",
-        "connected_speech": "cutting corners → /ˈkʌtɪŋ ˈkɔːnəz/ (ritmo marcado nos dois 'c')",
+        "connected_speech": "cutting corners → /ˈkʌtɪŋˈkɔːnəz/",
         "pause_seconds": 5
       }
     ],
     "quiz": [
       {
-        "prompt_pt": "Qual frase valida o argumento do colega antes de apresentar uma objeção?",
+        "prompt_pt": "Qual frase valida o argumento do diretor antes de introduzir a objeção?",
         "options": [
-          "You are totally wrong about the deadline.",
+          "You are wrong about the deadline.",
           "I see where you're coming from, though I have a slight reservation.",
-          "I do not accept your timeline at all."
+          "I refuse this timeline immediately."
         ],
         "correct_index": 1,
-        "explanation": "'I see where you're coming from' cria alinhamento antes de introduzir o contraponto com 'though'."
+        "explanation": "'I see where you're coming from' cria alinhamento diplomático antes do contraponto."
       },
       {
-        "prompt_pt": "O que significa 'cutting corners'?",
+        "prompt_pt": "O que significa 'cutting corners' em contexto corporativo?",
         "options": [
-          "Fazer algo de forma apressada sacrificando a qualidade.",
-          "Reduzir o número de reuniões semanais.",
-          "Dividir o escopo entre dois times."
+          "Sacrificar qualidade para economizar tempo ou custo.",
+          "Reduzir o número de apresentações.",
+          "Cortar custos de viagem."
         ],
         "correct_index": 0,
-        "explanation": "'Cut corners' significa economizar tempo ou esforço comprometendo o padrão de qualidade."
+        "explanation": "'Cut corners' refere-se a pegar atalhos que comprometem o padrão de qualidade."
+      }
+    ]
+  },
+  {
+    "id": "c1-contract-renegotiation",
+    "title": "Renegociando escopo e orçamento",
+    "level": "C1",
+    "category": "Trabalho",
+    "topics": [
+      "Inversion",
+      "Negotiation & Business",
+      "Idioms"
+    ],
+    "grammar_note": "Aplica inversão negativa para ênfase formal ('Not only did the scope expand...', 'Under no circumstances can we...') junto a expressões idiomáticas de negócios ('move the goalposts', 'meet halfway').",
+    "accent": "en-US",
+    "estimated_minutes": 9,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Reunião de renegociação comercial com um parceiro que pediu entregas extras fora do contrato inicial.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Partner",
+        "en": "We'd love to fold the mobile analytics module into the current retainer.",
+        "pt": "Adoraríamos incorporar o módulo de analytics mobile no contrato mensal atual.",
+        "chunk": "fold ... into the retainer",
+        "connected_speech": "fold the → /foʊldðə/ (transição suave)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "Not only did the scope expand last month, but our team is already at full capacity.",
+        "pt": "Não só o escopo expandiu no mês passado, como nosso time já está na capacidade máxima.",
+        "chunk": "Not only did ... but ... (Inversion)",
+        "connected_speech": "Not only → /nɑɾˈoʊnli/ (flap 't' no US)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p3",
+        "speaker": "Partner",
+        "en": "I don't mean to move the goalposts—we're just under tight budget pressure.",
+        "pt": "Não quero mudar as regras no meio do jogo — estamos apenas sob forte pressão de orçamento.",
+        "chunk": "move the goalposts (Idiom)",
+        "connected_speech": "mean to → /miːntə/ (redução de 'to')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "Rarely have we turned down a partner request, yet absorbing this without revising fees isn't viable.",
+        "pt": "Raramente recusamos um pedido de parceiro, mas absorver isso sem revisar valores não é viável.",
+        "chunk": "Rarely have we + participle (Inversion)",
+        "connected_speech": "turned down a → /tɜrnddaʊnə/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p5",
+        "speaker": "Partner",
+        "en": "Fair enough. Is there any room to meet halfway on a phased addendum?",
+        "pt": "Justo. Existe espaço para chegarmos a um meio-termo com um aditivo em fases?",
+        "chunk": "meet halfway (Idiom)",
+        "connected_speech": "room to → /ruːmtə/ (redução de 'to')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Under no circumstances can we compromise Q2 deliverables, so phase two would start in July.",
+        "pt": "Sob nenhuma circunstância podemos comprometer as entregas do Q2, então a fase dois começaria em julho.",
+        "chunk": "Under no circumstances can we... (Inversion)",
+        "connected_speech": "can we → /kənwiː/ ('can' reduzido)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p7",
+        "speaker": "Partner",
+        "en": "If you can lock in a ten percent partner discount, I can get CFO sign-off by Monday.",
+        "pt": "Se vocês conseguirem garantir 10% de desconto de parceiro, consigo aprovação do CFO até segunda.",
+        "chunk": "lock in + discount / get sign-off",
+        "connected_speech": "lock in a → /lɑkɪnə/ (ligação contínua)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Deal—let's get that in writing today so both sides are on the same page.",
+        "pt": "Fechado — vamos colocar isso por escrito hoje para ambos os lados estarem alinhados.",
+        "chunk": "get that in writing / on the same page",
+        "connected_speech": "in writing → /ɪnˈraɪɾɪŋ/ (flap 't')",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual frase aplica corretamente a inversão após 'Not only'?",
+        "options": [
+          "Not only the scope expanded, but we are busy.",
+          "Not only did the scope expand, but our team is at full capacity.",
+          "Not only expanded the scope, and we are busy."
+        ],
+        "correct_index": 1,
+        "explanation": "Após advérbios negativos/restritivos no início ('Not only', 'Rarely', 'Under no circumstances'), inverte-se auxiliar + sujeito."
+      },
+      {
+        "prompt_pt": "O que significa a expressão idiomática 'move the goalposts'?",
+        "options": [
+          "Mudar os critérios ou regras no meio do processo.",
+          "Aumentar o prazo de entrega.",
+          "Encerrar uma parceria amigavelmente."
+        ],
+        "correct_index": 0,
+        "explanation": "'Move the goalposts' significa alterar exigências depois que o acordo já estava em andamento."
+      }
+    ]
+  },
+  {
+    "id": "c1-keynote-debrief",
+    "title": "Analisando uma palestra marcante",
+    "level": "C1",
+    "category": "Social",
+    "topics": [
+      "Cleft Sentences",
+      "Idioms",
+      "Connected Speech"
+    ],
+    "grammar_note": "Usa Cleft Sentences ('What struck me most was...', 'It was her candor that...') para destacar foco discursivo, combinadas com expressões idiomáticas naturais ('hit the nail on the head', 'food for thought').",
+    "accent": "en-US",
+    "estimated_minutes": 8,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Logo após uma palestra de abertura em uma conferência de tecnologia, você e um colega trocam impressões.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Devon",
+        "en": "What did you think of the keynote? She really had the whole room hooked.",
+        "pt": "O que você achou da palestra principal? Ela realmente prendeu a atenção da sala inteira.",
+        "chunk": "have the room hooked",
+        "connected_speech": "What did you → /wʌɾɪdʒə/ (redução super fluida)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "What struck me most was how effortlessly she broke down complex policy risks.",
+        "pt": "O que mais me impressionou foi a facilidade com que ela explicou riscos complexos de regulação.",
+        "chunk": "What struck me most was... (What-cleft)",
+        "connected_speech": "broke down → /broʊkdaʊn/ (ligação direta)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p3",
+        "speaker": "Devon",
+        "en": "Totally. It was her candor about past failures that won the audience over.",
+        "pt": "Totalmente. Foi a franqueza dela sobre falhas passadas que conquistou a plateia.",
+        "chunk": "It was ... that ... (It-cleft) / win over",
+        "connected_speech": "won the audience over → /wʌnðiˈɔdiənsˈoʊvər/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "She hit the nail on the head when she said speed without governance backfires.",
+        "pt": "Ela acertou na mosca quando disse que velocidade sem governança sai pela culatra.",
+        "chunk": "hit the nail on the head (Idiom)",
+        "connected_speech": "nail on the → /neɪlɑnðə/ (fluxo ligado)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p5",
+        "speaker": "Devon",
+        "en": "All I kept thinking was how relevant that is to our own roadmap.",
+        "pt": "Tudo em que eu conseguia pensar era o quanto isso é relevante para o nosso próprio roadmap.",
+        "chunk": "All I kept thinking was... (Cleft)",
+        "connected_speech": "that is to → /ðæɾɪztə/ (flap 't' + redução)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Same here—it definitely gave me plenty of food for thought before tomorrow's workshop.",
+        "pt": "Comigo também — com certeza me deu muito o que refletir antes do workshop de amanhã.",
+        "chunk": "food for thought (Idiom)",
+        "connected_speech": "plenty of → /ˈplɛnɾiəv/ (flap 't' + redução)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p7",
+        "speaker": "Devon",
+        "en": "What we ought to do is share her deck with the product leads tonight.",
+        "pt": "O que deveríamos fazer é compartilhar os slides dela com os líderes de produto hoje à noite.",
+        "chunk": "What we ought to do is... (Cleft)",
+        "connected_speech": "ought to → /ˈɔɾə/ (muito comum como 'oughta')",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Count me in—let's grab a seat near the front for the Q&A session too.",
+        "pt": "Tô dentro — vamos pegar um lugar lá na frente para a sessão de perguntas também.",
+        "chunk": "Count me in",
+        "connected_speech": "Count me in → /kaʊntmiːjɪn/ (ligação contínua)",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual é a função de uma Cleft Sentence como 'It was her candor that won the audience over'?",
+        "options": [
+          "Colocar ênfase especial em um elemento específico da frase.",
+          "Transformar a frase em voz passiva.",
+          "Indicar uma ação hipotética no futuro."
+        ],
+        "correct_index": 0,
+        "explanation": "Cleft Sentences ('It was X that...', 'What X was...') isolam e destacam a informação focal."
+      },
+      {
+        "prompt_pt": "O que significa 'hit the nail on the head'?",
+        "options": [
+          "Cometer um erro grave.",
+          "Acertar exatamente no ponto central.",
+          "Repetir a mesma ideia várias vezes."
+        ],
+        "correct_index": 1,
+        "explanation": "Expressão idiomática equivalente a 'acertar na mosca'."
+      }
+    ]
+  },
+  {
+    "id": "c1-executive-escalation",
+    "title": "Escalando um risco crítico à diretoria",
+    "level": "C1",
+    "category": "Trabalho",
+    "topics": [
+      "Inversion",
+      "Cleft Sentences",
+      "Register & Tone"
+    ],
+    "grammar_note": "Combina inversão enfática ('Little did we realise', 'Only by isolating...'), cleft sentences ('What requires immediate sign-off is...') e registro executivo sóbrio e objetivo.",
+    "accent": "en-GB",
+    "estimated_minutes": 9,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Você precisa escalar uma vulnerabilidade de fornecedor para o VP de Operações em Londres com clareza e serenidade.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "You",
+        "en": "Thanks for making time at short notice. What requires immediate attention is a vendor outage.",
+        "pt": "Obrigado por arrumar tempo em cima da hora. O que exige atenção imediata é uma queda de fornecedor.",
+        "chunk": "at short notice / What requires ... is ...",
+        "connected_speech": "short notice → /ʃɔːtnəʊtɪs/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "VP",
+        "en": "Understood—walk me through the blast radius and what's already mitigated.",
+        "pt": "Entendido — me explique o raio de impacto e o que já está mitigado.",
+        "chunk": "walk me through / blast radius",
+        "connected_speech": "walk me → /wɔːkmiː/ (ritmo executivo limpo)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p3",
+        "speaker": "You",
+        "en": "Little did we realise until an hour ago that their billing webhook had silently stalled.",
+        "pt": "Mal sabíamos até uma hora atrás que o webhook de cobrança deles tinha travado silenciosamente.",
+        "chunk": "Little did we realise... (Inversion)",
+        "connected_speech": "until an hour → /ənˈtɪlənaʊə/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p4",
+        "speaker": "VP",
+        "en": "Right. Are enterprise renewals affected, or is it confined to self-serve accounts?",
+        "pt": "Certo. Renovações enterprise foram afetadas ou está restrito a contas self-serve?",
+        "chunk": "confined to + segment",
+        "connected_speech": "confined to → /kənˈfaɪndtə/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p5",
+        "speaker": "You",
+        "en": "It is strictly self-serve renewals that are queued; no invoices have been double-charged.",
+        "pt": "São estritamente as renovações self-serve que estão em fila; nenhuma fatura foi cobrada em duplicidade.",
+        "chunk": "It is strictly ... that ... (It-cleft)",
+        "connected_speech": "It is strictly → /ɪtɪzˈstrɪktli/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p6",
+        "speaker": "VP",
+        "en": "Good. What's our contingency if the vendor misses their four-hour SLA?",
+        "pt": "Bom. Qual é nossa contingência se o fornecedor perder o SLA de quatro horas?",
+        "chunk": "contingency / miss an SLA",
+        "connected_speech": "four-hour → /fɔːraʊə/ (linking 'r' britânico)",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p7",
+        "speaker": "You",
+        "en": "Only by switching traffic to our secondary gateway can we guarantee zero revenue leakage.",
+        "pt": "Somente redirecionando o tráfego para nosso gateway secundário podemos garantir zero perda de receita.",
+        "chunk": "Only by + -ing + can we... (Inversion)",
+        "connected_speech": "can we → /kənwiː/ (redução natural)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p8",
+        "speaker": "VP",
+        "en": "You have my sign-off to trigger the failover. Keep me posted on the hour.",
+        "pt": "Você tem minha aprovação para acionar o failover. Me mantenha atualizado a cada hora.",
+        "chunk": "trigger the failover / on the hour",
+        "connected_speech": "Keep me posted → /kiːpmiːˈpəʊstɪd/",
+        "pause_seconds": 5
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual estrutura aplica corretamente a inversão após 'Only by...'?",
+        "options": [
+          "Only by switching traffic we can guarantee it.",
+          "Only by switching traffic can we guarantee zero leakage.",
+          "Only by switch traffic can we guaranteed it."
+        ],
+        "correct_index": 1,
+        "explanation": "'Only by + -ing' no início da oração dispara inversão na oração principal ('can we')."
+      },
+      {
+        "prompt_pt": "O que significa 'at short notice' em reuniões executivas?",
+        "options": [
+          "Com pouco aviso prévio / em cima da hora.",
+          "Com um resumo muito curto.",
+          "Sem pauta definida."
+        ],
+        "correct_index": 0,
+        "explanation": "'At short notice' significa avisar ou agendar com pouca antecedência."
       }
     ]
   },
@@ -339,65 +2263,450 @@
     "title": "Argumentando com nuances em debates",
     "level": "C2",
     "category": "Social",
+    "topics": [
+      "Complex Argumentation",
+      "Precision Vocabulary",
+      "Subjunctive & Rhetoric"
+    ],
+    "grammar_note": "Combina argumentação matizada ('hinges on', 'binary choice', 'ripple effects'), vocabulário de precisão ('remiss', 'amplify taste') e subjuntivo/retórica ('Were we to overlook...', 'It is imperative that...').",
     "accent": "en-GB",
-    "estimated_minutes": 8,
+    "estimated_minutes": 9,
     "source": "base",
     "created_at": "2026-12-15",
     "scenario": "Um jantar informal em Edimburgo onde o grupo debate o impacto da automação no trabalho criativo.",
     "phrases": [
       {
         "id": "p1",
-        "en": "That's a compelling point, yet it hinges on a fairly optimistic assumption.",
-        "pt": "Esse é um ponto convincente, mas depende de uma premissa bastante otimista.",
-        "chunk": "hinges on + assumption",
-        "connected_speech": "hinges on a → /ˈhɪndʒɪzɒnə/ (ligação encadeada de consoante e vogal)",
+        "speaker": "Alistair",
+        "en": "Surely automation will render most mid-level creative work obsolete within a decade?",
+        "pt": "Certamente a automação tornará a maior parte do trabalho criativo intermediário obsoleta em uma década?",
+        "chunk": "render ... obsolete",
+        "connected_speech": "within a → /wɪðɪnə/ (ligação contínua)",
         "pause_seconds": 6
       },
       {
         "id": "p2",
-        "en": "It's tempting to frame this as a binary choice, when the reality is far more nuanced.",
-        "pt": "É tentador enquadrar isso como uma escolha binária, quando a realidade é muito mais nuançada.",
-        "chunk": "frame this as a binary choice",
-        "connected_speech": "as a → /æzə/ (redução rápida de 'as a' mantendo o ritmo na sílaba tônica)",
+        "speaker": "You",
+        "en": "That's a compelling point, yet it hinges on a fairly optimistic assumption about autonomy.",
+        "pt": "Esse é um ponto convincente, mas depende de uma premissa bastante otimista sobre autonomia.",
+        "chunk": "hinges on + assumption",
+        "connected_speech": "hinges on a → /ˈhɪndʒɪzɒnə/",
         "pause_seconds": 6
       },
       {
         "id": "p3",
-        "en": "By and large, tools amplify taste rather than replace genuine judgment.",
-        "pt": "De modo geral, ferramentas amplificam o repertório em vez de substituir o julgamento genuíno.",
-        "chunk": "By and large",
-        "connected_speech": "By and large → /ˌbaɪənˈlɑːdʒ/ ('and' reduz para /ən/)",
+        "speaker": "Alistair",
+        "en": "How so? Clients already prioritise turnaround speed over bespoke craftsmanship.",
+        "pt": "Como assim? Os clientes já priorizam agilidade de entrega acima do trabalho artesanal sob medida.",
+        "chunk": "turnaround speed / bespoke craftsmanship",
+        "connected_speech": "How so → /haʊsəʊ/ (pergunta concisa)",
         "pause_seconds": 5
       },
       {
         "id": "p4",
-        "en": "We'd be remiss if we overlooked the unintended ripple effects down the line.",
-        "pt": "Seríamos negligentes se ignorássemos os efeitos cascata imprevistos lá na frente.",
+        "speaker": "You",
+        "en": "It's tempting to frame this as a binary choice, when the reality is far more nuanced.",
+        "pt": "É tentador enquadrar isso como uma escolha binária, quando a realidade é muito mais nuançada.",
+        "chunk": "frame this as a binary choice",
+        "connected_speech": "as a → /æzə/ (redução rápida)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p5",
+        "speaker": "Alistair",
+        "en": "Even so, once generic output floods the market, discerning audiences may stop caring.",
+        "pt": "Mesmo assim, quando produção genérica inundar o mercado, públicos exigentes podem parar de se importar.",
+        "chunk": "Even so / discerning audiences",
+        "connected_speech": "floods the → /flʌdzðə/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "By and large, tools amplify taste rather than replace genuine editorial judgment.",
+        "pt": "De modo geral, ferramentas amplificam o repertório em vez de substituir o julgamento editorial genuíno.",
+        "chunk": "By and large / rather than",
+        "connected_speech": "By and large → /ˌbaɪənˈlɑːdʒ/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p7",
+        "speaker": "Alistair",
+        "en": "Fair enough—still, it is imperative that institutions rethink how juniors build that judgment.",
+        "pt": "Justo — ainda assim, é imperativo que as instituições repensem como juniores constroem esse julgamento.",
+        "chunk": "it is imperative that + subjunctive",
+        "connected_speech": "imperative that → /ɪmˈpɛrətɪvðət/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Wholeheartedly agreed; we'd be remiss if we overlooked the unintended ripple effects down the line.",
+        "pt": "Concordo plenamente; seríamos negligentes se ignorássemos os efeitos cascata imprevistos lá na frente.",
         "chunk": "be remiss if / ripple effects down the line",
-        "connected_speech": "if we overlooked → /ɪfwiˌəʊvəˈlʊkt/ (fluxo contínuo sem pausas artificiais)",
+        "connected_speech": "if we overlooked → /ɪfwiˌəʊvəˈlʊkt/",
         "pause_seconds": 6
       }
     ],
     "quiz": [
       {
-        "prompt_pt": "Qual expressão indica que um argumento depende fundamentalmente de certa premissa?",
+        "prompt_pt": "Qual expressão indica que um argumento depende criticamente de uma premissa?",
         "options": [
           "It hinges on a fairly optimistic assumption.",
-          "It sleeps over an optimistic idea.",
-          "It runs beside a good guess."
+          "It leans across an optimistic guess.",
+          "It falls beside an assumption."
         ],
         "correct_index": 0,
-        "explanation": "'Hinge on' expressa dependência crítica de uma condição ou premissa."
+        "explanation": "'Hinge on' expressa dependência fundamental de uma condição ou premissa."
       },
       {
-        "prompt_pt": "O que significa 'By and large' no início de uma frase?",
+        "prompt_pt": "Qual frase usa corretamente o subjuntivo formal em inglês?",
         "options": [
-          "Em escala gigante.",
-          "De modo geral / considerando o todo.",
-          "Por muito tempo."
+          "It is imperative that he rethinks the model.",
+          "It is imperative that institutions rethink how juniors learn.",
+          "It is imperative for institutions rethinking."
         ],
         "correct_index": 1,
-        "explanation": "'By and large' é um conector sofisticado equivalente a 'em linhas gerais' ou 'no geral'."
+        "explanation": "O subjuntivo mandativo usa o verbo na forma base ('rethink') após 'It is imperative that...'."
+      }
+    ]
+  },
+  {
+    "id": "c2-boardroom-subtext",
+    "title": "Lendo nas entrelinhas do conselho",
+    "level": "C2",
+    "category": "Trabalho",
+    "topics": [
+      "Subtext & Irony",
+      "Precision Vocabulary",
+      "Regional Nuances"
+    ],
+    "grammar_note": "Explora subtexto britânico corporativo ('quite brave', 'with the greatest respect', 'not without merit') onde a polidez elevada mascara críticas incisivas ou ceticismo estratégico.",
+    "accent": "en-GB",
+    "estimated_minutes": 9,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Após uma apresentação para o conselho em Londres, você e um colega decifram o subtexto dos comentários feitos.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Giles",
+        "en": "Well, the chair called our expansion forecast 'impressively ambitious'—make of that what you will.",
+        "pt": "Bom, a presidente chamou nossa previsão de expansão de 'impressionantemente ambiciosa' — interprete como quiser.",
+        "chunk": "make of that what you will (Subtext)",
+        "connected_speech": "make of that → /meɪkəvðæt/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "In British boardrooms, 'ambitious' is usually polite shorthand for 'utterly unconvincing'.",
+        "pt": "Em salas de conselho britânicas, 'ambicioso' costuma ser um código educado para 'totalmente pouco convincente'.",
+        "chunk": "polite shorthand for",
+        "connected_speech": "shorthand for → /ˈʃɔːthændfə/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p3",
+        "speaker": "Giles",
+        "en": "Precisely! And when he said 'with the greatest respect', I braced for a demolition.",
+        "pt": "Exatamente! E quando ele disse 'com o maior respeito', eu já me preparei para uma demolição.",
+        "chunk": "with the greatest respect / brace for",
+        "connected_speech": "braced for a → /breɪstfərə/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "To be fair, his critique wasn't entirely without merit—our churn assumptions were rather rosy.",
+        "pt": "Para ser justo, a crítica dele não era totalmente sem mérito — nossas premissas de churn estavam otimistas demais.",
+        "chunk": "not without merit / rather rosy (Litotes)",
+        "connected_speech": "wasn't entirely → /ˈwɒzntɪnˈtaɪəli/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p5",
+        "speaker": "Giles",
+        "en": "True, though an American investor would simply have said the numbers didn't add up.",
+        "pt": "Verdade, embora um investidor americano tivesse simplesmente dito que a conta não fecha.",
+        "chunk": "numbers don't add up (Regional Nuance)",
+        "connected_speech": "add up → /ædʌp/ (ligação direta)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "That understatement is half the game here; saying a proposal is 'brave' rarely means praise.",
+        "pt": "Essa atenuação é metade do jogo por aqui; dizer que uma proposta é 'corajosa' raramente é elogio.",
+        "chunk": "understatement / rarely means praise",
+        "connected_speech": "half the → /hɑːfðə/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p7",
+        "speaker": "Giles",
+        "en": "So we'll tighten the sensitivity analysis and spare them the lofty rhetoric next month.",
+        "pt": "Então vamos apertar a análise de sensibilidade e poupá-los da retórica grandiosa no mês que vem.",
+        "chunk": "spare someone + noun / lofty rhetoric",
+        "connected_speech": "spare them → /spɛəðəm/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Spot on. Let's bring bulletproof unit economics so there's zero room for polite scepticism.",
+        "pt": "Na mosca. Vamos levar unit economics à prova de balas para não sobrar espaço para ceticismo educado.",
+        "chunk": "Spot on / bulletproof",
+        "connected_speech": "room for → /ruːmfə/",
+        "pause_seconds": 6
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "No subtexto corporativo britânico, chamar uma previsão de 'brave' ou 'impressively ambitious' geralmente indica:",
+        "options": [
+          "Elogio entusiasmado e aprovação imediata.",
+          "Ceticismo educado de que a proposta é arriscada ou pouco realista.",
+          "Pedido para aumentar ainda mais as metas."
+        ],
+        "correct_index": 1,
+        "explanation": "O 'British understatement' usa adjetivos aparentemente positivos para sinalizar forte reserva."
+      },
+      {
+        "prompt_pt": "O que expressa a figura de linguagem 'not entirely without merit'?",
+        "options": [
+          "Que o argumento tem, sim, algum fundamento válido.",
+          "Que o argumento está completamente errado.",
+          "Que o assunto não importa."
+        ],
+        "correct_index": 0,
+        "explanation": "É um exemplo clássico de lítotes (dupla negação atenuada) muito comum em registros C2."
+      }
+    ]
+  },
+  {
+    "id": "c2-policy-panel-rhetoric",
+    "title": "Retórica e proposições em painel público",
+    "level": "C2",
+    "category": "Trabalho",
+    "topics": [
+      "Subjunctive & Rhetoric",
+      "Complex Argumentation",
+      "Precision Vocabulary"
+    ],
+    "grammar_note": "Emprega subjuntivo mandativo ('propose that the regulator mandate...'), condicional invertida ('Were we to delay...'), paralelismo retórico e léxico de alta precisão ('commensurate', 'pre-empt').",
+    "accent": "en-US",
+    "estimated_minutes": 9,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Você participa de um painel público nos EUA debatendo padrões de transparência e governança digital.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Moderator",
+        "en": "Critics argue that voluntary standards lack teeth. What concrete safeguard do you propose?",
+        "pt": "Críticos argumentam que padrões voluntários não têm força prática. Que salvaguarda concreta você propõe?",
+        "chunk": "lack teeth",
+        "connected_speech": "lack teeth → /læk tiːθ/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "I propose that the oversight board mandate independent audits commensurate with systemic risk.",
+        "pt": "Proponho que o conselho regulador exija auditorias independentes proporcionais ao risco sistêmico.",
+        "chunk": "propose that + subjunctive / commensurate with",
+        "connected_speech": "commensurate with → /kəˈmɛnsərət wɪð/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p3",
+        "speaker": "Moderator",
+        "en": "Wouldn't that stifle smaller entrants who lack compliance departments?",
+        "pt": "Isso não sufocaria entrantes menores que não têm departamentos de compliance?",
+        "chunk": "stifle smaller entrants",
+        "connected_speech": "Wouldn't that → /ˈwʊdəntðæt/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "Not if thresholds are tiered; we must neither over-regulate startups nor leave incumbents unchecked.",
+        "pt": "Não se os limites forem escalonados; não devemos nem hiper-regular startups nem deixar incumbentes sem freio.",
+        "chunk": "neither ... nor ... (Rhetorical Parallelism)",
+        "connected_speech": "leave incumbents → /liːvɪnˈkʌmbənts/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p5",
+        "speaker": "Moderator",
+        "en": "Yet legislation notoriously lags behind technology. Can rules ever pre-empt harm?",
+        "pt": "Contudo, a legislação notoriamente fica atrás da tecnologia. Regras conseguem mesmo prevenir danos antes?",
+        "chunk": "lag behind / pre-empt harm",
+        "connected_speech": "lags behind → /læɡzbɪˈhaɪnd/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Were we to wait for perfect foresight, we would abdicate public accountability altogether.",
+        "pt": "Se fôssemos esperar por previsão perfeita, abdicaríamos por completo da responsabilidade pública.",
+        "chunk": "Were we to + verb (Inverted Subjunctive)",
+        "connected_speech": "Were we to → /wɜrwiːɾə/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p7",
+        "speaker": "Moderator",
+        "en": "A sharp distinction. What single principle should anchor the framework?",
+        "pt": "Uma distinção afiada. Qual princípio único deveria ancorar o marco regulatório?",
+        "chunk": "anchor the framework",
+        "connected_speech": "anchor the → /ˈæŋkərðə/",
+        "pause_seconds": 5
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "It is essential that transparency be verifiable in practice, not merely declared on paper.",
+        "pt": "É essencial que a transparência seja verificável na prática, não meramente declarada no papel.",
+        "chunk": "It is essential that ... be ... (Subjunctive)",
+        "connected_speech": "verifiable in → /ˈvɛrəˌfaɪəbəlɪn/",
+        "pause_seconds": 6
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual frase emprega corretamente a condicional formal invertida com 'Were'?",
+        "options": [
+          "Were we to wait for perfection, we would fail.",
+          "Were we waiting for perfection, we will fail.",
+          "Was we to wait for perfection, we would fail."
+        ],
+        "correct_index": 0,
+        "explanation": "'Were + sujeito + to + verbo' substitui 'If we were to...' em registros formais e retóricos."
+      },
+      {
+        "prompt_pt": "O que significa 'commensurate with systemic risk'?",
+        "options": [
+          "Proporcional / compatível com o risco sistêmico.",
+          "Independente do risco sistêmico.",
+          "Inferior ao risco sistêmico."
+        ],
+        "correct_index": 0,
+        "explanation": "'Commensurate with' é um termo preciso de nível C2 que significa proporcional a."
+      }
+    ]
+  },
+  {
+    "id": "c2-transatlantic-banter",
+    "title": "Humor sutil entre Londres e Nova York",
+    "level": "C2",
+    "category": "Social",
+    "topics": [
+      "Regional Nuances",
+      "Subtext & Irony",
+      "Complex Argumentation"
+    ],
+    "grammar_note": "Explora nuances regionais entre inglês americano e britânico (diretividade vs. ironia seca, vocabulário cotidiano e pragmática social) em uma conversa bem-humorada de alto nível.",
+    "accent": "en-US",
+    "estimated_minutes": 9,
+    "source": "base",
+    "created_at": "2026-12-15",
+    "scenario": "Dois amigos — um de Nova York e outro de Londres — comparam com bom humor os choques culturais da comunicação cotidiana.",
+    "phrases": [
+      {
+        "id": "p1",
+        "speaker": "Rachel",
+        "en": "Be honest: when you first moved to New York, did our enthusiasm feel slightly unhinged?",
+        "pt": "Seja sincero: quando você se mudou para Nova York, nosso entusiasmo pareceu levemente exagerado?",
+        "chunk": "slightly unhinged (Dry Irony)",
+        "connected_speech": "did our → /dɪɾaʊər/ (flap 'd' suave)",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p2",
+        "speaker": "You",
+        "en": "A touch! In London, calling someone 'brilliant' after two minutes raises quiet suspicion.",
+        "pt": "Um pouquinho! Em Londres, chamar alguém de 'brilhante' depois de dois minutos levanta uma suspeita silenciosa.",
+        "chunk": "A touch / raise suspicion",
+        "connected_speech": "after two → /ˈæftərtuː/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p3",
+        "speaker": "Rachel",
+        "en": "Whereas over here, saying 'not bad' sounds like you're secretly filing a complaint.",
+        "pt": "Enquanto por aqui, dizer 'nada mal' soa como se você estivesse secretamente abrindo uma reclamação.",
+        "chunk": "Whereas / not bad (Regional Pragmatics)",
+        "connected_speech": "over here → /ˈoʊvərhɪr/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p4",
+        "speaker": "You",
+        "en": "Exactly—British praise works on a compressed scale, so 'quite good' is practically a standing ovation.",
+        "pt": "Exatamente — o elogio britânico funciona numa escala comprimida, então 'bem bom' é praticamente uma ovação de pé.",
+        "chunk": "compressed scale / practically a standing ovation",
+        "connected_speech": "standing ovation → /ˈstændɪŋoʊˈveɪʃən/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p5",
+        "speaker": "Rachel",
+        "en": "And don't get me started on 'table a topic'—it means the exact opposite on each side of the Atlantic!",
+        "pt": "E nem me faça começar com 'table a topic' — significa exatamente o oposto de cada lado do Atlântico!",
+        "chunk": "don't get me started on / table a topic",
+        "connected_speech": "each side of → /iːtʃsaɪɾəv/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p6",
+        "speaker": "You",
+        "en": "Right: in the UK we're putting it on the agenda, while in the US you're shelving it indefinitely.",
+        "pt": "Pois é: no Reino Unido estamos colocando na pauta, enquanto nos EUA vocês estão engavetando indefinidamente.",
+        "chunk": "shelve it indefinitely",
+        "connected_speech": "putting it on → /ˈpʊɾɪŋɪɾɑn/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p7",
+        "speaker": "Rachel",
+        "en": "No wonder transatlantic meetings occasionally derail before anyone notices the misunderstanding.",
+        "pt": "Não admira que reuniões transatlânticas ocasionalmente descarrilem antes que alguém note o mal-entendido.",
+        "chunk": "No wonder / derail",
+        "connected_speech": "before anyone → /bɪˈfɔrˈɛniwʌn/",
+        "pause_seconds": 6
+      },
+      {
+        "id": "p8",
+        "speaker": "You",
+        "en": "Still, once you decode the subtext, both styles are endlessly entertaining—and weirdly complementary.",
+        "pt": "Ainda assim, depois que você decodifica o subtexto, ambos os estilos são infinitamente divertidos — e estranhamente complementares.",
+        "chunk": "decode the subtext / weirdly complementary",
+        "connected_speech": "once you → /wʌnsjuː/",
+        "pause_seconds": 6
+      }
+    ],
+    "quiz": [
+      {
+        "prompt_pt": "Qual é a diferença regional da expressão 'to table a topic'?",
+        "options": [
+          "No Reino Unido significa colocar em pauta agora; nos EUA significa adiar/engavetar.",
+          "Significa cancelar a reunião em ambos os países.",
+          "No Reino Unido significa encerrar o assunto; nos EUA significa aprovar."
+        ],
+        "correct_index": 0,
+        "explanation": "É um dos falsos cognatos pragmáticos mais famosos entre inglês britânico e americano."
+      },
+      {
+        "prompt_pt": "O que expressa 'No wonder...' no início de uma frase?",
+        "options": [
+          "'Não é de se admirar que...' / 'Por isso que...'",
+          "'Sem chance de...'",
+          "'Não importa se...'"
+        ],
+        "correct_index": 0,
+        "explanation": "'No wonder' indica que uma consequência faz todo sentido diante do contexto."
       }
     ]
   }
