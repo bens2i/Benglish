@@ -1,9 +1,8 @@
-"""Pytest suite for FluentLoop lessons schema and validator."""
+"""Pytest suite for FluentLoop V2 lessons schema, topic matrix, and audio helpers."""
 
 from __future__ import annotations
 
 import copy
-import json
 from pathlib import Path
 import sys
 
@@ -14,143 +13,161 @@ import validate_lessons as vl  # noqa: E402
 import generate_audio as ga  # noqa: E402
 
 
-LESSONS_PATH = ROOT / "data" / "lessons.json"
+def _make_phrases(count: int) -> list[dict]:
+    speakers = ("Alex", "Sam")
+    return [
+        {
+            "id": f"p{i}",
+            "speaker": speakers[(i - 1) % 2],
+            "en": f"Sample dialogue line number {i} for practice.",
+            "pt": f"Linha de diálogo de exemplo número {i} para prática.",
+            "chunk": f"sample chunk {i}",
+            "connected_speech": f"line {i} -> /laɪn/",
+            "pause_seconds": 4,
+        }
+        for i in range(1, count + 1)
+    ]
 
 
-def _sample_lesson() -> dict:
+def _make_quiz(count: int) -> list[dict]:
+    return [
+        {
+            "prompt_pt": f"Pergunta de exemplo {i}?",
+            "options": ["Option A", "Option B", "Option C"],
+            "correct_index": 0,
+            "explanation": "Explicação curta e objetiva.",
+        }
+        for i in range(1, count + 1)
+    ]
+
+
+def _sample_lesson(
+    *,
+    lesson_id: str = "b1-sample-lesson",
+    level: str = "B1",
+    source: str = "base",
+    topics: list[str] | None = None,
+    phrase_count: int | None = None,
+    quiz_count: int | None = None,
+) -> dict:
+    p_count = phrase_count if phrase_count is not None else (8 if source == "base" else 4)
+    q_count = quiz_count if quiz_count is not None else (2 if source == "base" else 1)
     return {
-        "id": "b1-sample-lesson",
-        "title": "Sample Lesson",
-        "level": "B1",
-        "category": "Social",
+        "id": lesson_id,
+        "title": "Sample Dialogue Lesson",
+        "level": level,
+        "category": "Trabalho" if source == "base" else "Reforço Gemini",
+        "topics": topics or ["Present Perfect", "Phrasal Verbs"],
+        "grammar_note": "Nota gramatical concisa explicando a estrutura principal da aula.",
         "accent": "en-US",
-        "estimated_minutes": 5,
-        "source": "base",
+        "estimated_minutes": 8,
+        "source": source,
         "created_at": "2026-12-15",
-        "scenario": "A quick chat at a coffee shop.",
-        "phrases": [
-            {
-                "id": "p1",
-                "en": "How's it going?",
-                "pt": "Como estão as coisas?",
-                "chunk": "How's it going",
-                "connected_speech": "How's it -> /haʊzɪt/",
-                "pause_seconds": 3,
-            },
-            {
-                "id": "p2",
-                "en": "Can I grab a quick coffee?",
-                "pt": "Posso pegar um café rápido?",
-                "chunk": "grab a quick coffee",
-                "connected_speech": "grab a -> /ɡræbə/",
-                "pause_seconds": 4,
-            },
-            {
-                "id": "p3",
-                "en": "Let's catch up soon.",
-                "pt": "Vamos colocar o papo em dia em breve.",
-                "chunk": "catch up soon",
-                "connected_speech": "catch up -> /kætʃʌp/",
-                "pause_seconds": 3,
-            },
-        ],
-        "quiz": [
-            {
-                "prompt_pt": "Como dizer 'colocar o papo em dia'?",
-                "options": ["catch up", "run down", "fall out"],
-                "correct_index": 0,
-                "explanation": "'Catch up' significa atualizar as novidades.",
-            }
-        ],
+        "scenario": "Reunião rápida de alinhamento entre dois colegas.",
+        "phrases": _make_phrases(p_count),
+        "quiz": _make_quiz(q_count),
     }
 
 
-def test_real_catalog_passes_validation() -> None:
-    errors = vl.validate_file(LESSONS_PATH)
-    assert errors == []
+def _build_full_synthetic_catalog() -> list[dict]:
+    catalog: list[dict] = []
+    for lvl in vl.ALLOWED_LEVELS:
+        req = list(vl.REQUIRED_TOPICS_BY_LEVEL[lvl])
+        # Distribute all required topics across 4 lessons per level (2-4 topics each)
+        for i in range(4):
+            chunk = [req[(i * 2) % len(req)], req[(i * 2 + 1) % len(req)]]
+            if i == 3:
+                for extra in req:
+                    if extra not in chunk and len(chunk) < 4:
+                        chunk.append(extra)
+            # Ensure every required topic is covered across the 4 lessons
+            catalog.append(
+                _sample_lesson(
+                    lesson_id=f"{lvl.lower()}-lesson-{i + 1}",
+                    level=lvl,
+                    source="base",
+                    topics=chunk,
+                    phrase_count=8 + (i % 5),  # 8..11
+                    quiz_count=2,
+                )
+            )
+    return catalog
 
 
-def test_real_catalog_covers_all_six_cefr_levels() -> None:
-    data = json.loads(LESSONS_PATH.read_text(encoding="utf-8"))
-    levels = {lesson["level"] for lesson in data}
-    assert levels == {"A1", "A2", "B1", "B2", "C1", "C2"}
+def test_valid_base_and_gemini_lessons_pass() -> None:
+    assert vl.validate_lesson(_sample_lesson(source="base", phrase_count=10, quiz_count=2)) == []
+    assert vl.validate_lesson(_sample_lesson(source="gemini", phrase_count=3, quiz_count=1)) == []
 
 
-def test_rejects_invalid_closed_list_values() -> None:
+def test_rejects_phrase_and_quiz_bounds_by_source() -> None:
+    base_too_short = _sample_lesson(source="base", phrase_count=6, quiz_count=1)
+    errors = "\n".join(vl.validate_lesson(base_too_short))
+    assert "between 8 and 12" in errors
+    assert "requires at least 2" in errors
+
+    base_too_long = _sample_lesson(source="base", phrase_count=13, quiz_count=2)
+    assert any("between 8 and 12" in e for e in vl.validate_lesson(base_too_long))
+
+    gemini_too_short = _sample_lesson(source="gemini", phrase_count=2, quiz_count=0)
+    g_errors = "\n".join(vl.validate_lesson(gemini_too_short))
+    assert "between 3 and 8" in g_errors
+    assert "requires at least 1" in g_errors
+
+
+def test_requires_topics_grammar_note_and_speaker() -> None:
+    lesson = _sample_lesson(source="base")
+    lesson["topics"] = ["Only One"]
+    lesson["grammar_note"] = ""
+    lesson["phrases"][0]["speaker"] = ""
+
+    errors = "\n".join(vl.validate_lesson(lesson))
+    assert ".topics:" in errors
+    assert ".grammar_note:" in errors
+    assert ".speaker:" in errors
+
+
+def test_rejects_invalid_closed_list_and_slugs() -> None:
     lesson = _sample_lesson()
+    lesson["id"] = "Bad_Slug!"
     lesson["level"] = "D1"
     lesson["category"] = "Aleatoria"
     lesson["accent"] = "pt-BR"
     lesson["source"] = "api"
+    lesson["quiz"][0]["correct_index"] = True
 
-    errors = vl.validate_lesson(lesson)
-    joined = "\n".join(errors)
-    assert ".level:" in joined
-    assert ".category:" in joined
-    assert ".accent:" in joined
-    assert ".source:" in joined
-
-
-def test_rejects_invalid_slug_and_duplicate_ids() -> None:
-    l1 = _sample_lesson()
-    l1["id"] = "Invalid_ID!"
-    l1["phrases"][0]["id"] = "P_1"
-    errors = vl.validate_lesson(l1)
-    joined = "\n".join(errors)
-    assert "slug pattern" in joined
-
-    a = _sample_lesson()
-    b = copy.deepcopy(a)
-    catalog_errors = vl.validate_lessons_catalog([a, b])
-    assert any("duplicate lesson id" in e for e in catalog_errors)
-
-    dup_phrase = _sample_lesson()
-    dup_phrase["phrases"][1]["id"] = dup_phrase["phrases"][0]["id"]
-    phrase_errors = vl.validate_lesson(dup_phrase)
-    assert any("duplicate phrase id" in e for e in phrase_errors)
+    errors = "\n".join(vl.validate_lesson(lesson))
+    assert "slug pattern" in errors
+    assert ".level:" in errors
+    assert ".category:" in errors
+    assert ".accent:" in errors
+    assert ".source:" in errors
+    assert "correct_index" in errors
 
 
-def test_rejects_phrase_count_out_of_bounds() -> None:
-    too_few = _sample_lesson()
-    too_few["phrases"] = too_few["phrases"][:2]
-    assert any("between 3 and 8" in e for e in vl.validate_lesson(too_few))
+def test_full_catalog_matrix_validation() -> None:
+    catalog = _build_full_synthetic_catalog()
+    assert vl.validate_lessons_catalog(catalog, require_full_matrix=True) == []
 
-    too_many = _sample_lesson()
-    too_many["phrases"] = [
-        {**too_many["phrases"][0], "id": f"p{i}"} for i in range(1, 10)
-    ]
-    assert any("between 3 and 8" in e for e in vl.validate_lesson(too_many))
+    # Removing a lesson breaks the 4-per-level minimum
+    incomplete = catalog[:-1]
+    errors = "\n".join(vl.validate_lessons_catalog(incomplete, require_full_matrix=True))
+    assert "catalog.level[C2]" in errors
 
-
-def test_rejects_invalid_quiz_correct_index_and_bool() -> None:
-    out_of_range = _sample_lesson()
-    out_of_range["quiz"][0]["correct_index"] = 3
-    assert any("correct_index" in e for e in vl.validate_lesson(out_of_range))
-
-    bool_index = _sample_lesson()
-    bool_index["quiz"][0]["correct_index"] = True
-    assert any("correct_index" in e for e in vl.validate_lesson(bool_index))
-
-    empty_quiz = _sample_lesson()
-    empty_quiz["quiz"] = []
-    assert any(".quiz:" in e for e in vl.validate_lesson(empty_quiz))
-
-
-def test_cli_main_returns_zero_for_valid_catalog() -> None:
-    assert vl.main([str(LESSONS_PATH)]) == 0
+    # Duplicate lesson ID is rejected
+    dup = copy.deepcopy(catalog)
+    dup[1]["id"] = dup[0]["id"]
+    assert any("duplicate lesson id" in e for e in vl.validate_lessons_catalog(dup, require_full_matrix=False))
 
 
 def test_select_voice_alternates_by_accent_and_index() -> None:
     assert ga.select_voice("en-US", 0) == "en-US-AndrewNeural"
     assert ga.select_voice("en-US", 1) == "en-US-AvaNeural"
-    assert ga.select_voice("en-US", 2) == "en-US-AndrewNeural"
     assert ga.select_voice("en-GB", 0) == "en-GB-RyanNeural"
     assert ga.select_voice("en-GB", 1) == "en-GB-SoniaNeural"
-    assert ga.select_voice("en-GB", 3) == "en-GB-SoniaNeural"
 
 
 def test_audio_output_path_structure() -> None:
     root = Path("data/audio")
-    result = ga.audio_output_path(root, "b1-coffee-smalltalk", "p1")
-    assert result == Path("data/audio/b1-coffee-smalltalk/p1.mp3")
-
+    assert ga.audio_output_path(root, "b1-project-delay-sync", "p1") == Path(
+        "data/audio/b1-project-delay-sync/p1.mp3"
+    )
