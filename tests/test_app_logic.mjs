@@ -296,12 +296,25 @@ test("Storage V2: automatically migrates fluentloop_state_v1 to fluentloop_state
 test("Storage V2: rejects invalid backup without overwriting current state", () => {
   const mem = createMemoryStorage();
   const state = createDefaultState();
+  assert.equal(state.preferences.display_mode, "focus");
   state.streak.current = 5;
   saveState(state, mem);
 
   const bad = importStateJson(JSON.stringify({ schema_version: 99 }), mem);
   assert.equal(bad.ok, false);
   assert.equal(loadState(mem).streak.current, 5);
+
+  const badDisplay = validateBackupState({
+    ...createDefaultState(),
+    preferences: { ...createDefaultState().preferences, display_mode: "invalid" },
+  });
+  assert.equal(badDisplay.valid, false);
+
+  // Backward compatibility: V2 state saved without display_mode defaults safely to "focus"
+  const oldV2 = createDefaultState();
+  delete oldV2.preferences.display_mode;
+  mem.setItem(STORAGE_KEY, JSON.stringify(oldV2));
+  assert.equal(loadState(mem).preferences.display_mode, "focus");
 
   const ok = importStateJson(exportStateJson(createDefaultState()), mem);
   assert.equal(ok.ok, true);

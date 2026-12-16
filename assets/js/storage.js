@@ -9,6 +9,7 @@ export const LEGACY_STORAGE_KEY_V1 = "fluentloop_state_v1";
 export const SCHEMA_VERSION = 2;
 export const ALLOWED_THEMES = Object.freeze(["dark", "light"]);
 export const ALLOWED_PLAYBACK_RATES = Object.freeze([0.85, 1.0, 1.15]);
+export const ALLOWED_DISPLAY_MODES = Object.freeze(["full", "focus", "listening"]);
 
 /**
  * Create a clean default application state following Schema 4.2 (V2).
@@ -22,6 +23,7 @@ export function createDefaultState() {
       auto_pause_multiplier: 1.0,
       recording_enabled: true,
       speech_recognition_enabled: true,
+      display_mode: "focus",
     },
     custom_lessons: [],
     progress: {},
@@ -78,6 +80,9 @@ export function migrateV1ToV2(v1State) {
         typeof prefs.speech_recognition_enabled === "boolean"
           ? prefs.speech_recognition_enabled
           : true,
+      display_mode: ALLOWED_DISPLAY_MODES.includes(prefs.display_mode)
+        ? prefs.display_mode
+        : "focus",
     },
     custom_lessons: Array.isArray(v1State?.custom_lessons)
       ? v1State.custom_lessons.map(upgradeLegacyCustomLesson)
@@ -149,6 +154,14 @@ export function validateBackupState(candidate) {
     if (typeof candidate.preferences.speech_recognition_enabled !== "boolean") {
       errors.push("preferences.speech_recognition_enabled deve ser booleano.");
     }
+    if (
+      "display_mode" in candidate.preferences &&
+      !ALLOWED_DISPLAY_MODES.includes(candidate.preferences.display_mode)
+    ) {
+      errors.push(
+        `preferences.display_mode inválido. Permitidos: ${ALLOWED_DISPLAY_MODES.join(", ")}.`
+      );
+    }
   }
 
   if (!Array.isArray(candidate.custom_lessons)) {
@@ -188,6 +201,13 @@ export function validateBackupState(candidate) {
   return { valid: errors.length === 0, errors };
 }
 
+function normalizeV2Preferences(state) {
+  if (!ALLOWED_DISPLAY_MODES.includes(state.preferences.display_mode)) {
+    state.preferences.display_mode = "focus";
+  }
+  return state;
+}
+
 /**
  * Load application state safely from storage, automatically migrating fluentloop_state_v1 -> v2.
  * @param {Storage} [storage]
@@ -201,7 +221,7 @@ export function loadState(storage = globalThis.localStorage) {
     if (rawV2) {
       const parsed = JSON.parse(rawV2);
       const check = validateBackupState(parsed);
-      if (check.valid) return parsed;
+      if (check.valid) return normalizeV2Preferences(parsed);
     }
 
     const rawV1 = storage.getItem(LEGACY_STORAGE_KEY_V1);
@@ -271,6 +291,7 @@ export function importStateJson(rawJson, storage = globalThis.localStorage) {
     return { ok: false, errors: check.errors };
   }
 
+  normalizeV2Preferences(candidate);
   saveState(candidate, storage);
   return { ok: true, state: candidate };
 }

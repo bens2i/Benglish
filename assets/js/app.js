@@ -6,6 +6,7 @@ import { PimsleurPlayer, PLAYBACK_RATES } from "./audio.js";
 import { buildGeminiMissionPrompt, parseAndValidateGeminiLesson } from "./geminiBridge.js";
 import { calculateNextReview, getTodayIso, updateStreak } from "./srs.js";
 import {
+  ALLOWED_DISPLAY_MODES,
   exportStateJson,
   importStateJson,
   loadState,
@@ -95,6 +96,7 @@ const runtime = {
   activeLessonId: null,
   filters: { level: "ALL", topic: "ALL", search: "" },
   quizAnswers: {},
+  revealedPhrases: new Set(),
   showPromptPreview: false,
   importDraft: "",
   importFeedback: null,
@@ -168,6 +170,7 @@ function render() {
       playerState: runtime.player.getState(),
       quizAnswers: runtime.quizAnswers,
       showPromptPreview: runtime.showPromptPreview,
+      revealedPhrases: runtime.revealedPhrases,
     });
     return;
   }
@@ -235,6 +238,7 @@ function openLesson(lessonId) {
   runtime.previousTab = runtime.activeTab;
   runtime.activeLessonId = lessonId;
   runtime.quizAnswers = {};
+  runtime.revealedPhrases = new Set();
   runtime.showPromptPreview = false;
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -296,6 +300,30 @@ function handleActionClick(target) {
         target.getAttribute("data-value") === "true";
       saveState(runtime.state);
       render();
+      break;
+    }
+
+    case "set-display-mode": {
+      const mode = target.getAttribute("data-value");
+      if (ALLOWED_DISPLAY_MODES.includes(mode)) {
+        runtime.state.preferences.display_mode = mode;
+        runtime.revealedPhrases = new Set();
+        saveState(runtime.state);
+        render();
+      }
+      break;
+    }
+
+    case "toggle-reveal-phrase": {
+      const idx = Number(target.getAttribute("data-phrase-index"));
+      if (Number.isInteger(idx)) {
+        if (runtime.revealedPhrases.has(idx)) {
+          runtime.revealedPhrases.delete(idx);
+        } else {
+          runtime.revealedPhrases.add(idx);
+        }
+        render();
+      }
       break;
     }
 

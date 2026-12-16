@@ -342,15 +342,29 @@ export function renderShadowingFeedbackHtml(playerState, lesson) {
   `;
 }
 
-export function renderLessonView({ lesson, state, playerState, quizAnswers, showPromptPreview }) {
+export function renderLessonView({
+  lesson,
+  state,
+  playerState,
+  quizAnswers,
+  showPromptPreview,
+  revealedPhrases = new Set(),
+}) {
   const todayIso = getTodayIso();
   const currentProgress = state.progress[lesson.id];
   const playbackRate = state.preferences.playback_rate;
   const pauseMult = state.preferences.auto_pause_multiplier;
+  const displayMode = state.preferences.display_mode || "focus";
   const isPlaying = playerState.status === "playing";
   const isDialogue = isPlaying && playerState.phase === "dialogue";
   const activeIdx = playerState.phraseIndex;
   const topics = Array.isArray(lesson.topics) ? lesson.topics : [];
+
+  const displayModes = [
+    { id: "full", label: "Apoio total" },
+    { id: "focus", label: "Foco em Inglês" },
+    { id: "listening", label: "Escuta Pura" },
+  ];
 
   const previewIntervals = {
     again: calculateNextReview(currentProgress, "again", todayIso).interval_days,
@@ -384,6 +398,18 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
             ${topics.map((t) => `<span class="badge badge-level">${escapeHtml(t)}</span>`).join("")}
           </div>
           <p class="small muted"><strong>Nota gramatical:</strong> ${escapeHtml(lesson.grammar_note || "")}</p>
+        </div>
+
+        <div class="display-mode-bar">
+          <span class="small muted">Modo de visualização</span>
+          <div class="segmented-control" role="group" aria-label="Modo de visualização da aula">
+            ${displayModes
+              .map(
+                (mode) =>
+                  `<button type="button" class="segmented-btn" data-action="set-display-mode" data-value="${mode.id}" aria-pressed="${displayMode === mode.id}">${mode.label}</button>`
+              )
+              .join("")}
+          </div>
         </div>
       </div>
 
@@ -468,13 +494,54 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
         ${lesson.phrases
           .map((phrase, idx) => {
             const isActive = isPlaying && activeIdx === idx;
+            const isRevealed = revealedPhrases.has(idx);
+            const blurEn = displayMode === "listening" && !isRevealed;
+            const blurPt = (displayMode === "focus" || displayMode === "listening") && !isRevealed;
+
+            let textBlockHtml;
+            if (displayMode === "listening") {
+              textBlockHtml = `
+                <button
+                  type="button"
+                  class="reveal-target"
+                  data-action="toggle-reveal-phrase"
+                  data-phrase-index="${idx}"
+                  aria-expanded="${isRevealed}"
+                  aria-label="${isRevealed ? "Ocultar texto da fala" : "Revelar texto da fala"} ${idx + 1}"
+                >
+                  <span class="phrase-en blur-text ${blurEn ? "is-blurred" : ""}">${escapeHtml(phrase.en)}</span>
+                  <span class="phrase-pt blur-text ${blurPt ? "is-blurred" : ""}">${escapeHtml(phrase.pt)}</span>
+                  <span class="reveal-hint">${isRevealed ? "Toque para ocultar" : "Toque para revelar a fala"}</span>
+                </button>
+              `;
+            } else if (displayMode === "focus") {
+              textBlockHtml = `
+                <p class="phrase-en">${escapeHtml(phrase.en)}</p>
+                <button
+                  type="button"
+                  class="reveal-target"
+                  data-action="toggle-reveal-phrase"
+                  data-phrase-index="${idx}"
+                  aria-expanded="${isRevealed}"
+                  aria-label="${isRevealed ? "Ocultar tradução da fala" : "Revelar tradução da fala"} ${idx + 1}"
+                >
+                  <span class="phrase-pt blur-text ${blurPt ? "is-blurred" : ""}">${escapeHtml(phrase.pt)}</span>
+                  <span class="reveal-hint">${isRevealed ? "Toque para ocultar tradução" : "Toque para revelar tradução"}</span>
+                </button>
+              `;
+            } else {
+              textBlockHtml = `
+                <p class="phrase-en">${escapeHtml(phrase.en)}</p>
+                <p class="phrase-pt">${escapeHtml(phrase.pt)}</p>
+              `;
+            }
+
             return `
               <article class="card phrase-card ${isActive ? "is-active" : ""}" data-phrase-card="${idx}">
                 <div class="phrase-top">
                   <div class="stack" style="gap: 5px; flex: 1;">
                     <span class="speaker-tag">${escapeHtml(phrase.speaker || `Fala ${idx + 1}`)} · #${idx + 1}</span>
-                    <p class="phrase-en">${escapeHtml(phrase.en)}</p>
-                    <p class="phrase-pt">${escapeHtml(phrase.pt)}</p>
+                    ${textBlockHtml}
                   </div>
                 </div>
                 <div class="btn-row">
@@ -487,7 +554,7 @@ export function renderLessonView({ lesson, state, playerState, quizAnswers, show
                     <span>Shadowing</span>
                   </button>
                 </div>
-                <div class="phrase-meta">
+                <div class="phrase-meta blur-text ${blurEn ? "is-blurred" : ""}">
                   <span class="chunk-pill">Chunk: ${escapeHtml(phrase.chunk)}</span>
                   <span class="muted"><strong>Connected speech:</strong> ${escapeHtml(phrase.connected_speech)}</span>
                   <span class="muted small tabular">Janela base de fala: ${phrase.pause_seconds}s</span>
